@@ -48,6 +48,9 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-glow: var(--primary-glow);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-whatsapp-hover: var(--whatsapp-hover);
   --color-brand-line: var(--brand-line);
   --color-surface-band: var(--surface-band);
   --color-surface-elevated: var(--surface-elevated);
@@ -90,6 +93,9 @@
   --primary: oklch(0.67 0.125 267);
   --primary-foreground: oklch(0.12 0.012 262);
   --primary-glow: oklch(0.75 0.12 265);
+  --whatsapp: oklch(0.69 0.175 150);
+  --whatsapp-foreground: oklch(0.13 0.015 155);
+  --whatsapp-hover: oklch(0.75 0.17 150);
   --brand-line: oklch(0.56 0.115 269);
   --surface-band: oklch(0.155 0.014 262);
   --surface-elevated: oklch(0.195 0.018 263);
@@ -131,6 +137,7 @@
     oklch(0.13 0.012 262) 100%
   );
   --shadow-brand: 0 18px 46px -16px oklch(0.67 0.125 267 / 0.42);
+  --shadow-whatsapp: 0 14px 36px -12px oklch(0.69 0.175 150 / 0.48);
 }
 
 .dark {
@@ -144,6 +151,9 @@
   --primary: oklch(0.67 0.125 267);
   --primary-foreground: oklch(0.12 0.012 262);
   --primary-glow: oklch(0.75 0.12 265);
+  --whatsapp: oklch(0.69 0.175 150);
+  --whatsapp-foreground: oklch(0.13 0.015 155);
+  --whatsapp-hover: oklch(0.75 0.17 150);
   --brand-line: oklch(0.56 0.115 269);
   --surface-band: oklch(0.155 0.014 262);
   --surface-elevated: oklch(0.195 0.018 263);
@@ -185,6 +195,10 @@
 
 @utility shadow-brand {
   box-shadow: var(--shadow-brand);
+}
+
+@utility shadow-whatsapp {
+  box-shadow: var(--shadow-whatsapp);
 }
 
 @utility bg-brand-gradient {

@@ -1,6 +1,5 @@
-import projetoArquitetura from "@/assets/projeto-arquitetura.jpg.asset.json";
-import projetoClinica from "@/assets/projeto-clinica.jpg.asset.json";
-import projetoCafe from "@/assets/projeto-cafe.jpg.asset.json";
+import projetoRicoImportados from "@/assets/projeto-rico-importados.png.asset.json";
+import projetoVeicoliPub from "@/assets/projeto-veicoli-garage-pub.png.asset.json";
 
 export type ServiceId = "site-institucional" | "landing-page" | "loja-sob-medida";
 
@@ -120,36 +119,25 @@ export const PROCESS_STEPS: ProcessStep[] = [
 
 export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
   {
-    id: "terra-forma",
-    name: "Terra & Forma Arquitetura",
-    category: "Site Institucional",
-    imageUrl: projetoArquitetura.url,
-    imageAlt: "Apresentação do site Terra & Forma Arquitetura em um notebook sobre base de pedra escura",
+    id: "rico-importados",
+    name: "Rico Importados",
+    category: "Catálogo Digital & Pedidos via WhatsApp",
+    imageUrl: projetoRicoImportados.url,
+    imageAlt: "Tela inicial do site Rico Importados com identidade escura e dourada para venda de perfumes importados originais",
     summary:
-      "Conceito de site institucional para escritório de arquitetura contemporânea, com galeria editorial limpa e pedido de reunião direto.",
-    deliverables: ["Design Editorial", "Portfólio Interativo", "SEO Local"],
-    serviceId: "site-institucional",
-  },
-  {
-    id: "clinica-lumen",
-    name: "Clínica Lumen",
-    category: "Landing Page & Agendamento",
-    imageUrl: projetoClinica.url,
-    imageAlt: "Apresentação do site responsivo da Clínica Lumen em tablet e celular sobre superfície escura",
-    summary:
-      "Conceito de página de captação e pré-agendamento para clínica dermatológica, priorizando confiança e leitura rápida no celular.",
-    deliverables: ["UX Mobile-First", "Formulário de Triagem", "Alta Velocidade"],
-    serviceId: "landing-page",
-  },
-  {
-    id: "serra-cafes",
-    name: "Serra Cafés Especiais",
-    category: "Loja Online",
-    imageUrl: projetoCafe.url,
-    imageAlt: "Apresentação da loja virtual Serra Cafés Especiais em monitor minimalista escuro",
-    summary:
-      "Conceito de vitrine e loja online para torrefação artesanal brasileira, valorizando origem dos grãos e compra em poucos cliques.",
-    deliverables: ["Vitrine de Produtos", "Identidade Digital", "Checkout Enxuto"],
+      "Vitrine digital para loja de perfumes importados originais em Porto Alegre, com filtro por categoria, sacola de produtos e fechamento direto pelo WhatsApp para tele-entrega no RS e envios para todo o Brasil.",
+    deliverables: ["Catálogo por Categoria", "Sacola de Pedidos", "Fechamento via WhatsApp"],
     serviceId: "loja-sob-medida",
+  },
+  {
+    id: "espaco-veicoli-pub",
+    name: "Espaço Veicoli & Pub",
+    category: "Site Institucional, Estoque & Cardápio Digital",
+    imageUrl: projetoVeicoliPub.url,
+    imageAlt: "Tela inicial do site Espaço Veicoli & Pub destacando carros seminovos, clássicos e o ambiente do pub em Porto Alegre",
+    summary:
+      "Plataforma completa para concessionária de seminovos e clássicos integrada a pub com coquetelaria autoral em Porto Alegre, unindo vitrine de estoque, cardápio digital e painel administrativo.",
+    deliverables: ["Vitrine de Veículos", "Cardápio Digital", "Painel Administrativo"],
+    serviceId: "site-institucional",
   },
 ];

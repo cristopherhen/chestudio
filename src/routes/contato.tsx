@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { STUDIO_CONTACT, STUDIO_SERVICES, type ServiceId } from "@/data/studio";
 import {
   validateQuoteForm,
@@ -93,9 +94,18 @@ function ContatoPage() {
             Vamos tirar o seu novo site do papel.
           </h1>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-            Preencha os dados ao lado com o que sua empresa precisa. Analisamos o escopo e
-            retornamos com prazo, etapas e estimativa transparente.
+            Escolha como prefere falar com a gente: envie seu pedido pelo formulário ao lado ou
+            chame direto no WhatsApp para uma conversa rápida.
           </p>
+
+          <div className="mt-7">
+            <Button asChild variant="whatsapp" size="lg">
+              <a href={STUDIO_CONTACT.whatsappUrl} target="_blank" rel="noreferrer">
+                <WhatsAppIcon />
+                Chamar no WhatsApp ({STUDIO_CONTACT.whatsappDisplay})
+              </a>
+            </Button>
+          </div>
 
           <dl className="mt-10 space-y-5 border-t border-border pt-8 text-sm">
             <div className="flex items-start gap-3">

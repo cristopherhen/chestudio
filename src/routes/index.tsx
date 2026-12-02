@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import studioHero from "@/assets/studio-hero.jpg.asset.json";
 import { Button } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import {
   PROCESS_STEPS,
   SHOWCASE_PROJECTS,
@@ -60,8 +61,11 @@ function Index() {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
-              <Button asChild variant="heroOutline" size="xl">
-                <Link to="/servicos">Conhecer serviços</Link>
+              <Button asChild variant="whatsappOutline" size="xl">
+                <a href={STUDIO_CONTACT.whatsappUrl} target="_blank" rel="noreferrer">
+                  <WhatsAppIcon className="text-whatsapp" />
+                  Chamar no WhatsApp
+                </a>
               </Button>
             </div>
           </div>
@@ -142,29 +146,29 @@ function Index() {
         </div>
       </section>
 
-      {/* Portfólio Conceitual */}
+      {/* Projetos Realizados */}
       <section className="border-t border-border py-20 sm:py-28">
         <div className="studio-container">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div className="max-w-xl">
               <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
-                Projetos conceituais em destaque
+                Projetos realizados
               </h2>
               <p className="mt-3 text-base text-muted-foreground">
-                Estudos criados para mostrar o nível de acabamento, leitura e velocidade que
-                entregamos em cada site.
+                Sites reais desenvolvidos pela CH Estúdio Web com foco em identidade própria,
+                leitura clara e geração de vendas e contatos.
               </p>
             </div>
             <Link
               to="/projetos"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary-glow"
             >
-              Explorar projetos
+              Ver detalhes dos projetos
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-3">
+          <div className="mt-12 grid gap-8 lg:grid-cols-2">
             {SHOWCASE_PROJECTS.map((project) => (
               <article
                 key={project.id}
@@ -210,9 +214,10 @@ function Index() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
-            <Button asChild variant="heroOutline" size="xl">
+            <Button asChild variant="whatsapp" size="xl">
               <a href={STUDIO_CONTACT.whatsappUrl} target="_blank" rel="noreferrer">
-                WhatsApp {STUDIO_CONTACT.whatsappDisplay}
+                <WhatsAppIcon />
+                Chamar no WhatsApp
               </a>
             </Button>
           </div>

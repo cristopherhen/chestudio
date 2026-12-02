@@ -10,13 +10,13 @@ export const Route = createFileRoute("/projetos")({
       {
         name: "description",
         content:
-          "Conheça estudos e projetos conceituais desenvolvidos pela CH Estúdio Web para arquitetura, clínicas e marcas independentes.",
+          "Conheça projetos reais desenvolvidos pela CH Estúdio Web, incluindo Rico Importados e Espaço Veicoli & Pub.",
       },
       { property: "og:title", content: "Projetos — CH Estúdio Web" },
       {
         property: "og:description",
         content:
-          "Estudos e projetos conceituais criados pela CH Estúdio Web com foco em design autoral e conversão.",
+          "Projetos reais desenvolvidos pela CH Estúdio Web com foco em identidade própria, organização e conversão.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -30,13 +30,13 @@ function ProjetosPage() {
     <div>
       <section className="border-b border-border pt-28 pb-16 sm:pt-36 sm:pb-20">
         <div className="studio-container">
-          <p className="studio-eyebrow">Portfólio conceitual</p>
+          <p className="studio-eyebrow">Portfólio</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            Estética limpa pensada para valorizar negócios reais.
+            Projetos reais feitos sob medida para cada negócio.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Abaixo estão estudos de direção visual e estrutura que mostram o padrão de entrega da CH
-            Estúdio Web para escritórios, clínicas e marcas brasileiras.
+            Cada site nasce da identidade e da operação real do cliente — do catálogo com fechamento
+            no WhatsApp a plataformas completas com vitrine e cardápio digital.
           </p>
         </div>
       </section>

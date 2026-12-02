@@ -13,6 +13,10 @@ const buttonVariants = cva(
         hero: "bg-primary text-primary-foreground font-semibold shadow-brand hover:bg-primary-glow transition-all",
         heroOutline:
           "border border-border bg-background/70 text-foreground backdrop-blur-sm hover:border-primary/60 hover:bg-surface-elevated transition-all",
+        whatsapp:
+          "bg-whatsapp text-whatsapp-foreground font-semibold shadow-whatsapp hover:bg-whatsapp-hover transition-all",
+        whatsappOutline:
+          "border border-whatsapp/45 bg-background/75 text-foreground backdrop-blur-sm hover:border-whatsapp hover:bg-whatsapp/10 transition-all",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
           "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
