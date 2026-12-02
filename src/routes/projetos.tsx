@@ -1,0 +1,100 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { SHOWCASE_PROJECTS } from "@/data/studio";
+
+export const Route = createFileRoute("/projetos")({
+  head: () => ({
+    meta: [
+      { title: "Projetos — CH Estúdio Web" },
+      {
+        name: "description",
+        content:
+          "Conheça estudos e projetos conceituais desenvolvidos pela CH Estúdio Web para arquitetura, clínicas e marcas independentes.",
+      },
+      { property: "og:title", content: "Projetos — CH Estúdio Web" },
+      {
+        property: "og:description",
+        content:
+          "Estudos e projetos conceituais criados pela CH Estúdio Web com foco em design autoral e conversão.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: ProjetosPage,
+});
+
+function ProjetosPage() {
+  return (
+    <div>
+      <section className="border-b border-border pt-28 pb-16 sm:pt-36 sm:pb-20">
+        <div className="studio-container">
+          <p className="studio-eyebrow">Portfólio conceitual</p>
+          <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+            Estética limpa pensada para valorizar negócios reais.
+          </h1>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Abaixo estão estudos de direção visual e estrutura que mostram o padrão de entrega da CH
+            Estúdio Web para escritórios, clínicas e marcas brasileiras.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-16 sm:py-24">
+        <div className="studio-container space-y-16 sm:space-y-24">
+          {SHOWCASE_PROJECTS.map((project, index) => (
+            <article
+              key={project.id}
+              className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12"
+            >
+              <div
+                className={
+                  index % 2 === 1
+                    ? "overflow-hidden rounded-lg border border-border bg-card lg:order-2 lg:col-span-7"
+                    : "overflow-hidden rounded-lg border border-border bg-card lg:col-span-7"
+                }
+              >
+                <img
+                  src={project.imageUrl}
+                  alt={project.imageAlt}
+                  className="aspect-16/10 w-full object-cover"
+                />
+              </div>
+
+              <div className={index % 2 === 1 ? "lg:order-1 lg:col-span-5" : "lg:col-span-5"}>
+                <p className="text-xs font-medium tracking-[0.2em] text-primary uppercase">
+                  {project.category}
+                </p>
+                <h2 className="mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
+                  {project.name}
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                  {project.summary}
+                </p>
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {project.deliverables.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-md border border-border bg-surface-elevated px-3 py-1 text-xs text-muted-foreground"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-8">
+                  <Button asChild variant="heroOutline" size="lg">
+                    <Link to="/contato">
+                      Quero um projeto neste padrão
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

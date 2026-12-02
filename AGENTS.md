@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Keep agency service offerings, process steps, showcase projects, and contact details centralized in `src/data/studio.ts` so every route shares one source of truth.
+- Keep quote form validation pure in `src/lib/quote-validation.ts` so form rules remain unit-tested independently of route rendering.

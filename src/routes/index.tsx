@@ -1,23 +1,223 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import studioHero from "@/assets/studio-hero.jpg.asset.json";
+import { Button } from "@/components/ui/button";
+import {
+  PROCESS_STEPS,
+  SHOWCASE_PROJECTS,
+  STUDIO_CONTACT,
+  STUDIO_SERVICES,
+} from "@/data/studio";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "CH Estúdio Web — Sites Sob Medida para Pequenos Negócios" },
+      {
+        name: "description",
+        content:
+          "Criamos sites institucionais, landing pages e lojas online sob medida para empresas, clínicas, escritórios e prestadores de serviço.",
+      },
+      { property: "og:title", content: "CH Estúdio Web — Sites Sob Medida para Pequenos Negócios" },
+      {
+        property: "og:description",
+        content:
+          "Presença digital rápida, limpa e pensada para transformar visitantes em pedidos de orçamento.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div>
+      {/* Full-bleed Studio Hero */}
+      <section className="relative flex min-h-[min(86vh,46rem)] items-center overflow-hidden pt-24 pb-20 sm:pt-32 sm:pb-28">
+        <img
+          src={studioHero.url}
+          alt="Ambiente arquitetônico escuro da CH Estúdio Web com feixe de luz azul-índigo"
+          className="absolute inset-0 h-full w-full object-cover object-right"
+        />
+        <div className="hero-scrim absolute inset-0" aria-hidden="true" />
+
+        <div className="studio-container relative z-10">
+          <div className="max-w-2xl">
+            <p className="studio-eyebrow">CH Estúdio Web</p>
+            <h1 className="mt-5 text-4xl leading-[1.06] font-semibold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+              Sites sob medida para fazer sua empresa crescer.
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Desenvolvemos sites rápidos, claros e autorais para clínicas, escritórios, comércios e
+              prestadores de serviço transformarem visitas em pedidos de orçamento.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <Button asChild variant="hero" size="xl">
+                <Link to="/contato">
+                  Pedir orçamento
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button asChild variant="heroOutline" size="xl">
+                <Link to="/servicos">Conhecer serviços</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Serviços */}
+      <section className="border-t border-border py-20 sm:py-28">
+        <div className="studio-container">
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div className="max-w-xl">
+              <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
+                O que construímos para o seu negócio
+              </h2>
+              <p className="mt-3 text-base text-muted-foreground">
+                Estruturas digitais enxutas, sob medida para a realidade de quem precisa gerar
+                confiança e contatos todos os dias.
+              </p>
+            </div>
+            <Link
+              to="/servicos"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary-glow"
+            >
+              Ver todos os detalhes
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {STUDIO_SERVICES.map((service) => (
+              <article
+                key={service.id}
+                className="flex flex-col justify-between rounded-lg border border-border bg-card p-7 transition-colors hover:border-primary/50"
+              >
+                <div>
+                  <span className="font-display text-sm font-medium tracking-[0.2em] text-primary">
+                    {service.index}
+                  </span>
+                  <h3 className="mt-4 text-xl font-semibold text-foreground">{service.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    {service.shortDescription}
+                  </p>
+                </div>
+                <p className="mt-8 border-t border-border pt-4 text-xs tracking-[0.14em] text-muted-foreground uppercase">
+                  Prazo médio: <span className="text-foreground">{service.timeline}</span>
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Processo */}
+      <section className="border-t border-border bg-surface-band py-20 sm:py-28">
+        <div className="studio-container">
+          <div className="max-w-xl">
+            <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
+              Um processo direto, do diagnóstico ao ar
+            </h2>
+            <p className="mt-3 text-base text-muted-foreground">
+              Você acompanha cada etapa sem termos complicados e aprova o visual antes de publicar.
+            </p>
+          </div>
+
+          <ol className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS_STEPS.map((step) => (
+              <li key={step.number} className="border-t border-border pt-6">
+                <span className="font-display text-sm font-medium tracking-[0.2em] text-primary">
+                  {step.number}
+                </span>
+                <h3 className="mt-3 text-lg font-semibold text-foreground">{step.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                  {step.description}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Portfólio Conceitual */}
+      <section className="border-t border-border py-20 sm:py-28">
+        <div className="studio-container">
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div className="max-w-xl">
+              <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
+                Projetos conceituais em destaque
+              </h2>
+              <p className="mt-3 text-base text-muted-foreground">
+                Estudos criados para mostrar o nível de acabamento, leitura e velocidade que
+                entregamos em cada site.
+              </p>
+            </div>
+            <Link
+              to="/projetos"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary-glow"
+            >
+              Explorar projetos
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-12 grid gap-8 lg:grid-cols-3">
+            {SHOWCASE_PROJECTS.map((project) => (
+              <article
+                key={project.id}
+                className="group overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-primary/50"
+              >
+                <div className="overflow-hidden">
+                  <img
+                    src={project.imageUrl}
+                    alt={project.imageAlt}
+                    className="aspect-16/10 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="p-6">
+                  <p className="text-xs font-medium tracking-[0.18em] text-primary uppercase">
+                    {project.category}
+                  </p>
+                  <h3 className="mt-2 text-xl font-semibold text-foreground">{project.name}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                    {project.summary}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Final */}
+      <section className="border-t border-border bg-surface-band py-20 sm:py-28">
+        <div className="studio-container flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl font-semibold text-foreground sm:text-5xl">
+              Pronto para ter um site à altura do seu trabalho?
+            </h2>
+            <p className="mt-4 text-base text-muted-foreground sm:text-lg">
+              Conte o que sua empresa precisa e receba uma proposta clara de prazo e investimento.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <Button asChild variant="hero" size="xl">
+              <Link to="/contato">
+                Pedir orçamento
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+            <Button asChild variant="heroOutline" size="xl">
+              <a href={STUDIO_CONTACT.whatsappUrl} target="_blank" rel="noreferrer">
+                WhatsApp {STUDIO_CONTACT.whatsappDisplay}
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
