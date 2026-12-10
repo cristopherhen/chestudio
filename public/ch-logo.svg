@@ -1,0 +1,31 @@
+<svg viewBox="0 0 124 104" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CH Estudio">
+  <defs>
+    <linearGradient id="ch-gradient" x1="12" y1="92" x2="112" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E63600" />
+      <stop offset="52%" stop-color="#FF4D1C" />
+      <stop offset="100%" stop-color="#FF9E64" />
+    </linearGradient>
+    <mask id="ch-mask">
+      <rect width="124" height="104" fill="black" />
+      <!-- Silhueta externa contínua -->
+      <g stroke="white" stroke-width="12.5" stroke-linecap="butt" stroke-linejoin="miter" fill="none">
+        <path d="M 51 35 A 25 25 0 1 0 55 75 L 97 25" />
+        <path d="M 65 20 L 65 89" />
+        <path d="M 65 59 L 94 59" />
+        <path d="M 94 42 L 94 89" />
+      </g>
+      <!-- Seta superior -->
+      <polygon points="111,10 78,18 106,42" fill="white" stroke="white" stroke-width="3" stroke-linejoin="miter" />
+      <!-- Recorte interno formando o traço duplo -->
+      <g stroke="black" stroke-width="6.4" stroke-linecap="butt" stroke-linejoin="miter" fill="none">
+        <path d="M 51 35 A 25 25 0 1 0 55 75 L 97 25" />
+        <path d="M 65 20 L 65 89" />
+        <path d="M 65 59 L 94 59" />
+        <path d="M 94 42 L 94 89" />
+      </g>
+      <!-- Recorte interno da seta -->
+      <polygon points="104.5,15.5 85.5,20.5 101.5,34.5" fill="black" />
+    </mask>
+  </defs>
+  <rect width="124" height="104" fill="url(#ch-gradient)" mask="url(#ch-mask)" />
+</svg>
