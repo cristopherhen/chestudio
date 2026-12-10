@@ -35,8 +35,9 @@ function ServicosPage() {
             Soluções web sob medida para cada fase do seu negócio.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Sem pacotes engessados nem modelos prontos. Desenhamos e programamos cada site com foco
-            em clareza, velocidade e geração real de contatos para sua empresa.
+            Sem pacotes engessados nem modelos prontos. Desenhamos e construímos cada site com IA,
+            sob direção humana, com foco em clareza, velocidade e geração real de contatos para sua
+            empresa.
           </p>
         </div>
       </section>
@@ -69,7 +70,10 @@ function ServicosPage() {
                 </h3>
                 <ul className="mt-5 space-y-3.5">
                   {service.deliverables.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-sm text-foreground sm:text-base">
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 text-sm text-foreground sm:text-base"
+                    >
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
