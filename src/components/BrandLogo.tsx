@@ -28,9 +28,9 @@ export function BrandLogo({ layout = "horizontal", size = "md", className }: Bra
     >
       <defs>
         <linearGradient id={gradId} x1="12" y1="92" x2="112" y2="12" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="oklch(0.46 0.115 270)" />
-          <stop offset="52%" stopColor="oklch(0.60 0.125 268)" />
-          <stop offset="100%" stopColor="oklch(0.75 0.125 265)" />
+          <stop offset="0%" stopColor="oklch(0.58 0.22 32)" />
+          <stop offset="52%" stopColor="oklch(0.66 0.20 36)" />
+          <stop offset="100%" stopColor="oklch(0.76 0.15 48)" />
         </linearGradient>
         <mask id={maskId}>
           <rect width="124" height="104" fill="black" />
