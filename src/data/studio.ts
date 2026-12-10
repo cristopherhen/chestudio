@@ -79,7 +79,7 @@ export const STUDIO_SERVICES: StudioService[] = [
     shortDescription:
       "Catálogos digitais, e-commerces enxutos e interfaces personalizadas para negócios prontos para vender online.",
     fullDescription:
-      "Para marcas que precisam ir além do básico: vitrines online organizadas, sistemas de agendamento ou áreas personalizadas construídas com código limpo e escalável.",
+      "Para marcas que precisam ir além do básico: vitrines online organizadas, sistemas de agendamento ou áreas personalizadas construídas do zero com IA sob direção humana, com estrutura limpa e escalável.",
     timeline: "3 a 5 semanas",
     deliverables: [
       "Vitrine de produtos ou catálogo interativo sob medida",
@@ -101,19 +101,19 @@ export const PROCESS_STEPS: ProcessStep[] = [
     number: "02",
     title: "Direção Visual",
     description:
-      "Criamos um layout limpo e alinhado à sua marca para você aprovar cada detalhe antes do código.",
+      "Você aprova o visual antes de qualquer construção: cores, textos e estrutura alinhados à sua marca.",
   },
   {
     number: "03",
-    title: "Desenvolvimento",
+    title: "IA constrói",
     description:
-      "Construímos o site com código moderno, carregamento rápido e adaptação precisa para celular e desktop.",
+      "A IA constrói o site do zero a partir da direção aprovada: estrutura, textos e código em dias, não meses.",
   },
   {
     number: "04",
     title: "Lançamento",
     description:
-      "Publicamos no seu domínio, testamos formulários e velocidade e entregamos tudo pronto para gerar contatos.",
+      "O Cristopher revisa cada detalhe, ajusta o que for preciso e publica no seu domínio, com formulários e velocidade testados.",
   },
 ];
 
@@ -123,7 +123,8 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     name: "Rico Importados",
     category: "Catálogo Digital & Pedidos via WhatsApp",
     imageUrl: projetoRicoImportados.url,
-    imageAlt: "Tela inicial do site Rico Importados com identidade escura e dourada para venda de perfumes importados originais",
+    imageAlt:
+      "Tela inicial do site Rico Importados com identidade escura e dourada para venda de perfumes importados originais",
     summary:
       "Vitrine digital para loja de perfumes importados originais em Porto Alegre, com filtro por categoria, sacola de produtos e fechamento direto pelo WhatsApp para tele-entrega no RS e envios para todo o Brasil.",
     deliverables: ["Catálogo por Categoria", "Sacola de Pedidos", "Fechamento via WhatsApp"],
@@ -134,7 +135,8 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     name: "Espaço Veicoli & Pub",
     category: "Site Institucional, Estoque & Cardápio Digital",
     imageUrl: projetoVeicoliPub.url,
-    imageAlt: "Tela inicial do site Espaço Veicoli & Pub destacando carros seminovos, clássicos e o ambiente do pub em Porto Alegre",
+    imageAlt:
+      "Tela inicial do site Espaço Veicoli & Pub destacando carros seminovos, clássicos e o ambiente do pub em Porto Alegre",
     summary:
       "Plataforma completa para concessionária de seminovos e clássicos integrada a pub com coquetelaria autoral em Porto Alegre, unindo vitrine de estoque, cardápio digital e painel administrativo.",
     deliverables: ["Vitrine de Veículos", "Cardápio Digital", "Painel Administrativo"],
