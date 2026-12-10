@@ -1,4 +1,3 @@
-import projetoRicoImportados from "@/assets/projeto-rico-importados.png.asset.json";
 import projetoVeicoliPub from "@/assets/projeto-veicoli-garage-pub.png.asset.json";
 
 export type ServiceId = "site-institucional" | "landing-page" | "loja-sob-medida";
@@ -118,18 +117,6 @@ export const PROCESS_STEPS: ProcessStep[] = [
 ];
 
 export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
-  {
-    id: "rico-importados",
-    name: "Rico Importados",
-    category: "Catálogo Digital & Pedidos via WhatsApp",
-    imageUrl: projetoRicoImportados.url,
-    imageAlt:
-      "Tela inicial do site Rico Importados com identidade escura e dourada para venda de perfumes importados originais",
-    summary:
-      "Vitrine digital para loja de perfumes importados originais em Porto Alegre, com filtro por categoria, sacola de produtos e fechamento direto pelo WhatsApp para tele-entrega no RS e envios para todo o Brasil.",
-    deliverables: ["Catálogo por Categoria", "Sacola de Pedidos", "Fechamento via WhatsApp"],
-    serviceId: "loja-sob-medida",
-  },
   {
     id: "espaco-veicoli-pub",
     name: "Espaço Veicoli & Pub",
