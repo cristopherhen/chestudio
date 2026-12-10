@@ -84,18 +84,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CH Estúdio Web — Desenvolvimento de Sites Sob Medida" },
+      { title: "CH Estúdio — Sites criados por IA, dirigidos por humanos" },
       {
         name: "description",
         content:
-          "Agência de desenvolvimento web especializada em sites institucionais, landing pages e lojas online para empresas, clínicas e escritórios.",
+          "Sites criados por IA, dirigidos por humanos: sites institucionais, landing pages e lojas online sob medida para empresas, clínicas e escritórios.",
       },
       { name: "author", content: "CH Estúdio Web" },
-      { property: "og:title", content: "CH Estúdio Web — Desenvolvimento de Sites Sob Medida" },
+      { property: "og:title", content: "CH Estúdio — Sites criados por IA, dirigidos por humanos" },
       {
         property: "og:description",
         content:
-          "Sites rápidos, autorais e preparados para gerar pedidos de orçamento para o seu negócio.",
+          "Sites criados por IA, dirigidos por humanos — rápidos, autorais e preparados para gerar pedidos de orçamento para o seu negócio.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -115,6 +115,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "icon", href: "/ch-logo.svg", type: "image/svg+xml" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
