@@ -12,7 +12,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "A IA constrói seu site do zero em dias, não em meses — e o Cristopher dirige cada detalhe, do diagnóstico ao lançamento.",
+          "A IA constrói seu site do zero em dias, não em meses — e a empresa dirige cada detalhe, do diagnóstico ao lançamento.",
       },
       { property: "og:title", content: "CH Estúdio — Sites criados por IA, dirigidos por humanos" },
       {
@@ -46,7 +46,7 @@ function Index() {
               Sites criados por IA, dirigidos por humanos.
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              A IA constrói seu site do zero em dias, não em meses — e o Cristopher dirige cada
+              A IA constrói seu site do zero em dias, não em meses — e a empresa dirige cada
               detalhe, do diagnóstico ao lançamento. Rápido, claro e autoral, para clínicas,
               escritórios, comércios e prestadores de serviço transformarem visitas em pedidos de
               orçamento.
@@ -172,8 +172,8 @@ function Index() {
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
             Nada de template pronto: cada site nasce do zero, construído por IA a partir do
-            diagnóstico do seu negócio — e cada decisão passa pelo Cristopher antes de ir ao ar.
-            Você acompanha tudo e aprova o visual antes do lançamento.
+            diagnóstico do seu negócio — e cada decisão passa pela empresa antes de ir ao ar. Você
+            acompanha tudo e aprova o visual antes do lançamento.
           </p>
         </div>
       </section>
@@ -233,12 +233,12 @@ function Index() {
         <div className="studio-container max-w-3xl">
           <p className="studio-eyebrow">Quem faz</p>
           <h2 className="mt-4 text-3xl font-semibold text-foreground sm:text-4xl">
-            Dirigido pelo Cristopher, do primeiro diagnóstico ao lançamento
+            Dirigido pela empresa, do primeiro diagnóstico ao lançamento
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            O CH Estúdio é dirigido pelo Cristopher Henrique, de Porto Alegre/RS. Ele usa IA para
-            construir cada site do zero e dirige pessoalmente cada projeto — do primeiro diagnóstico
-            ao lançamento — com atendimento remoto para todo o Brasil.
+            O CH Estúdio é um estúdio de Porto Alegre/RS. A empresa usa IA para construir cada site
+            do zero e dirige cada projeto — do primeiro diagnóstico ao lançamento — com atendimento
+            remoto para todo o Brasil.
           </p>
           <div className="mt-8">
             <Button asChild variant="whatsapp" size="xl">
