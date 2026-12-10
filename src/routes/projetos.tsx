@@ -10,7 +10,7 @@ export const Route = createFileRoute("/projetos")({
       {
         name: "description",
         content:
-          "Conheça projetos reais desenvolvidos pela CH Estúdio Web, incluindo Rico Importados e Espaço Veicoli & Pub.",
+          "Conheça projetos reais desenvolvidos pela CH Estúdio Web, como o Espaço Veicoli & Pub.",
       },
       { property: "og:title", content: "Projetos — CH Estúdio Web" },
       {
