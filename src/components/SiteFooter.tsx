@@ -13,6 +13,9 @@ export function SiteFooter() {
               Desenvolvimento de sites sob medida para empresas, clínicas, escritórios e prestadores
               de serviço.
             </p>
+            <p className="mt-2 text-sm font-medium text-foreground/85">
+              Sites criados por IA, dirigidos por humanos.
+            </p>
           </div>
 
           <div className="grid grid-cols-2 gap-10 text-sm sm:gap-16">
