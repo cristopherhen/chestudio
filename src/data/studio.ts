@@ -113,7 +113,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     number: "04",
     title: "Lançamento",
     description:
-      "O Cristopher revisa cada detalhe, ajusta o que for preciso e publica no seu domínio, com formulários e velocidade testados.",
+      "A empresa revisa cada detalhe, ajusta o que for preciso e publica no seu domínio, com formulários e velocidade testados.",
   },
 ];
 
