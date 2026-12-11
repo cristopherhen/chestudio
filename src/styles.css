@@ -30,8 +30,9 @@
  */
 
 @theme inline {
-  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -84,12 +85,12 @@
 :root {
   color-scheme: dark;
   --radius: 0.5rem;
-  --background: oklch(0.13 0.012 262);
-  --foreground: oklch(0.955 0.006 260);
-  --card: oklch(0.165 0.015 262);
-  --card-foreground: oklch(0.955 0.006 260);
-  --popover: oklch(0.165 0.015 262);
-  --popover-foreground: oklch(0.955 0.006 260);
+  --background: oklch(0.13 0.006 70);
+  --foreground: oklch(0.93 0.005 75);
+  --card: oklch(0.165 0.006 70);
+  --card-foreground: oklch(0.93 0.005 75);
+  --popover: oklch(0.165 0.006 70);
+  --popover-foreground: oklch(0.93 0.005 75);
   --primary: oklch(0.66 0.2 36);
   --primary-foreground: oklch(0.12 0.012 262);
   --primary-glow: oklch(0.75 0.15 45);
@@ -97,44 +98,44 @@
   --whatsapp-foreground: oklch(0.13 0.015 155);
   --whatsapp-hover: oklch(0.75 0.17 150);
   --brand-line: oklch(0.6 0.2 36);
-  --surface-band: oklch(0.155 0.014 262);
-  --surface-elevated: oklch(0.195 0.018 263);
-  --secondary: oklch(0.205 0.017 262);
-  --secondary-foreground: oklch(0.93 0.008 260);
-  --muted: oklch(0.2 0.016 262);
-  --muted-foreground: oklch(0.7 0.018 262);
-  --accent: oklch(0.24 0.028 266);
-  --accent-foreground: oklch(0.955 0.006 260);
+  --surface-band: oklch(0.155 0.006 70);
+  --surface-elevated: oklch(0.195 0.007 70);
+  --secondary: oklch(0.205 0.007 70);
+  --secondary-foreground: oklch(0.93 0.005 75);
+  --muted: oklch(0.2 0.006 70);
+  --muted-foreground: oklch(0.72 0.008 70);
+  --accent: oklch(0.24 0.01 70);
+  --accent-foreground: oklch(0.93 0.005 75);
   --destructive: oklch(0.62 0.21 25);
   --destructive-foreground: oklch(0.98 0.004 260);
-  --border: oklch(0.265 0.02 264);
-  --input: oklch(0.265 0.02 264);
+  --border: oklch(0.27 0.008 70);
+  --input: oklch(0.27 0.008 70);
   --ring: oklch(0.66 0.2 36);
   --chart-1: oklch(0.66 0.2 36);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.52 0.09 250);
   --chart-4: oklch(0.78 0.12 85);
   --chart-5: oklch(0.72 0.14 45);
-  --sidebar: oklch(0.15 0.014 262);
-  --sidebar-foreground: oklch(0.955 0.006 260);
+  --sidebar: oklch(0.15 0.006 70);
+  --sidebar-foreground: oklch(0.93 0.005 75);
   --sidebar-primary: oklch(0.66 0.2 36);
   --sidebar-primary-foreground: oklch(0.12 0.012 262);
-  --sidebar-accent: oklch(0.21 0.018 263);
-  --sidebar-accent-foreground: oklch(0.955 0.006 260);
-  --sidebar-border: oklch(0.265 0.02 264);
+  --sidebar-accent: oklch(0.21 0.007 70);
+  --sidebar-accent-foreground: oklch(0.93 0.005 75);
+  --sidebar-border: oklch(0.27 0.008 70);
   --sidebar-ring: oklch(0.66 0.2 36);
   --gradient-brand: linear-gradient(135deg, oklch(0.58 0.22 32), oklch(0.74 0.16 45));
   --gradient-hero-scrim: linear-gradient(
     100deg,
-    oklch(0.13 0.012 262 / 0.96) 0%,
-    oklch(0.13 0.012 262 / 0.84) 48%,
-    oklch(0.13 0.012 262 / 0.38) 100%
+    oklch(0.13 0.006 70 / 0.96) 0%,
+    oklch(0.13 0.006 70 / 0.84) 48%,
+    oklch(0.13 0.006 70 / 0.38) 100%
   );
   --gradient-hero-bottom: linear-gradient(
     180deg,
-    oklch(0.13 0.012 262 / 0.25) 0%,
+    oklch(0.13 0.006 70 / 0.25) 0%,
     transparent 32%,
-    oklch(0.13 0.012 262) 100%
+    oklch(0.13 0.006 70) 100%
   );
   --shadow-brand: 0 18px 46px -16px oklch(0.66 0.2 36 / 0.42);
   --shadow-whatsapp: 0 14px 36px -12px oklch(0.69 0.175 150 / 0.48);
@@ -142,12 +143,12 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.13 0.012 262);
-  --foreground: oklch(0.955 0.006 260);
-  --card: oklch(0.165 0.015 262);
-  --card-foreground: oklch(0.955 0.006 260);
-  --popover: oklch(0.165 0.015 262);
-  --popover-foreground: oklch(0.955 0.006 260);
+  --background: oklch(0.13 0.006 70);
+  --foreground: oklch(0.93 0.005 75);
+  --card: oklch(0.165 0.006 70);
+  --card-foreground: oklch(0.93 0.005 75);
+  --popover: oklch(0.165 0.006 70);
+  --popover-foreground: oklch(0.93 0.005 75);
   --primary: oklch(0.66 0.2 36);
   --primary-foreground: oklch(0.12 0.012 262);
   --primary-glow: oklch(0.75 0.15 45);
@@ -155,18 +156,18 @@
   --whatsapp-foreground: oklch(0.13 0.015 155);
   --whatsapp-hover: oklch(0.75 0.17 150);
   --brand-line: oklch(0.6 0.2 36);
-  --surface-band: oklch(0.155 0.014 262);
-  --surface-elevated: oklch(0.195 0.018 263);
-  --secondary: oklch(0.205 0.017 262);
-  --secondary-foreground: oklch(0.93 0.008 260);
-  --muted: oklch(0.2 0.016 262);
-  --muted-foreground: oklch(0.7 0.018 262);
-  --accent: oklch(0.24 0.028 266);
-  --accent-foreground: oklch(0.955 0.006 260);
+  --surface-band: oklch(0.155 0.006 70);
+  --surface-elevated: oklch(0.195 0.007 70);
+  --secondary: oklch(0.205 0.007 70);
+  --secondary-foreground: oklch(0.93 0.005 75);
+  --muted: oklch(0.2 0.006 70);
+  --muted-foreground: oklch(0.72 0.008 70);
+  --accent: oklch(0.24 0.01 70);
+  --accent-foreground: oklch(0.93 0.005 75);
   --destructive: oklch(0.62 0.21 25);
   --destructive-foreground: oklch(0.98 0.004 260);
-  --border: oklch(0.265 0.02 264);
-  --input: oklch(0.265 0.02 264);
+  --border: oklch(0.27 0.008 70);
+  --input: oklch(0.27 0.008 70);
   --ring: oklch(0.66 0.2 36);
 }
 
@@ -203,6 +204,48 @@
 
 @utility bg-brand-gradient {
   background-image: var(--gradient-brand);
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-foreground);
+}
+
+@utility text-outline-primary {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-primary);
+}
+
+@utility studio-mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes intro-load {
+  to {
+    width: 100%;
+  }
+}
+
+.animate-intro-load {
+  animation: intro-load 1.35s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards;
 }
 
 @layer base {
