@@ -1,9 +1,15 @@
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import studioHero from "@/assets/studio-hero.jpg.asset.json";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { PROCESS_STEPS, SHOWCASE_PROJECTS, STUDIO_CONTACT, STUDIO_SERVICES } from "@/data/studio";
+import { BeforeAfter } from "@/components/BeforeAfter";
+import { FaqList } from "@/components/FaqList";
+import { IntroScreen } from "@/components/IntroScreen";
+import { Marquee } from "@/components/Marquee";
+import { ProjectBuilder } from "@/components/ProjectBuilder";
+import { SectionHead } from "@/components/SectionHead";
+import { ServicesAccordion } from "@/components/ServicesAccordion";
+import { PROCESS_STEPS, SHOWCASE_PROJECTS } from "@/data/studio";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,257 +33,428 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const PRINCIPLES = [
+  {
+    number: "P—01",
+    title: "Transparência sobre a IA",
+    text: "Você sabe exatamente como o seu site foi feito: gerado por inteligência artificial, dirigido e revisado por gente. Se uma agência promete “tudo à mão” em 2026, desconfie — provavelmente só está cobrando mais pelo mesmo processo.",
+  },
+  {
+    number: "P—02",
+    title: "Velocidade sem perder qualidade",
+    text: "A IA constrói rápido, e é isso que encurta o prazo. Mas rápido não significa de qualquer jeito: a etapa de revisão humana existe justamente para o site não sair com cara de rascunho automático.",
+  },
+  {
+    number: "P—03",
+    title: "Original, não replicado",
+    text: "Cada projeto começa do zero, a partir do seu briefing. A IA não entrega o mesmo layout que entregou para o seu concorrente: direção diferente gera resultado diferente.",
+  },
+  {
+    number: "P—04",
+    title: "Performance e SEO desde a base",
+    text: "Código enxuto, imagens otimizadas, estrutura semântica e metadados configurados desde o primeiro dia — para o site abrir rápido até no 4G e o Google conseguir encontrar e entender o seu negócio.",
+  },
+  {
+    number: "P—05",
+    title: "Você é dono do site",
+    text: "Domínio, hospedagem e conteúdo no seu nome, sempre. Nada de refém de agência — nem de ferramenta: se um dia quiser levar o site para outro lugar, ele vai com você.",
+  },
+];
+
+const HERO_FACTS = [
+  {
+    term: "Foco",
+    value: "Sites & sistemas web",
+    detail: "landing pages até full stack",
+  },
+  {
+    term: "Como é feito",
+    value: "Gerado por IA, do zero",
+    detail: "sem template, sem construtor pronto",
+  },
+  {
+    term: "Direção",
+    value: "Humana, em cada etapa",
+    detail: "briefing, revisão e aprovação sua",
+  },
+  {
+    term: "Entrega",
+    value: "Rápida e completa",
+    detail: "responsivo, SEO e performance",
+  },
+];
+
+function useLocalClock() {
+  const [time, setTime] = useState("--:--");
+  useEffect(() => {
+    function tick() {
+      try {
+        setTime(
+          new Intl.DateTimeFormat("pt-BR", {
+            hour: "2-digit",
+            minute: "2-digit",
+          }).format(new Date()),
+        );
+      } catch {
+        setTime("");
+      }
+    }
+    tick();
+    const id = window.setInterval(tick, 20000);
+    return () => window.clearInterval(id);
+  }, []);
+  return time;
+}
+
 function Index() {
+  const [introDone, setIntroDone] = useState(false);
+  const clock = useLocalClock();
+
   return (
     <div>
-      {/* Full-bleed Studio Hero */}
-      <section className="relative flex min-h-[min(86vh,46rem)] items-center overflow-hidden pt-24 pb-20 sm:pt-32 sm:pb-28">
-        <img
-          src={studioHero.url}
-          alt="Ambiente arquitetônico escuro da CH Estúdio Web com feixe de luz laranja"
-          className="absolute inset-0 h-full w-full object-cover object-right"
-        />
-        <div className="hero-scrim absolute inset-0" aria-hidden="true" />
+      <IntroScreen onDone={() => setIntroDone(true)} />
 
-        <div className="studio-container relative z-10">
-          <div className="max-w-2xl">
-            <p className="studio-eyebrow">IA construindo — dirigido por humanos</p>
-            <h1 className="mt-5 text-4xl leading-[1.06] font-semibold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-              Sites criados por IA, dirigidos por humanos.
+      <div inert={!introDone} aria-hidden={!introDone}>
+        {/* Hero */}
+        <section id="topo" className="pt-28 pb-16 sm:pt-36 sm:pb-20">
+          <div className="studio-container">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <span className="studio-mono flex items-center gap-2 text-foreground">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-2 w-2 animate-pulse rounded-full bg-primary"
+                />
+                Aceitando novos projetos
+              </span>
+              <span className="studio-mono text-muted-foreground">
+                IA construindo — dirigido por humanos
+              </span>
+              <span className="studio-mono text-muted-foreground">{clock} — hora local</span>
+            </div>
+
+            <h1 className="mt-8 font-display text-[clamp(2.9rem,8.5vw,6.75rem)] leading-[0.98] font-black tracking-tight text-foreground">
+              <span className="block">Sites criados</span>
+              <span className="text-outline block">por IA,</span>
+              <span className="block">
+                dirigidos por <span className="text-primary">humanos.</span>
+              </span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              A IA constrói seu site do zero em dias, não em meses — e a empresa dirige cada
-              detalhe, do diagnóstico ao lançamento. Rápido, claro e autoral, para clínicas,
-              escritórios, comércios e prestadores de serviço transformarem visitas em pedidos de
-              orçamento.
+
+            <div className="mt-12 grid gap-12 lg:grid-cols-[1.35fr_1fr]">
+              <div>
+                <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                  A <strong className="text-foreground">CH Estudio</strong> não esconde o jogo: quem
+                  constrói os nossos sites é a{" "}
+                  <strong className="text-foreground">inteligência artificial</strong> — do zero,
+                  linha por linha, sem template pronto e sem arrastar-e-soltar. O trabalho humano
+                  entra onde ele realmente importa:{" "}
+                  <strong className="text-foreground">
+                    entender o seu negócio, dirigir a IA, revisar cada entrega e garantir que o
+                    resultado tenha a sua cara
+                  </strong>
+                  . De uma landing page a um site full stack completo.
+                </p>
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <Button asChild variant="hero" size="xl">
+                    <a href="#montar">Montar meu projeto ↓</a>
+                  </Button>
+                  <Button asChild variant="heroOutline" size="xl">
+                    <a href="#servicos">Ver o que fazemos</a>
+                  </Button>
+                </div>
+              </div>
+
+              <dl className="border-t border-border">
+                {HERO_FACTS.map((fact) => (
+                  <div
+                    key={fact.term}
+                    className="flex items-baseline justify-between gap-6 border-b border-border py-4"
+                  >
+                    <dt className="studio-mono shrink-0 text-muted-foreground">{fact.term}</dt>
+                    <dd className="text-right">
+                      <span className="block text-sm font-bold text-foreground sm:text-base">
+                        {fact.value}
+                      </span>
+                      <span className="mt-0.5 block text-xs text-muted-foreground">
+                        {fact.detail}
+                      </span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <Marquee />
+
+        {/* Faixa de estatísticas */}
+        <section className="border-b border-border bg-surface-band py-10">
+          <div className="studio-container grid gap-8 sm:grid-cols-3">
+            <div>
+              <p className="font-display text-3xl font-semibold text-foreground">12+</p>
+              <p className="mt-1 text-sm text-muted-foreground">Projetos entregues</p>
+            </div>
+            <div>
+              <p className="font-display text-3xl font-semibold text-foreground">2 semanas</p>
+              <p className="mt-1 text-sm text-muted-foreground">Prazo médio de entrega</p>
+            </div>
+            <div>
+              <p className="font-display text-3xl font-semibold text-foreground">
+                Direto com o estúdio
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">Suporte</p>
+            </div>
+          </div>
+        </section>
+
+        {/* 01 — Manifesto */}
+        <section id="estudio" className="scroll-mt-24 py-20 sm:py-28">
+          <div className="studio-container">
+            <SectionHead
+              index="01"
+              title="Um estúdio movido a IA — e sem vergonha disso."
+              description="A maioria das agências já usa IA escondido. A CH Estudio faz o contrário: coloca isso na vitrine. A IA constrói, o humano dirige. Você ganha a velocidade da máquina sem abrir mão de critério, revisão e alguém de verdade respondendo pelo projeto."
+            />
+
+            <blockquote className="mt-12 max-w-4xl font-display text-3xl leading-tight font-extrabold tracking-tight text-foreground sm:text-4xl">
+              “IA sem direção gera site genérico.{" "}
+              <em className="text-primary not-italic">IA bem dirigida</em> gera o seu site — do
+              zero, só seu.”
+            </blockquote>
+
+            <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-3">
+              {[
+                {
+                  num: "/ A",
+                  title: "Transparência total",
+                  text: "Seu site será criado por inteligência artificial, e você sabe disso desde a primeira conversa. Nada de fingir digitação manual para cobrar mais caro: o valor está na direção, na revisão e no resultado — não no teatro.",
+                },
+                {
+                  num: "/ B",
+                  title: "Do zero, não de template",
+                  text: "A IA não monta seu site a partir de um modelo pronto que mil empresas já usaram. Cada projeto nasce de uma página em branco, a partir do seu briefing: estrutura, visual, textos e funções pensados para o seu negócio.",
+                },
+                {
+                  num: "/ C",
+                  title: "Direção e revisão humanas",
+                  text: "A IA gera, mas não decide sozinha. Cada entrega passa por revisão humana: conferir o conteúdo, ajustar o visual, testar no celular e no computador e corrigir o que a máquina deixou passar. Você aprova antes de ir ao ar.",
+                },
+              ].map((cell) => (
+                <div key={cell.num} className="bg-card p-7">
+                  <span className="studio-mono text-primary">{cell.num}</span>
+                  <h3 className="mt-4 font-display text-xl font-bold text-foreground">
+                    {cell.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{cell.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 02 — Serviços */}
+        <section
+          id="servicos"
+          className="scroll-mt-24 border-t border-border bg-surface-band py-20 sm:py-28"
+        >
+          <div className="studio-container">
+            <SectionHead
+              index="02"
+              title="O que a IA constrói para você"
+              description="Todos os projetos abaixo são criados do zero por inteligência artificial, sob direção da CH Estudio. Toque em cada serviço para ver o que está incluído, o que você recebe no final e o prazo médio. Sem pacote misterioso e sem letra miúda."
+            />
+            <div className="mt-12">
+              <ServicesAccordion />
+            </div>
+            <p className="mt-8">
+              <Link
+                to="/servicos"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary-glow"
+              >
+                Ver todos os serviços em uma página
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </p>
+          </div>
+        </section>
+
+        {/* 03 — Processo */}
+        <section id="processo" className="scroll-mt-24 border-t border-border py-20 sm:py-28">
+          <div className="studio-container">
+            <SectionHead
+              index="03"
+              title="Do primeiro papo ao site no ar"
+              description="Quatro etapas, sem etapa escondida — inclusive a parte da IA, que a gente mostra em vez de esconder. Você sabe o que está acontecendo em cada fase e aprova antes de avançarmos para a próxima."
+            />
+            <ol className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {PROCESS_STEPS.map((step) => (
+                <li key={step.number} className="border-t border-border pt-6">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="font-display text-sm font-medium tracking-[0.2em] text-primary">
+                      {step.number}
+                    </span>
+                    <span className="studio-mono text-muted-foreground">{step.time}</span>
+                  </div>
+                  <h3 className="mt-3 text-lg font-semibold text-foreground">{step.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                    {step.description}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* 04 — Princípios */}
+        <section
+          id="principios"
+          className="scroll-mt-24 border-t border-border bg-surface-band py-20 sm:py-28"
+        >
+          <div className="studio-container">
+            <SectionHead
+              index="04"
+              title="Como trabalhamos com a IA"
+              description="Não são “diferenciais de marketing”. São os compromissos que definem o modelo da CH Estudio — e que entram em todo projeto, sem você precisar pedir."
+            />
+            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {PRINCIPLES.map((principle) => (
+                <article
+                  key={principle.number}
+                  className="rounded-lg border border-border bg-card p-7"
+                >
+                  <span className="studio-mono text-primary">{principle.number}</span>
+                  <h3 className="mt-4 font-display text-xl font-bold text-foreground">
+                    {principle.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    {principle.text}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 05 — Projetos */}
+        <section id="projetos" className="scroll-mt-24 border-t border-border py-20 sm:py-28">
+          <div className="studio-container">
+            <SectionHead
+              index="05"
+              title="Projetos realizados"
+              description="Sites reais desenvolvidos pela CH Estúdio Web com foco em identidade própria, leitura clara e geração de vendas e contatos."
+            />
+            <div className="mt-12 grid gap-8 lg:grid-cols-2">
+              {SHOWCASE_PROJECTS.map((project) => (
+                <article
+                  key={project.id}
+                  className="group overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-primary/50"
+                >
+                  <div className="overflow-hidden">
+                    <img
+                      src={project.imageUrl}
+                      alt={project.imageAlt}
+                      className="aspect-16/10 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <p className="text-xs font-medium tracking-[0.18em] text-primary uppercase">
+                      {project.category}
+                    </p>
+                    <h3 className="mt-2 text-xl font-semibold text-foreground">{project.name}</h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                      {project.summary}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="mt-8">
+              <Link
+                to="/projetos"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary-glow"
+              >
+                Ver detalhes dos projetos
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </p>
+          </div>
+        </section>
+
+        {/* 06 — Antes & depois */}
+        <section
+          id="antes-depois"
+          className="scroll-mt-24 border-t border-border bg-surface-band py-20 sm:py-28"
+        >
+          <div className="studio-container">
+            <SectionHead
+              index="06"
+              title="Antes e depois: template pronto × criado do zero"
+              description="Arraste o controle e compare o mesmo negócio dos dois jeitos: à esquerda, um site montado a partir de um template genérico, igual ao de milhares de empresas; à direita, o site criado do zero pela CH Estudio, com a cara e os textos daquele negócio."
+            />
+            <div className="mt-12">
+              <BeforeAfter />
+            </div>
+          </div>
+        </section>
+
+        {/* 07 — Montar projeto */}
+        <section id="montar" className="scroll-mt-24 border-t border-border py-20 sm:py-28">
+          <div className="studio-container">
+            <SectionHead
+              index="07"
+              title="Monte seu projeto em 30 segundos"
+              description="Escolha o tipo de site, o tamanho e o que ele precisa ter. A gente gera um resumo pronto para você enviar — e já estima o prazo do projeto."
+            />
+            <div className="mt-12">
+              <ProjectBuilder />
+            </div>
+          </div>
+        </section>
+
+        {/* 08 — FAQ */}
+        <section
+          id="faq"
+          className="scroll-mt-24 border-t border-border bg-surface-band py-20 sm:py-28"
+        >
+          <div className="studio-container">
+            <SectionHead
+              index="08"
+              title="Perguntas de quem está começando"
+              description="As dúvidas que ouvimos de todo cliente de primeiro site — respondidas sem rodeio."
+            />
+            <div className="mt-12">
+              <FaqList />
+            </div>
+          </div>
+        </section>
+
+        {/* CTA final */}
+        <section className="border-t border-border py-20 sm:py-28">
+          <div className="studio-container">
+            <p className="studio-mono text-primary">Próximo passo — 09</p>
+            <h2 className="mt-5 max-w-4xl font-display text-[clamp(2.4rem,6.5vw,4.5rem)] leading-[1.02] font-black tracking-tight text-foreground">
+              <span className="block">Seu concorrente</span>
+              <span className="block">já tem um site.</span>
+              <span className="text-outline block">E o seu?</span>
+            </h2>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Monte o resumo do seu projeto no configurador acima e envie direto para a gente pelo
+              WhatsApp. A primeira conversa é só uma conversa: entender o que você precisa e dizer,
+              com franqueza, o que a IA constrói, o que a gente revisa e em quanto tempo seu site
+              pode estar no ar.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Button asChild variant="hero" size="xl">
-                <Link to="/contato">
-                  Pedir orçamento
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                <a href="#montar">Montar meu projeto ↑</a>
               </Button>
-              <Button asChild variant="whatsappOutline" size="xl">
-                <a href={STUDIO_CONTACT.whatsappUrl} target="_blank" rel="noreferrer">
-                  <WhatsAppIcon className="text-whatsapp" />
-                  Chamar no WhatsApp
-                </a>
+              <Button asChild variant="heroOutline" size="xl">
+                <a href="#servicos">Rever os serviços</a>
               </Button>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Faixa de estatísticas */}
-      <section className="border-b border-border bg-surface-band py-10">
-        <div className="studio-container grid gap-8 sm:grid-cols-3">
-          <div>
-            <p className="font-display text-3xl font-semibold text-foreground">12+</p>
-            <p className="mt-1 text-sm text-muted-foreground">Projetos entregues</p>
-          </div>
-          <div>
-            <p className="font-display text-3xl font-semibold text-foreground">2 semanas</p>
-            <p className="mt-1 text-sm text-muted-foreground">Prazo médio de entrega</p>
-          </div>
-          <div>
-            <p className="font-display text-3xl font-semibold text-foreground">
-              Direto com o estúdio
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">Suporte</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Serviços */}
-      <section className="border-t border-border py-20 sm:py-28">
-        <div className="studio-container">
-          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <div className="max-w-xl">
-              <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
-                O que construímos para o seu negócio
-              </h2>
-              <p className="mt-3 text-base text-muted-foreground">
-                Estruturas digitais enxutas, sob medida para a realidade de quem precisa gerar
-                confiança e contatos todos os dias.
-              </p>
-            </div>
-            <Link
-              to="/servicos"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary-glow"
-            >
-              Ver todos os detalhes
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {STUDIO_SERVICES.map((service) => (
-              <article
-                key={service.id}
-                className="flex flex-col justify-between rounded-lg border border-border bg-card p-7 transition-colors hover:border-primary/50"
-              >
-                <div>
-                  <span className="font-display text-sm font-medium tracking-[0.2em] text-primary">
-                    {service.index}
-                  </span>
-                  <h3 className="mt-4 text-xl font-semibold text-foreground">{service.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    {service.shortDescription}
-                  </p>
-                </div>
-                <p className="mt-8 border-t border-border pt-4 text-xs tracking-[0.14em] text-muted-foreground uppercase">
-                  Prazo médio: <span className="text-foreground">{service.timeline}</span>
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Processo */}
-      <section className="border-t border-border bg-surface-band py-20 sm:py-28">
-        <div className="studio-container">
-          <div className="max-w-xl">
-            <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
-              Um processo direto, do diagnóstico ao ar
-            </h2>
-            <p className="mt-3 text-base text-muted-foreground">
-              Você acompanha cada etapa sem termos complicados e aprova o visual antes de publicar.
-            </p>
-          </div>
-
-          <ol className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS_STEPS.map((step) => (
-              <li key={step.number} className="border-t border-border pt-6">
-                <span className="font-display text-sm font-medium tracking-[0.2em] text-primary">
-                  {step.number}
-                </span>
-                <h3 className="mt-3 text-lg font-semibold text-foreground">{step.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                  {step.description}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Como funciona — transparência sobre a IA */}
-      <section className="border-t border-border py-20 sm:py-28">
-        <div className="studio-container max-w-3xl">
-          <p className="studio-eyebrow">Como funciona</p>
-          <h2 className="mt-4 text-3xl font-semibold text-foreground sm:text-4xl">
-            Criado por IA, dirigido por humanos.
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Nada de template pronto: cada site nasce do zero, construído por IA a partir do
-            diagnóstico do seu negócio — e cada decisão passa pela empresa antes de ir ao ar. Você
-            acompanha tudo e aprova o visual antes do lançamento.
-          </p>
-        </div>
-      </section>
-
-      {/* Projetos Realizados */}
-      <section className="border-t border-border py-20 sm:py-28">
-        <div className="studio-container">
-          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <div className="max-w-xl">
-              <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
-                Projetos realizados
-              </h2>
-              <p className="mt-3 text-base text-muted-foreground">
-                Sites reais desenvolvidos pela CH Estúdio Web com foco em identidade própria,
-                leitura clara e geração de vendas e contatos.
-              </p>
-            </div>
-            <Link
-              to="/projetos"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary-glow"
-            >
-              Ver detalhes dos projetos
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-12 grid gap-8 lg:grid-cols-2">
-            {SHOWCASE_PROJECTS.map((project) => (
-              <article
-                key={project.id}
-                className="group overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-primary/50"
-              >
-                <div className="overflow-hidden">
-                  <img
-                    src={project.imageUrl}
-                    alt={project.imageAlt}
-                    className="aspect-16/10 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="p-6">
-                  <p className="text-xs font-medium tracking-[0.18em] text-primary uppercase">
-                    {project.category}
-                  </p>
-                  <h3 className="mt-2 text-xl font-semibold text-foreground">{project.name}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                    {project.summary}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Quem faz */}
-      <section className="border-t border-border bg-surface-band py-20 sm:py-28">
-        <div className="studio-container max-w-3xl">
-          <p className="studio-eyebrow">Quem faz</p>
-          <h2 className="mt-4 text-3xl font-semibold text-foreground sm:text-4xl">
-            Dirigido pela empresa, do primeiro diagnóstico ao lançamento
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            O CH Estúdio é um estúdio de Porto Alegre/RS. A empresa usa IA para construir cada site
-            do zero e dirige cada projeto — do primeiro diagnóstico ao lançamento — com atendimento
-            remoto para todo o Brasil.
-          </p>
-          <div className="mt-8">
-            <Button asChild variant="whatsapp" size="xl">
-              <a href={STUDIO_CONTACT.whatsappUrl} target="_blank" rel="noreferrer">
-                <WhatsAppIcon />
-                Chamar no WhatsApp
-              </a>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Final */}
-      <section className="border-t border-border bg-surface-band py-20 sm:py-28">
-        <div className="studio-container flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-          <div className="max-w-2xl">
-            <h2 className="text-3xl font-semibold text-foreground sm:text-5xl">
-              Pronto para ter um site à altura do seu trabalho?
-            </h2>
-            <p className="mt-4 text-base text-muted-foreground sm:text-lg">
-              Conte o que sua empresa precisa e receba uma proposta clara de prazo e investimento.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <Button asChild variant="hero" size="xl">
-              <Link to="/contato">
-                Pedir orçamento
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button asChild variant="whatsapp" size="xl">
-              <a href={STUDIO_CONTACT.whatsappUrl} target="_blank" rel="noreferrer">
-                <WhatsAppIcon />
-                Chamar no WhatsApp
-              </a>
-            </Button>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }
