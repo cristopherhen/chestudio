@@ -89,9 +89,10 @@ function ContatoPage() {
     <div className="pt-28 pb-20 sm:pt-36 sm:pb-28">
       <div className="studio-container grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
-          <p className="studio-eyebrow">Orçamento</p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-            Vamos tirar o seu novo site do papel.
+          <p className="studio-mono text-primary">Orçamento</p>
+          <h1 className="mt-5 font-display text-[clamp(2.4rem,6vw,4rem)] leading-[1.02] font-black tracking-tight text-foreground">
+            <span className="block">Vamos tirar o seu novo site</span>
+            <span className="text-outline block">do papel.</span>
           </h1>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground">
             Escolha como prefere falar com a gente: envie seu pedido pelo formulário ao lado ou
