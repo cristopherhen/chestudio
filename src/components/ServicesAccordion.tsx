@@ -1,0 +1,87 @@
+import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, Plus } from "lucide-react";
+import { STUDIO_SERVICES } from "@/data/studio";
+import { Button } from "@/components/ui/button";
+
+/**
+ * Serviços expansíveis no estilo da landing original: uma linha por serviço,
+ * com painel que abre mostrando descrição completa, entregas e prazo.
+ */
+export function ServicesAccordion() {
+  const [openIndex, setOpenIndex] = useState(0);
+
+  return (
+    <div className="border-t border-border">
+      {STUDIO_SERVICES.map((service, index) => {
+        const open = openIndex === index;
+        return (
+          <div key={service.id} className="border-b border-border">
+            <button
+              type="button"
+              id={`service-btn-${service.id}`}
+              aria-expanded={open}
+              aria-controls={`service-panel-${service.id}`}
+              onClick={() => setOpenIndex(open ? -1 : index)}
+              className="flex w-full cursor-pointer items-center gap-4 py-6 text-left transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden sm:gap-8"
+            >
+              <span className="studio-mono text-primary">S.{service.index}</span>
+              <span className="flex-1 font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                {service.title}
+              </span>
+              <span className="hidden text-sm text-muted-foreground md:block">{service.tag}</span>
+              <Plus
+                aria-hidden="true"
+                className={`h-5 w-5 shrink-0 text-primary transition-transform duration-300 ${
+                  open ? "rotate-45" : ""
+                }`}
+              />
+            </button>
+
+            <div
+              id={`service-panel-${service.id}`}
+              role="region"
+              aria-labelledby={`service-btn-${service.id}`}
+              className={`grid transition-all duration-300 ease-in-out ${
+                open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="pb-8 pl-0 sm:pl-14">
+                  <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
+                    {service.fullDescription}
+                  </p>
+                  <ul className="mt-5 space-y-2">
+                    {service.deliverables.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-3 text-sm text-foreground sm:text-base"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 inline-block h-1.5 w-1.5 shrink-0 bg-primary"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="studio-mono mt-6 text-muted-foreground">
+                    Prazo médio: <span className="text-foreground">{service.timeline}</span>
+                  </p>
+                  <div className="mt-6">
+                    <Button asChild variant="hero" size="lg">
+                      <Link to="/contato">
+                        Pedir orçamento para este formato
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
