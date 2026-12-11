@@ -5,9 +5,9 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { Button } from "@/components/ui/button";
 
 const NAV_ITEMS = [
-  { to: "/" as const, label: "Início" },
-  { to: "/servicos" as const, label: "Serviços" },
-  { to: "/projetos" as const, label: "Projetos" },
+  { to: "/" as const, label: "Início", index: "01" },
+  { to: "/servicos" as const, label: "Serviços", index: "02" },
+  { to: "/projetos" as const, label: "Projetos", index: "03" },
 ];
 
 export function SiteHeader() {
@@ -35,6 +35,7 @@ export function SiteHeader() {
               inactiveProps={{ className: "text-muted-foreground" }}
               className="text-sm transition-colors hover:text-foreground"
             >
+              <span className="studio-mono mr-1.5 text-primary">{item.index}</span>
               {item.label}
             </Link>
           ))}
@@ -42,7 +43,9 @@ export function SiteHeader() {
 
         <div className="hidden md:block">
           <Button asChild variant="hero" size="default">
-            <Link to="/contato">Pedir orçamento</Link>
+            <Link to="/" hash="montar">
+              Iniciar um projeto →
+            </Link>
           </Button>
         </div>
 
@@ -59,10 +62,7 @@ export function SiteHeader() {
 
       {open && (
         <div className="border-t border-border bg-background md:hidden">
-          <nav
-            aria-label="Navegação móvel"
-            className="studio-container flex flex-col gap-1 py-4"
-          >
+          <nav aria-label="Navegação móvel" className="studio-container flex flex-col gap-1 py-4">
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.to}
@@ -73,13 +73,14 @@ export function SiteHeader() {
                 onClick={() => setOpen(false)}
                 className="rounded-md px-3 py-2.5 text-base transition-colors hover:bg-surface-elevated hover:text-foreground"
               >
+                <span className="studio-mono mr-1.5 text-primary">{item.index}</span>
                 {item.label}
               </Link>
             ))}
             <div className="pt-3">
               <Button asChild variant="hero" size="lg" className="w-full">
-                <Link to="/contato" onClick={() => setOpen(false)}>
-                  Pedir orçamento
+                <Link to="/" hash="montar" onClick={() => setOpen(false)}>
+                  Iniciar um projeto →
                 </Link>
               </Button>
             </div>
