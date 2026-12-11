@@ -1,11 +1,18 @@
 import projetoVeicoliPub from "@/assets/projeto-veicoli-garage-pub.png.asset.json";
 
-export type ServiceId = "site-institucional" | "landing-page" | "loja-sob-medida";
+export type ServiceId =
+  | "site-institucional"
+  | "landing-page"
+  | "loja-sob-medida"
+  | "portfolio"
+  | "full-stack"
+  | "manutencao";
 
 export interface StudioService {
   id: ServiceId;
   index: string;
   title: string;
+  tag: string;
   shortDescription: string;
   fullDescription: string;
   timeline: string;
@@ -15,6 +22,7 @@ export interface StudioService {
 export interface ProcessStep {
   number: string;
   title: string;
+  time: string;
   description: string;
 }
 
@@ -27,6 +35,11 @@ export interface ShowcaseProject {
   summary: string;
   deliverables: string[];
   serviceId: ServiceId;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
 }
 
 export const STUDIO_CONTACT = {
@@ -43,15 +56,16 @@ export const STUDIO_SERVICES: StudioService[] = [
     id: "site-institucional",
     index: "01",
     title: "Sites Institucionais",
+    tag: "Para empresas",
     shortDescription:
       "Presença digital sob medida para empresas, escritórios e clínicas transmitirem autoridade desde o primeiro acesso.",
     fullDescription:
-      "Desenvolvemos sites completos e rápidos que apresentam sua empresa com clareza, fortalecem sua marca e facilitam o contato de novos clientes no celular ou no computador.",
+      "A casa oficial da sua empresa na internet. Apresenta quem vocês são, o que fazem e por que confiar — com estrutura para o Google entender e para o visitante entrar em contato sem esforço. Ideal para prestadores de serviço, clínicas, escritórios, indústrias e comércios que hoje dependem só de rede social.",
     timeline: "2 a 3 semanas",
     deliverables: [
-      "Design exclusivo baseado na sua identidade visual",
-      "Páginas otimizadas para celular e mecanismos de busca (SEO)",
-      "Formulários de orçamento e integração com WhatsApp",
+      "Páginas Home, Sobre, Serviços e Contato",
+      "Botão direto de WhatsApp e formulário de contato",
+      "Mapa e informações integrados",
       "Configuração de domínio, SSL e publicação completa",
     ],
   },
@@ -59,15 +73,16 @@ export const STUDIO_SERVICES: StudioService[] = [
     id: "landing-page",
     index: "02",
     title: "Landing Pages de Conversão",
+    tag: "Para campanhas",
     shortDescription:
       "Páginas diretas ao ponto, pensadas para campanhas de anúncios, lançamentos e captação de pedidos de orçamento.",
     fullDescription:
-      "Estruturamos páginas focadas em uma única ação: transformar visitantes em contatos qualificados. Carregamento instantâneo, leitura clara e foco total no seu diferencial.",
+      "Uma página só, com um objetivo só: converter. Feita para campanhas, lançamentos, captação de leads e validação de ideias. Texto, ordem das seções e chamadas para ação são desenhados para conduzir o visitante até o clique — e a página carrega rápido o bastante para não perder ninguém no caminho.",
     timeline: "7 a 10 dias",
     deliverables: [
-      "Arquitetura persuasiva focada em captação de contatos",
-      "Desempenho otimizado para tráfego pago (Google e Meta)",
-      "Integração com formulário, CRM ou atendimento direto",
+      "Estrutura focada em conversão",
+      "Integração com formulário, WhatsApp e e-mail",
+      "Pronta para anúncios e métricas",
       "Acompanhamento de métricas de acesso e cliques",
     ],
   },
@@ -75,6 +90,7 @@ export const STUDIO_SERVICES: StudioService[] = [
     id: "loja-sob-medida",
     index: "03",
     title: "Lojas & Projetos Sob Medida",
+    tag: "Para vender online",
     shortDescription:
       "Catálogos digitais, e-commerces enxutos e interfaces personalizadas para negócios prontos para vender online.",
     fullDescription:
@@ -87,30 +103,82 @@ export const STUDIO_SERVICES: StudioService[] = [
       "Suporte dedicado nos primeiros 30 dias após o lançamento",
     ],
   },
+  {
+    id: "portfolio",
+    index: "04",
+    title: "Portfólio & Site Pessoal",
+    tag: "Para profissionais",
+    shortDescription:
+      "Galeria, trajetória e depoimentos organizados para o seu trabalho ser visto — e contratado.",
+    fullDescription:
+      "Para fotógrafos, arquitetos, designers, advogados, criadores e qualquer profissional cujo trabalho precisa ser visto para ser contratado. Galeria, trajetória e depoimentos organizados com o mesmo cuidado que você coloca no seu trabalho.",
+    timeline: "1 a 3 semanas",
+    deliverables: [
+      "Galeria de trabalhos otimizada",
+      "Página sobre e depoimentos",
+      "Link direto para orçamento",
+    ],
+  },
+  {
+    id: "full-stack",
+    index: "05",
+    title: "Site & Sistema Full Stack",
+    tag: "Além da vitrine",
+    shortDescription:
+      "Quando o site precisa fazer mais do que mostrar: área de membros, painel administrativo e banco de dados.",
+    fullDescription:
+      "Quando o site precisa fazer mais do que mostrar: área de membros com login, painel administrativo, cadastros, agendamentos, integrações e banco de dados. A IA constrói a parte que o visitante vê e também o que roda por trás dela — o sistema completo, funcionando de ponta a ponta.",
+    timeline: "Sob consulta",
+    deliverables: [
+      "Front-end + back-end integrados",
+      "Login, cadastros e painel admin",
+      "Banco de dados e integrações",
+    ],
+  },
+  {
+    id: "manutencao",
+    index: "06",
+    title: "Manutenção & Evolução",
+    tag: "Para quem já tem site",
+    shortDescription:
+      "Atualizações, segurança, backups e melhorias contínuas — e reformulação de sites antigos.",
+    fullDescription:
+      "Site no ar não é site pronto para sempre. Cuidamos de atualizações, segurança, backups, ajustes de conteúdo e melhorias contínuas — com a IA, pedir uma página nova ou um ajuste vira questão de dias, não de semanas. Também reformulamos sites antigos que ficaram lentos ou difíceis de usar no celular.",
+    timeline: "Mensal ou avulso",
+    deliverables: [
+      "Atualizações e backups",
+      "Ajustes de texto, foto e páginas novas",
+      "Reformulação de site existente",
+    ],
+  },
 ];
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: "01",
-    title: "Diagnóstico",
+    title: "Briefing & direção",
+    time: "Dias 1–3",
     description:
-      "Entendemos seu negócio, seu público e o objetivo real do site antes de desenhar qualquer tela.",
+      "Conversamos sobre o negócio, os clientes e o objetivo do site. É dessa conversa — humana, sem formulário robótico — que sai a direção do projeto: escopo, páginas, referências e prazo, por escrito.",
   },
   {
     number: "02",
-    title: "Direção Visual",
+    title: "Criação com IA",
+    time: "Semana 1",
     description:
-      "Você aprova o visual antes de qualquer construção: cores, textos e estrutura alinhados à sua marca.",
+      "Com a direção definida, a IA constrói o site do zero: estrutura, visual, textos-base e código. É aqui que a velocidade aparece — o que levaria semanas de digitação manual surge em dias, pronto para você ver e comentar.",
   },
   {
     number: "03",
-    title: "IA constrói",
+    title: "Revisão humana",
+    time: "Semanas 1–3",
     description:
-      "A IA constrói o site do zero a partir da direção aprovada: estrutura, textos e código em dias, não meses.",
+      "Nada vai ao ar direto da máquina. Revisamos conteúdo, visual e funcionamento, testamos em celular e computador e ajustamos com a IA até ficar do seu jeito. Você acompanha por um link de prévia e aprova a versão final.",
   },
   {
     number: "04",
     title: "Lançamento",
+    time: "Entrega",
     description:
       "A empresa revisa cada detalhe, ajusta o que for preciso e publica no seu domínio, com formulários e velocidade testados.",
   },
@@ -128,5 +196,48 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
       "Plataforma completa para concessionária de seminovos e clássicos integrada a pub com coquetelaria autoral em Porto Alegre, unindo vitrine de estoque, cardápio digital e painel administrativo.",
     deliverables: ["Vitrine de Veículos", "Cardápio Digital", "Painel Administrativo"],
     serviceId: "site-institucional",
+  },
+];
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: "Preciso ter domínio e hospedagem antes de começar?",
+    answer:
+      "Não. Se você ainda não tem, a gente indica onde registrar e configurar tudo no seu nome. Se já tem, aproveitamos o que existe. O importante é que tudo fique registrado para você — nunca para o estúdio.",
+  },
+  {
+    question: "Eu preciso escrever os textos e arrumar as fotos?",
+    answer:
+      "Você conhece o negócio, a gente conhece a estrutura. Trabalhamos a partir do que você já tem — anotações, WhatsApp, rede social — e organizamos em texto claro para a web. Fotos podem ser suas ou de bancos de imagem profissionais, conforme o projeto.",
+  },
+  {
+    question: "Quanto tempo leva para o site ficar pronto?",
+    answer:
+      "Depende do tipo: uma landing page leva de 7 a 10 dias, um site institucional de 2 a 3 semanas, e uma loja de 3 a 5 semanas. O prazo exato entra no escopo antes de começarmos — e use o montador de projeto acima para ter uma primeira estimativa agora.",
+  },
+  {
+    question: "Vou conseguir atualizar o site sozinho depois?",
+    answer:
+      "Sim. Na entrega, ensinamos o que você precisa para o dia a dia. E se preferir não se preocupar com isso, o plano de manutenção cuida de atualizações, backups e ajustes por você.",
+  },
+  {
+    question: "Meu site vai aparecer no Google?",
+    answer:
+      "Ele nasce com a base técnica certa: estrutura correta, velocidade, versão mobile e metadados. Isso não garante a primeira posição — ninguém honesto garante — mas garante que nada técnico esteja atrapalhando o seu site de ser encontrado.",
+  },
+  {
+    question: "O site é feito por IA mesmo? Então onde entra o trabalho de vocês?",
+    answer:
+      "É feito por IA, sim — e dizemos isso abertamente. O trabalho da CH Estudio é dirigir essa IA: entender o seu negócio, definir estrutura e visual, dar as instruções certas, revisar tudo o que ela gera, testar o site funcionando e corrigir o que precisar. IA sem direção entrega site genérico; o que você contrata aqui é a direção, a revisão e a responsabilidade pelo resultado final.",
+  },
+  {
+    question: "Se é IA, meu site vai ficar igual ao de todo mundo?",
+    answer:
+      "Não, porque nada aqui parte de template. Cada projeto nasce do zero, a partir do briefing do seu negócio: suas cores, seus textos, sua estrutura. E como a revisão é humana, qualquer coisa que saia com cara de 'mais do mesmo' é ajustada antes da entrega.",
+  },
+  {
+    question: "Vocês fazem sistemas além de sites, tipo área de membros?",
+    answer:
+      "Fazemos. Além de landing pages e sites institucionais, construímos projetos full stack: a parte que o visitante vê e o sistema por trás — login, cadastros, painel administrativo, banco de dados e integrações. O escopo e o prazo são definidos caso a caso, na conversa de briefing.",
   },
 ];
