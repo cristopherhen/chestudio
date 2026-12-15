@@ -1,0 +1,19 @@
+{
+  // CH Estudio — hospedagem na Cloudflare (Workers), fora do Lovable.
+  // Build: `npm run build` gera .output/ (Nitro, alvo Cloudflare).
+  // Deploy: `npx wrangler deploy` usa este arquivo.
+  "name": "chestudio",
+  "main": ".output/server/index.mjs",
+  "compatibility_date": "2026-12-12",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".output/public"
+  },
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": ["**/*.mjs", "**/*.js"]
+    }
+  ]
+}
