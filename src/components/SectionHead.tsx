@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Reveal } from "@/components/ScrollEffects";
 
 interface SectionHeadProps {
   index: string;
@@ -12,7 +13,7 @@ interface SectionHeadProps {
  */
 export function SectionHead({ index, title, description }: SectionHeadProps) {
   return (
-    <div className="flex items-start gap-5 sm:gap-8">
+    <Reveal className="flex items-start gap-5 sm:gap-8">
       <span
         aria-hidden="true"
         className="text-outline font-display text-5xl leading-none font-black tracking-tight select-none sm:text-6xl"
@@ -29,6 +30,6 @@ export function SectionHead({ index, title, description }: SectionHeadProps) {
           </p>
         ) : null}
       </div>
-    </div>
+    </Reveal>
   );
 }
