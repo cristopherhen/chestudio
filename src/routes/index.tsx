@@ -15,17 +15,17 @@ import { PROCESS_STEPS, SHOWCASE_PROJECTS } from "@/data/studio";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "CH Estúdio — Sites criados por IA, dirigidos por humanos" },
+      { title: "CH Estúdio — Sites sob medida que trazem cliente" },
       {
         name: "description",
         content:
-          "A IA constrói seu site do zero em dias, não em meses — e a empresa dirige cada detalhe, do diagnóstico ao lançamento.",
+          "Site sob medida, sem cara de template, no ar em dias — feito para transformar visita em contato no WhatsApp. Criado com IA, dirigido por humanos.",
       },
-      { property: "og:title", content: "CH Estúdio — Sites criados por IA, dirigidos por humanos" },
+      { property: "og:title", content: "CH Estúdio — Sites sob medida que trazem cliente" },
       {
         property: "og:description",
         content:
-          "Sites criados por IA, dirigidos por humanos. Rápido, claro e autoral, para transformar visitas em pedidos de orçamento.",
+          "Site sob medida e rápido, sem template pronto, para transformar visitas em pedidos de orçamento.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -37,18 +37,18 @@ export const Route = createFileRoute("/")({
 const PRINCIPLES = [
   {
     number: "P—01",
-    title: "Transparência sobre a IA",
-    text: "Você sabe exatamente como o seu site foi feito: gerado por inteligência artificial, dirigido e revisado por gente. Se uma agência promete “tudo à mão” em 2026, desconfie — provavelmente só está cobrando mais pelo mesmo processo.",
+    title: "Transparência no processo",
+    text: "Você sabe exatamente como o seu site é feito e em que etapa ele está: usamos inteligência artificial para construir rápido, com direção e revisão humanas. Sem caixa-preta e sem teatro — o valor está no resultado, não em fingir digitação manual.",
   },
   {
     number: "P—02",
     title: "Velocidade sem perder qualidade",
-    text: "A IA constrói rápido, e é isso que encurta o prazo. Mas rápido não significa de qualquer jeito: a etapa de revisão humana existe justamente para o site não sair com cara de rascunho automático.",
+    text: "Prazo curto sem abrir mão de qualidade: a construção acelerada encurta a entrega, e a revisão humana garante que o site não saia com cara de rascunho.",
   },
   {
     number: "P—03",
     title: "Original, não replicado",
-    text: "Cada projeto começa do zero, a partir do seu briefing. A IA não entrega o mesmo layout que entregou para o seu concorrente: direção diferente gera resultado diferente.",
+    text: "Cada projeto começa do zero, a partir do seu negócio. Nada de layout reaproveitado do concorrente: direção diferente gera resultado diferente.",
   },
   {
     number: "P—04",
@@ -70,7 +70,7 @@ const HERO_FACTS = [
   },
   {
     term: "Como é feito",
-    value: "Gerado por IA, do zero",
+    value: "Sob medida, do zero",
     detail: "sem template, sem construtor pronto",
   },
   {
@@ -223,30 +223,30 @@ function Index() {
                 Aceitando novos projetos
               </span>
               <span className="studio-mono text-muted-foreground">
-                IA construindo — dirigido por humanos
+                Site sob medida — sem cara de template
               </span>
               <span className="studio-mono text-muted-foreground">{clock} — hora local</span>
             </div>
 
             <h1 className="mt-8 font-display text-[clamp(2.9rem,8.5vw,6.75rem)] leading-[0.98] font-black tracking-tight text-foreground">
-              <span className="block">Sites criados</span>
-              <span className="text-outline block">por IA,</span>
+              <span className="block">Seu site no ar,</span>
+              <span className="text-outline block">sob medida,</span>
               <span className="block">
-                dirigidos por <span className="text-primary">humanos.</span>
+                feito pra trazer <span className="text-primary">cliente.</span>
               </span>
             </h1>
 
             <div className="mt-12 grid gap-12 lg:grid-cols-[1.35fr_1fr]">
               <div>
                 <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                  A <strong className="text-foreground">CH Estudio</strong> não esconde o jogo: quem
-                  constrói os nossos sites é a{" "}
-                  <strong className="text-foreground">inteligência artificial</strong> — do zero,
-                  linha por linha, sem template pronto e sem arrastar-e-soltar. O trabalho humano
-                  entra onde ele realmente importa:{" "}
+                  A <strong className="text-foreground">CH Estudio</strong> cria sites{" "}
+                  <strong className="text-foreground">do zero, sem template pronto</strong> — com a
+                  cara do seu negócio e botão direto pro seu WhatsApp. Usamos{" "}
+                  <strong className="text-foreground">inteligência artificial</strong> para
+                  construir rápido, e direção humana onde importa:{" "}
                   <strong className="text-foreground">
-                    entender o seu negócio, dirigir a IA, revisar cada entrega e garantir que o
-                    resultado tenha a sua cara
+                    entender o seu negócio, revisar cada entrega e garantir que o resultado
+                    funcione de verdade
                   </strong>
                   . De uma landing page a um site full stack completo.
                 </p>
@@ -309,15 +309,15 @@ function Index() {
           <div className="studio-container">
             <SectionHead
               index="01"
-              title="Um estúdio movido a IA — e sem vergonha disso."
-              description="A maioria das agências já usa IA escondido. A CH Estudio faz o contrário: coloca isso na vitrine. A IA constrói, o humano dirige. Você ganha a velocidade da máquina sem abrir mão de critério, revisão e alguém de verdade respondendo pelo projeto."
+              title="Um estúdio enxuto, feito pra entregar rápido."
+              description="Sem estrutura inchada de agência e sem fila de meses: a CH Estudio usa inteligência artificial para construir e direção humana para decidir. Você ganha velocidade sem abrir mão de critério, revisão e alguém de verdade respondendo pelo projeto."
             />
 
             <Reveal>
               <blockquote className="mt-12 max-w-4xl font-display text-3xl leading-tight font-extrabold tracking-tight text-foreground sm:text-4xl">
-                “IA sem direção gera site genérico.{" "}
-                <em className="text-primary not-italic">IA bem dirigida</em> gera o seu site — do
-                zero, só seu.”
+                “Site genérico não vende.{" "}
+                <em className="text-primary not-italic">Site sob medida</em>, com a sua cara, é o
+                que faz o cliente chamar.”
               </blockquote>
             </Reveal>
 
@@ -326,17 +326,17 @@ function Index() {
                 {
                   num: "/ A",
                   title: "Transparência total",
-                  text: "Seu site será criado por inteligência artificial, e você sabe disso desde a primeira conversa. Nada de fingir digitação manual para cobrar mais caro: o valor está na direção, na revisão e no resultado — não no teatro.",
+                  text: "Você sabe como o site é feito desde a primeira conversa: construção acelerada com inteligência artificial, direção e revisão humanas. Nada de fingir digitação manual para cobrar mais caro.",
                 },
                 {
                   num: "/ B",
                   title: "Do zero, não de template",
-                  text: "A IA não monta seu site a partir de um modelo pronto que mil empresas já usaram. Cada projeto nasce de uma página em branco, a partir do seu briefing: estrutura, visual, textos e funções pensados para o seu negócio.",
+                  text: "Seu site não nasce de um modelo pronto que mil empresas já usaram. Cada projeto começa de uma página em branco, a partir do seu negócio: estrutura, visual, textos e funções pensados para você.",
                 },
                 {
                   num: "/ C",
                   title: "Direção e revisão humanas",
-                  text: "A IA gera, mas não decide sozinha. Cada entrega passa por revisão humana: conferir o conteúdo, ajustar o visual, testar no celular e no computador e corrigir o que a máquina deixou passar. Você aprova antes de ir ao ar.",
+                  text: "Nenhuma entrega vai ao ar sem revisão humana: conferir o conteúdo, ajustar o visual, testar no celular e no computador. Você aprova antes de publicar.",
                 },
               ].map((cell, cellIndex) => (
                 <Reveal key={cell.num} delay={cellIndex * 110} className="bg-card p-7">
@@ -359,8 +359,8 @@ function Index() {
           <div className="studio-container">
             <SectionHead
               index="02"
-              title="O que a IA constrói para você"
-              description="Todos os projetos abaixo são criados do zero por inteligência artificial, sob direção da CH Estudio. Toque em cada serviço para ver o que está incluído, o que você recebe no final e o prazo médio. Sem pacote misterioso e sem letra miúda."
+              title="O que a gente constrói para você"
+              description="Todos os projetos abaixo são criados do zero, sob medida para o seu negócio. Toque em cada serviço para ver o que está incluído, o que você recebe no final e o prazo médio. Sem pacote misterioso e sem letra miúda."
             />
             <div className="mt-12">
               <ServicesAccordion />
@@ -384,7 +384,7 @@ function Index() {
               <SectionHead
                 index="03"
                 title="Do primeiro papo ao site no ar"
-                description="Quatro etapas, sem etapa escondida — inclusive a parte da IA, que a gente mostra em vez de esconder. Você sabe o que está acontecendo em cada fase e aprova antes de avançarmos para a próxima."
+                description="Quatro etapas claras, sem etapa escondida. Você sabe o que está acontecendo em cada fase e aprova antes de avançarmos para a próxima."
               />
             </div>
             <ProcessSteps />
@@ -399,7 +399,7 @@ function Index() {
           <div className="studio-container">
             <SectionHead
               index="04"
-              title="Como trabalhamos com a IA"
+              title="Como a gente trabalha"
               description="Não são “diferenciais de marketing”. São os compromissos que definem o modelo da CH Estudio — e que entram em todo projeto, sem você precisar pedir."
             />
             <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -526,7 +526,7 @@ function Index() {
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                 Monte o resumo do seu projeto no configurador acima e envie direto para a gente pelo
                 WhatsApp. A primeira conversa é só uma conversa: entender o que você precisa e
-                dizer, com franqueza, o que a IA constrói, o que a gente revisa e em quanto tempo
+                dizer, com franqueza, o que dá pra fazer, quanto custa e em quanto tempo
                 seu site pode estar no ar.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-4">
