@@ -14,7 +14,7 @@ export function SiteFooter() {
               de serviço.
             </p>
             <p className="mt-2 text-sm font-medium text-foreground/85">
-              Sites criados por IA, dirigidos por humanos.
+              Sites sob medida, feitos pra trazer cliente.
             </p>
           </div>
 
