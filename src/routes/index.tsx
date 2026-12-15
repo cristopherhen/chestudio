@@ -9,6 +9,7 @@ import { Marquee } from "@/components/Marquee";
 import { ProjectBuilder } from "@/components/ProjectBuilder";
 import { SectionHead } from "@/components/SectionHead";
 import { ServicesAccordion } from "@/components/ServicesAccordion";
+import { ParallaxImage, Reveal } from "@/components/ScrollEffects";
 import { PROCESS_STEPS, SHOWCASE_PROJECTS } from "@/data/studio";
 
 export const Route = createFileRoute("/")({
@@ -106,6 +107,72 @@ function useLocalClock() {
   return time;
 }
 
+/**
+ * Etapas do processo: a coluna do título fica fixa (sticky) no desktop
+ * enquanto as etapas rolam; a etapa que cruza o centro da tela acende.
+ * No mobile empilha normalmente.
+ */
+function ProcessSteps() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const items = Array.from(document.querySelectorAll<HTMLElement>("[data-process-step]"));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActive(Number((entry.target as HTMLElement).dataset["processStep"] ?? 0));
+          }
+        }
+      },
+      { rootMargin: "-42% 0px -42% 0px" },
+    );
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <ol className="relative border-l border-border">
+      {PROCESS_STEPS.map((step, stepIndex) => {
+        const isActive = active === stepIndex;
+        return (
+          <li
+            key={step.number}
+            data-process-step={stepIndex}
+            className="relative py-8 pl-8 first:pt-2 sm:pl-12"
+          >
+            <span
+              aria-hidden="true"
+              className={`absolute top-10 -left-[7px] h-3.5 w-3.5 rounded-full border-2 transition-all duration-300 ${
+                isActive
+                  ? "border-primary bg-primary shadow-[0_0_16px_rgba(232,93,31,0.8)]"
+                  : "border-border bg-background"
+              }`}
+            />
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="font-display text-sm font-medium tracking-[0.2em] text-primary">
+                {step.number}
+              </span>
+              <span className="studio-mono text-muted-foreground">{step.time}</span>
+            </div>
+            <h3
+              className={`mt-3 text-xl font-semibold transition-colors duration-300 sm:text-2xl ${
+                isActive ? "text-primary-glow" : "text-foreground"
+              }`}
+            >
+              {step.title}
+            </h3>
+            <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              {step.description}
+            </p>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 function Index() {
   const [introDone, setIntroDone] = useState(false);
   const clock = useLocalClock();
@@ -191,20 +258,20 @@ function Index() {
         {/* Faixa de estatísticas */}
         <section className="border-b border-border bg-surface-band py-10">
           <div className="studio-container grid gap-8 sm:grid-cols-3">
-            <div>
+            <Reveal>
               <p className="font-display text-3xl font-semibold text-foreground">12+</p>
               <p className="mt-1 text-sm text-muted-foreground">Projetos entregues</p>
-            </div>
-            <div>
+            </Reveal>
+            <Reveal delay={110}>
               <p className="font-display text-3xl font-semibold text-foreground">2 semanas</p>
               <p className="mt-1 text-sm text-muted-foreground">Prazo médio de entrega</p>
-            </div>
-            <div>
+            </Reveal>
+            <Reveal delay={220}>
               <p className="font-display text-3xl font-semibold text-foreground">
                 Direto com o estúdio
               </p>
               <p className="mt-1 text-sm text-muted-foreground">Suporte</p>
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -217,11 +284,13 @@ function Index() {
               description="A maioria das agências já usa IA escondido. A CH Estudio faz o contrário: coloca isso na vitrine. A IA constrói, o humano dirige. Você ganha a velocidade da máquina sem abrir mão de critério, revisão e alguém de verdade respondendo pelo projeto."
             />
 
-            <blockquote className="mt-12 max-w-4xl font-display text-3xl leading-tight font-extrabold tracking-tight text-foreground sm:text-4xl">
-              “IA sem direção gera site genérico.{" "}
-              <em className="text-primary not-italic">IA bem dirigida</em> gera o seu site — do
-              zero, só seu.”
-            </blockquote>
+            <Reveal>
+              <blockquote className="mt-12 max-w-4xl font-display text-3xl leading-tight font-extrabold tracking-tight text-foreground sm:text-4xl">
+                “IA sem direção gera site genérico.{" "}
+                <em className="text-primary not-italic">IA bem dirigida</em> gera o seu site — do
+                zero, só seu.”
+              </blockquote>
+            </Reveal>
 
             <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-3">
               {[
@@ -240,14 +309,14 @@ function Index() {
                   title: "Direção e revisão humanas",
                   text: "A IA gera, mas não decide sozinha. Cada entrega passa por revisão humana: conferir o conteúdo, ajustar o visual, testar no celular e no computador e corrigir o que a máquina deixou passar. Você aprova antes de ir ao ar.",
                 },
-              ].map((cell) => (
-                <div key={cell.num} className="bg-card p-7">
+              ].map((cell, cellIndex) => (
+                <Reveal key={cell.num} delay={cellIndex * 110} className="bg-card p-7">
                   <span className="studio-mono text-primary">{cell.num}</span>
                   <h3 className="mt-4 font-display text-xl font-bold text-foreground">
                     {cell.title}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{cell.text}</p>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -281,28 +350,15 @@ function Index() {
 
         {/* 03 — Processo */}
         <section id="processo" className="scroll-mt-24 border-t border-border py-20 sm:py-28">
-          <div className="studio-container">
-            <SectionHead
-              index="03"
-              title="Do primeiro papo ao site no ar"
-              description="Quatro etapas, sem etapa escondida — inclusive a parte da IA, que a gente mostra em vez de esconder. Você sabe o que está acontecendo em cada fase e aprova antes de avançarmos para a próxima."
-            />
-            <ol className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {PROCESS_STEPS.map((step) => (
-                <li key={step.number} className="border-t border-border pt-6">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="font-display text-sm font-medium tracking-[0.2em] text-primary">
-                      {step.number}
-                    </span>
-                    <span className="studio-mono text-muted-foreground">{step.time}</span>
-                  </div>
-                  <h3 className="mt-3 text-lg font-semibold text-foreground">{step.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                    {step.description}
-                  </p>
-                </li>
-              ))}
-            </ol>
+          <div className="studio-container grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <SectionHead
+                index="03"
+                title="Do primeiro papo ao site no ar"
+                description="Quatro etapas, sem etapa escondida — inclusive a parte da IA, que a gente mostra em vez de esconder. Você sabe o que está acontecendo em cada fase e aprova antes de avançarmos para a próxima."
+              />
+            </div>
+            <ProcessSteps />
           </div>
         </section>
 
@@ -318,9 +374,10 @@ function Index() {
               description="Não são “diferenciais de marketing”. São os compromissos que definem o modelo da CH Estudio — e que entram em todo projeto, sem você precisar pedir."
             />
             <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {PRINCIPLES.map((principle) => (
-                <article
+              {PRINCIPLES.map((principle, principleIndex) => (
+                <Reveal
                   key={principle.number}
+                  delay={(principleIndex % 3) * 110}
                   className="rounded-lg border border-border bg-card p-7"
                 >
                   <span className="studio-mono text-primary">{principle.number}</span>
@@ -330,7 +387,7 @@ function Index() {
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                     {principle.text}
                   </p>
-                </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -350,13 +407,11 @@ function Index() {
                   key={project.id}
                   className="group overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-primary/50"
                 >
-                  <div className="overflow-hidden">
-                    <img
-                      src={project.imageUrl}
-                      alt={project.imageAlt}
-                      className="aspect-16/10 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
+                  <ParallaxImage
+                    src={project.imageUrl}
+                    alt={project.imageAlt}
+                    className="aspect-16/10 w-full"
+                  />
                   <div className="p-6">
                     <p className="text-xs font-medium tracking-[0.18em] text-primary uppercase">
                       {project.category}
@@ -432,26 +487,28 @@ function Index() {
         {/* CTA final */}
         <section className="border-t border-border py-20 sm:py-28">
           <div className="studio-container">
-            <p className="studio-mono text-primary">Próximo passo — 09</p>
-            <h2 className="mt-5 max-w-4xl font-display text-[clamp(2.4rem,6.5vw,4.5rem)] leading-[1.02] font-black tracking-tight text-foreground">
-              <span className="block">Seu concorrente</span>
-              <span className="block">já tem um site.</span>
-              <span className="text-outline block">E o seu?</span>
-            </h2>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Monte o resumo do seu projeto no configurador acima e envie direto para a gente pelo
-              WhatsApp. A primeira conversa é só uma conversa: entender o que você precisa e dizer,
-              com franqueza, o que a IA constrói, o que a gente revisa e em quanto tempo seu site
-              pode estar no ar.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Button asChild variant="hero" size="xl">
-                <a href="#montar">Montar meu projeto ↑</a>
-              </Button>
-              <Button asChild variant="heroOutline" size="xl">
-                <a href="#servicos">Rever os serviços</a>
-              </Button>
-            </div>
+            <Reveal>
+              <p className="studio-mono text-primary">Próximo passo — 09</p>
+              <h2 className="mt-5 max-w-4xl font-display text-[clamp(2.4rem,6.5vw,4.5rem)] leading-[1.02] font-black tracking-tight text-foreground">
+                <span className="block">Seu concorrente</span>
+                <span className="block">já tem um site.</span>
+                <span className="text-outline block">E o seu?</span>
+              </h2>
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Monte o resumo do seu projeto no configurador acima e envie direto para a gente pelo
+                WhatsApp. A primeira conversa é só uma conversa: entender o que você precisa e
+                dizer, com franqueza, o que a IA constrói, o que a gente revisa e em quanto tempo
+                seu site pode estar no ar.
+              </p>
+              <div className="mt-9 flex flex-wrap items-center gap-4">
+                <Button asChild variant="hero" size="xl">
+                  <a href="#montar">Montar meu projeto ↑</a>
+                </Button>
+                <Button asChild variant="heroOutline" size="xl">
+                  <a href="#servicos">Rever os serviços</a>
+                </Button>
+              </div>
+            </Reveal>
           </div>
         </section>
       </div>
