@@ -163,17 +163,17 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
   {
     number: "02",
-    title: "Criação com IA",
+    title: "Construção acelerada",
     time: "Semana 1",
     description:
-      "Com a direção definida, a IA constrói o site do zero: estrutura, visual, textos-base e código. É aqui que a velocidade aparece — o que levaria semanas de digitação manual surge em dias, pronto para você ver e comentar.",
+      "Com a direção definida, construímos o site do zero — estrutura, visual, textos e código — com apoio de inteligência artificial. É aqui que a velocidade aparece: o que levaria semanas surge em dias, pronto para você ver e comentar.",
   },
   {
     number: "03",
     title: "Revisão humana",
     time: "Semanas 1–3",
     description:
-      "Nada vai ao ar direto da máquina. Revisamos conteúdo, visual e funcionamento, testamos em celular e computador e ajustamos com a IA até ficar do seu jeito. Você acompanha por um link de prévia e aprova a versão final.",
+      "Nada vai ao ar sem revisão. Conferimos conteúdo, visual e funcionamento, testamos em celular e computador e ajustamos até ficar do seu jeito. Você acompanha por um link de prévia e aprova a versão final.",
   },
   {
     number: "04",
