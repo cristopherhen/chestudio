@@ -109,27 +109,56 @@ function useLocalClock() {
 
 /**
  * Etapas do processo: a coluna do título fica fixa (sticky) no desktop
- * enquanto as etapas rolam; a etapa que cruza o centro da tela acende.
- * No mobile empilha normalmente.
+ * enquanto as etapas rolam. A bolinha de uma etapa só acende quando ela
+ * cruza o centro vertical da tela — assim a mudança de cor acontece com
+ * a etapa no meio da página, visível para o usuário, e não quando o bloco
+ * ainda está entrando pela parte de baixo. No mobile empilha normalmente.
+ * Sem JS, nenhuma etapa acende, mas todo o conteúdo continua visível.
  */
 function ProcessSteps() {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(-1);
 
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
     const items = Array.from(document.querySelectorAll<HTMLElement>("[data-process-step]"));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActive(Number((entry.target as HTMLElement).dataset["processStep"] ?? 0));
-          }
-        }
-      },
-      { rootMargin: "-42% 0px -42% 0px" },
-    );
-    items.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
+    if (items.length === 0) return;
+
+    let raf = 0;
+    let ticking = false;
+
+    function update() {
+      ticking = false;
+      const center = window.innerHeight / 2;
+      // Última etapa cuja bolinha já cruzou o centro da tela.
+      // A bolinha fica a 40px do topo do item (top-10) + metade da altura.
+      let next = -1;
+      items.forEach((item, index) => {
+        const dotY = item.getBoundingClientRect().top + 47;
+        if (dotY <= center) next = index;
+      });
+      // Fallback: se a página não rola mais e a última etapa nunca
+      // centralizaria, acende a última mesmo assim.
+      const doc = document.documentElement;
+      if (window.scrollY + window.innerHeight >= doc.scrollHeight - 2) {
+        next = items.length - 1;
+      }
+      setActive((prev) => (prev === next ? prev : next));
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        raf = window.requestAnimationFrame(update);
+      }
+    }
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (
