@@ -1,5 +1,5 @@
 const DEFAULT_ITEMS = [
-  "Criado por IA",
+  "Sob medida",
   "Site institucional",
   "Landing page",
   "Full stack",
