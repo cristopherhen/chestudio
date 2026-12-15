@@ -50,10 +50,10 @@ export function ServicesAccordion() {
 
             {!open && (
               <>
-                <p className="max-w-2xl pb-6 pl-0 text-base leading-relaxed text-muted-foreground sm:pl-14">
+                <p className="max-w-2xl pl-0 text-base leading-relaxed text-muted-foreground sm:pl-14">
                   {service.shortDescription}
                 </p>
-                <div className="mt-auto flex items-center justify-between gap-4 pb-6 pl-0 sm:pl-14">
+                <div className="mt-5 flex items-center justify-between gap-4 pb-6 pl-0 sm:pl-14">
                   <span className="studio-mono text-muted-foreground">
                     Prazo médio: <span className="text-foreground">{service.timeline}</span>
                   </span>
