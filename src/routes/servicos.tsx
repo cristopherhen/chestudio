@@ -38,9 +38,8 @@ function ServicosPage() {
             <span className="block">para cada fase do seu negócio.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Sem pacotes engessados nem modelos prontos. Desenhamos e construímos cada site com IA,
-            sob direção humana, com foco em clareza, velocidade e geração real de contatos para sua
-            empresa.
+            Sem pacotes engessados nem modelos prontos. Desenhamos e construímos cada site sob
+            medida, com foco em clareza, velocidade e geração real de contatos para sua empresa.
           </p>
         </div>
       </section>
