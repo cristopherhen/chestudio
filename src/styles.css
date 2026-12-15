@@ -258,7 +258,10 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    /* clip (não hidden): não cria contêiner de rolagem, então não
+       quebra o position: sticky dos stacking cards. */
     overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1,
@@ -285,13 +288,25 @@
 
 .reveal.reveal-visible {
   opacity: 1;
-  transform: translateY(0);
+  /* none (não translateY(0)): sem transform residual nem camada
+     composta permanente perto dos elementos sticky. */
+  transform: none;
+  will-change: auto;
 }
 
-/* Cards de serviço empilhados: grudam perto do topo e o próximo cobre. */
+/* Cards de serviço empilhados: grudam perto do topo e o próximo cobre.
+   O teto de altura garante que o card inteiro caiba na tela quando
+   grudado — sem isso, um card aberto mais alto que a viewport prende
+   antes de o fim aparecer e o próximo sobe cobrindo conteúdo cortado.
+   Se o conteúdo aberto não couber, o painel rola por dentro. */
 .stack-card {
   position: sticky;
   top: calc(4.75rem + var(--stack-index, 0) * 0.85rem);
+  max-height: calc(100svh - 6.25rem - var(--stack-index, 0) * 0.85rem);
+  /* Altura de card de verdade (efeito baralho), nunca maior que o teto. */
+  min-height: min(30rem, calc(100svh - 6.25rem - var(--stack-index, 0) * 0.85rem));
+  display: flex;
+  flex-direction: column;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -303,6 +318,8 @@
 
   .stack-card {
     position: static;
+    max-height: none;
+    min-height: 0;
   }
 
   .animate-marquee {
