@@ -1,22 +1,30 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Plus } from "lucide-react";
 import { STUDIO_SERVICES } from "@/data/studio";
 import { Button } from "@/components/ui/button";
 
 /**
- * Serviços expansíveis no estilo da landing original: uma linha por serviço,
- * com painel que abre mostrando descrição completa, entregas e prazo.
+ * Serviços em cards empilhados (stacking cards): ao rolar, cada card
+ * gruda perto do topo e o seguinte sobe cobrindo o anterior, como um
+ * baralho. Toque em um serviço para expandir descrição, entregas e prazo.
+ * Com prefers-reduced-motion os cards voltam ao fluxo normal (styles.css).
  */
 export function ServicesAccordion() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <div className="border-t border-border">
+    <div className="flex flex-col gap-5 sm:gap-6">
       {STUDIO_SERVICES.map((service, index) => {
         const open = openIndex === index;
         return (
-          <div key={service.id} className="border-b border-border">
+          <div
+            key={service.id}
+            style={{ "--stack-index": index } as CSSProperties}
+            className={`stack-card rounded-2xl border border-border px-5 shadow-[0_-12px_32px_-16px_rgba(0,0,0,0.65)] sm:px-8 ${
+              index % 2 === 0 ? "bg-card" : "bg-surface-elevated"
+            }`}
+          >
             <button
               type="button"
               id={`service-btn-${service.id}`}
