@@ -303,10 +303,17 @@
   position: sticky;
   top: calc(4.75rem + var(--stack-index, 0) * 0.85rem);
   max-height: calc(100svh - 6.25rem - var(--stack-index, 0) * 0.85rem);
-  /* Altura de card de verdade (efeito baralho), nunca maior que o teto. */
-  min-height: min(30rem, calc(100svh - 6.25rem - var(--stack-index, 0) * 0.85rem));
+  /* Altura de card enxuta (efeito baralho sem vão vazio entre o texto
+     e o prazo), nunca maior que o teto. */
+  min-height: min(17.5rem, calc(100svh - 6.25rem - var(--stack-index, 0) * 0.85rem));
   display: flex;
   flex-direction: column;
+}
+
+@media (min-width: 40rem) {
+  .stack-card {
+    min-height: min(19rem, calc(100svh - 6.25rem - var(--stack-index, 0) * 0.85rem));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
