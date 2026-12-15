@@ -269,3 +269,43 @@
     letter-spacing: -0.02em;
   }
 }
+
+/* --- Efeitos de scroll (reveal + stacking cards) --- */
+
+/* Estado inicial só existe depois que o cliente arma o reveal;
+   sem JS o conteúdo nasce visível. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Cards de serviço empilhados: grudam perto do topo e o próximo cobre. */
+.stack-card {
+  position: sticky;
+  top: calc(4.75rem + var(--stack-index, 0) * 0.85rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .stack-card {
+    position: static;
+  }
+
+  .animate-marquee {
+    animation: none;
+  }
+}
