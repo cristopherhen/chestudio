@@ -11,7 +11,9 @@ import { Button } from "@/components/ui/button";
  * Com prefers-reduced-motion os cards voltam ao fluxo normal (styles.css).
  */
 export function ServicesAccordion() {
-  const [openIndex, setOpenIndex] = useState(0);
+  // Nenhum aberto por padrão: um card aberto é alto e, grudado no topo,
+  // esconderia o próprio fim atrás do card seguinte ao rolar.
+  const [openIndex, setOpenIndex] = useState(-1);
 
   return (
     <div className="flex flex-col gap-5 sm:gap-6">
@@ -20,7 +22,7 @@ export function ServicesAccordion() {
         return (
           <div
             key={service.id}
-            style={{ "--stack-index": index } as CSSProperties}
+            style={{ "--stack-index": index, zIndex: index + 1 } as CSSProperties}
             className={`stack-card rounded-2xl border border-border px-5 shadow-[0_-12px_32px_-16px_rgba(0,0,0,0.65)] sm:px-8 ${
               index % 2 === 0 ? "bg-card" : "bg-surface-elevated"
             }`}
@@ -31,7 +33,7 @@ export function ServicesAccordion() {
               aria-expanded={open}
               aria-controls={`service-panel-${service.id}`}
               onClick={() => setOpenIndex(open ? -1 : index)}
-              className="flex w-full cursor-pointer items-center gap-4 py-6 text-left transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden sm:gap-8"
+              className="flex w-full shrink-0 cursor-pointer items-center gap-4 py-6 text-left transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden sm:gap-8"
             >
               <span className="studio-mono text-primary">S.{service.index}</span>
               <span className="flex-1 font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
@@ -46,15 +48,31 @@ export function ServicesAccordion() {
               />
             </button>
 
+            {!open && (
+              <>
+                <p className="max-w-2xl pb-6 pl-0 text-base leading-relaxed text-muted-foreground sm:pl-14">
+                  {service.shortDescription}
+                </p>
+                <div className="mt-auto flex items-center justify-between gap-4 pb-6 pl-0 sm:pl-14">
+                  <span className="studio-mono text-muted-foreground">
+                    Prazo médio: <span className="text-foreground">{service.timeline}</span>
+                  </span>
+                  <span className="hidden text-sm text-muted-foreground sm:block">
+                    {service.tag}
+                  </span>
+                </div>
+              </>
+            )}
+
             <div
               id={`service-panel-${service.id}`}
               role="region"
               aria-labelledby={`service-btn-${service.id}`}
-              className={`grid transition-all duration-300 ease-in-out ${
-                open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              className={`grid min-h-0 transition-all duration-300 ease-in-out ${
+                open ? "flex-1 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
               }`}
             >
-              <div className="overflow-hidden">
+              <div className="min-h-0 overflow-y-auto overscroll-contain">
                 <div className="pb-8 pl-0 sm:pl-14">
                   <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
                     {service.fullDescription}
