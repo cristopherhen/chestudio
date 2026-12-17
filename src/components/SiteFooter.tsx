@@ -39,6 +39,14 @@ export function SiteFooter() {
                 </li>
                 <li>
                   <Link
+                    to="/precos"
+                    className="text-foreground/85 transition-colors hover:text-primary"
+                  >
+                    Preços
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     to="/projetos"
                     className="text-foreground/85 transition-colors hover:text-primary"
                   >
