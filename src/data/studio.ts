@@ -32,6 +32,7 @@ export interface ShowcaseProject {
   name: string;
   category: string;
   imageUrl: string;
+  fullImageUrl?: string;
   imageAlt: string;
   summary: string;
   deliverables: string[];
@@ -198,6 +199,7 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     name: "Espaço Veicoli & Pub",
     category: "Site Institucional, Estoque & Cardápio Digital",
     imageUrl: projetoVeicoliPub.url,
+    fullImageUrl: "/projeto-veicoli-completo.jpg",
     imageAlt:
       "Tela inicial do site Espaço Veicoli & Pub destacando carros seminovos, clássicos e o ambiente do pub em Porto Alegre",
     summary:
@@ -210,6 +212,7 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     name: "Patiovia",
     category: "Sistema de Gestão (SaaS) para Revendas de Veículos",
     imageUrl: "/projeto-patiovia.jpg",
+    fullImageUrl: "/projeto-patiovia-completo.jpg",
     imageAlt:
       "Painel do Patiovia mostrando o estoque de veículos por status: disponível, reservado, vendido e em preparação",
     summary:
