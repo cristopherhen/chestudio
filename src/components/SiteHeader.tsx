@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { to: "/" as const, label: "Início", index: "01" },
   { to: "/servicos" as const, label: "Serviços", index: "02" },
   { to: "/projetos" as const, label: "Projetos", index: "03" },
+  { to: "/precos" as const, label: "Preços", index: "04" },
 ];
 
 export function SiteHeader() {
