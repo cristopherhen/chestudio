@@ -82,7 +82,7 @@ function PrecosPage() {
                     {service.title}
                   </h2>
                   <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                    {service.shortDescription}
+                    {service.fullDescription}
                   </p>
                 </div>
                 <ul className="space-y-1.5">
@@ -114,6 +114,87 @@ function PrecosPage() {
             250/mês. A mensalidade cobre o cuidado contínuo e ajustes pequenos de conteúdo;
             funcionalidade nova maior é orçada à parte, sempre combinada antes.
           </p>
+        </div>
+      </section>
+
+      <section className="border-t border-border py-16 sm:py-24">
+        <div className="studio-container">
+          <p className="studio-mono text-primary">Além do site</p>
+          <h2 className="mt-4 max-w-3xl font-display text-3xl font-black tracking-tight text-foreground sm:text-4xl">
+            Sistemas de gestão sob medida <span className="text-primary">(SaaS)</span>
+          </h2>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
+            Quando a planilha e o caderno não dão mais conta, a gente constrói o sistema da sua
+            operação: painel com login, dados organizados e acesso de qualquer lugar, por
+            mensalidade. Cada sistema nasce do seu processo — não é um programa genérico que você
+            precisa se adaptar para usar.
+          </p>
+
+          <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-2">
+            {[
+              {
+                title: "Gestão para revenda de veículos",
+                text: "Estoque de veículos com fotos, vitrine pública da loja, leads de interessados, registro de vendas e financeiro — tudo num painel só, com a loja aparecendo na internet e o controle por trás.",
+                items: ["Estoque e vitrine online da loja", "Leads e propostas pelo WhatsApp", "Vendas, financeiro e relatórios"],
+              },
+              {
+                title: "Gestão para oficina e estética automotiva",
+                text: "Ordens de serviço, agenda de horários, cadastro de clientes e veículos, controle de peças e histórico de cada carro que passou pela oficina.",
+                items: ["Ordens de serviço e agenda", "Clientes, veículos e histórico", "Peças, serviços e financeiro"],
+              },
+              {
+                title: "Gestão para clínicas e prestadores",
+                text: "Agendamento online, cadastro de pacientes ou clientes, lembretes e controle de atendimentos — menos falta, menos papel, mais horário vendido.",
+                items: ["Agenda e agendamento online", "Cadastro e histórico de clientes", "Lembretes e controle de atendimentos"],
+              },
+              {
+                title: "Gestão para lojas e comércios",
+                text: "Catálogo de produtos, pedidos, controle de estoque e financeiro enxuto para vender online e na loja sem perder o controle.",
+                items: ["Catálogo e pedidos online", "Estoque e financeiro", "Painel simples para o dia a dia"],
+              },
+            ].map((item, i) => (
+              <Reveal key={item.title} delay={(i % 2) * 110} className="bg-card p-6 sm:p-8">
+                <h3 className="font-display text-xl font-bold tracking-tight text-foreground">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                <ul className="mt-4 space-y-1.5">
+                  {item.items.map((line) => (
+                    <li key={line} className="flex items-start gap-2.5 text-sm text-foreground/85">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 inline-block h-1.5 w-1.5 shrink-0 bg-primary"
+                      />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-col items-start justify-between gap-6 rounded-2xl border border-border bg-surface-elevated p-6 sm:p-8 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <p className="font-display text-2xl font-black tracking-tight text-primary">
+                A partir de R$ 3.000 <span className="text-base font-bold text-foreground">+ mensalidade a partir de R$ 250/mês</span>
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Implantação sob medida para o seu processo, com treinamento da equipe. A
+                mensalidade cobre hospedagem do sistema, backups, atualizações e suporte. Não
+                achou o seu ramo aqui? Se a sua operação tem cadastro, agenda, estoque ou pedidos,
+                provavelmente dá para sistematizar — chama no WhatsApp e conta como funciona hoje.
+              </p>
+            </div>
+            <Button asChild variant="hero" size="xl">
+              <a
+                href={`https://wa.me/${STUDIO_CONTACT.whatsappDigits}?text=${encodeURIComponent("Olá! Quero saber mais sobre um sistema de gestão para o meu negócio.")}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Falar sobre meu sistema
+              </a>
+            </Button>
+          </div>
         </div>
       </section>
 
