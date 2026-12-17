@@ -63,6 +63,7 @@ export const STUDIO_SERVICES: StudioService[] = [
     fullDescription:
       "A casa oficial da sua empresa na internet. Apresenta quem vocês são, o que fazem e por que confiar — com estrutura para o Google entender e para o visitante entrar em contato sem esforço. Ideal para prestadores de serviço, clínicas, escritórios, indústrias e comércios que hoje dependem só de rede social.",
     timeline: "2 a 3 semanas",
+    priceLabel: "A partir de R$ 1.500",
     deliverables: [
       "Páginas Home, Sobre, Serviços e Contato",
       "Botão direto de WhatsApp e formulário de contato",
@@ -98,6 +99,7 @@ export const STUDIO_SERVICES: StudioService[] = [
     fullDescription:
       "Para marcas que precisam ir além do básico: vitrines online organizadas, sistemas de agendamento ou áreas personalizadas construídas do zero com IA sob direção humana, com estrutura limpa e escalável.",
     timeline: "3 a 5 semanas",
+    priceLabel: "A partir de R$ 2.500",
     deliverables: [
       "Vitrine de produtos ou catálogo interativo sob medida",
       "Fluxo de compra ou pedido simplificado no celular",
@@ -115,6 +117,7 @@ export const STUDIO_SERVICES: StudioService[] = [
     fullDescription:
       "Para fotógrafos, arquitetos, designers, advogados, criadores e qualquer profissional cujo trabalho precisa ser visto para ser contratado. Galeria, trajetória e depoimentos organizados com o mesmo cuidado que você coloca no seu trabalho.",
     timeline: "1 a 3 semanas",
+    priceLabel: "A partir de R$ 900",
     deliverables: [
       "Galeria de trabalhos otimizada",
       "Página sobre e depoimentos",
@@ -131,6 +134,7 @@ export const STUDIO_SERVICES: StudioService[] = [
     fullDescription:
       "Quando o site precisa fazer mais do que mostrar: área de membros com login, painel administrativo, cadastros, agendamentos, integrações e banco de dados. A IA constrói a parte que o visitante vê e também o que roda por trás dela — o sistema completo, funcionando de ponta a ponta.",
     timeline: "Sob consulta",
+    priceLabel: "A partir de R$ 3.000",
     deliverables: [
       "Front-end + back-end integrados",
       "Login, cadastros e painel admin",
