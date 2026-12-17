@@ -10,7 +10,7 @@ import { ProjectBuilder } from "@/components/ProjectBuilder";
 import { SectionHead } from "@/components/SectionHead";
 import { ServicesAccordion } from "@/components/ServicesAccordion";
 import { ParallaxImage, Reveal } from "@/components/ScrollEffects";
-import { PROCESS_STEPS, SHOWCASE_PROJECTS } from "@/data/studio";
+import { PROCESS_STEPS, SHOWCASE_PROJECTS, STUDIO_CONTACT } from "@/data/studio";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -252,10 +252,16 @@ function Index() {
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-4">
                   <Button asChild variant="hero" size="xl">
-                    <a href="#montar">Montar meu projeto ↓</a>
+                    <a
+                      href={`https://wa.me/${STUDIO_CONTACT.whatsappDigits}?text=${encodeURIComponent("Olá! Quero ver uma prévia de como ficaria o site da minha empresa.")}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Quero ver uma prévia do meu site
+                    </a>
                   </Button>
                   <Button asChild variant="heroOutline" size="xl">
-                    <a href="#servicos">Ver o que fazemos</a>
+                    <a href="#montar">Montar meu projeto ↓</a>
                   </Button>
                 </div>
               </div>
@@ -284,6 +290,37 @@ function Index() {
 
         <Marquee />
 
+        {/* Garantias */}
+        <section className="border-b border-border py-12 sm:py-16">
+          <div className="studio-container">
+            <p className="studio-mono text-primary">Sem risco pra começar</p>
+            <div className="mt-6 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  title: "Você vê antes de fechar",
+                  text: "Prévia da direção visual da página inicial antes do pagamento final. Você aprova o caminho antes de o projeto andar.",
+                },
+                {
+                  title: "O site é seu",
+                  text: "Domínio e acessos registrados no seu nome. Nada de ficar refém do estúdio ou de mensalidade de plataforma.",
+                },
+                {
+                  title: "30 dias de ajustes",
+                  text: "Depois do lançamento, refinamos junto: textos, fotos, links, botões e pequenos ajustes no que foi entregue.",
+                },
+                {
+                  title: "Atraso tem consequência",
+                  text: "Se o atraso for do estúdio, você ganha desconto ou um mês de manutenção — combinado no escopo, por escrito.",
+                },
+              ].map((item, i) => (
+                <Reveal key={item.title} delay={i * 110} className="bg-card p-6">
+                  <h3 className="font-display text-lg font-bold text-foreground">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* 01 — Manifesto */}
         <section id="estudio" className="scroll-mt-24 py-20 sm:py-28">
@@ -505,17 +542,23 @@ function Index() {
                 <span className="text-outline block">E o seu?</span>
               </h2>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Monte o resumo do seu projeto no configurador acima e envie direto para a gente pelo
-                WhatsApp. A primeira conversa é só uma conversa: entender o que você precisa e
-                dizer, com franqueza, o que dá pra fazer, quanto custa e em quanto tempo
-                seu site pode estar no ar.
+                Landing page sob medida a partir de R$ 600, no ar em 7 a 10 dias — com prévia
+                antes do pagamento final. A primeira conversa é só uma conversa: entender o que
+                você precisa e dizer, com franqueza, o que dá pra fazer, quanto custa e em quanto
+                tempo seu site pode estar no ar.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <Button asChild variant="hero" size="xl">
-                  <a href="#montar">Montar meu projeto ↑</a>
+                  <a
+                    href={`https://wa.me/${STUDIO_CONTACT.whatsappDigits}?text=${encodeURIComponent("Olá! Quero ver uma prévia de como ficaria o site da minha empresa.")}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Quero ver uma prévia do meu site
+                  </a>
                 </Button>
                 <Button asChild variant="heroOutline" size="xl">
-                  <a href="#servicos">Rever os serviços</a>
+                  <a href="#montar">Montar meu projeto ↑</a>
                 </Button>
               </div>
             </Reveal>
