@@ -54,27 +54,10 @@ export const STUDIO_CONTACT = {
 };
 
 export const STUDIO_SERVICES: StudioService[] = [
-  {
-    id: "site-institucional",
-    index: "01",
-    title: "Sites Institucionais",
-    tag: "Para empresas",
-    shortDescription:
-      "Presença digital sob medida para empresas, escritórios e clínicas transmitirem autoridade desde o primeiro acesso.",
-    fullDescription:
-      "A casa oficial da sua empresa na internet. Apresenta quem vocês são, o que fazem e por que confiar — com estrutura para o Google entender e para o visitante entrar em contato sem esforço. Ideal para prestadores de serviço, clínicas, escritórios, indústrias e comércios que hoje dependem só de rede social.",
-    timeline: "2 a 3 semanas",
-    priceLabel: "A partir de R$ 1.500",
-    deliverables: [
-      "Páginas Home, Sobre, Serviços e Contato",
-      "Botão direto de WhatsApp e formulário de contato",
-      "Mapa e informações integrados",
-      "Configuração de domínio, SSL e publicação completa",
-    ],
-  },
+  ,
   {
     id: "landing-page",
-    index: "02",
+    index: "01",
     title: "Landing Pages de Conversão",
     tag: "Para campanhas",
     shortDescription:
@@ -90,9 +73,46 @@ export const STUDIO_SERVICES: StudioService[] = [
       "Acompanhamento de métricas de acesso e cliques",
     ],
   },
+  ,
+  {
+    id: "portfolio",
+    index: "02",
+    title: "Portfólio & Site Pessoal",
+    tag: "Para profissionais",
+    shortDescription:
+      "Galeria, trajetória e depoimentos organizados para o seu trabalho ser visto — e contratado.",
+    fullDescription:
+      "Para fotógrafos, arquitetos, designers, advogados, criadores e qualquer profissional cujo trabalho precisa ser visto para ser contratado. Galeria, trajetória e depoimentos organizados com o mesmo cuidado que você coloca no seu trabalho.",
+    timeline: "1 a 3 semanas",
+    priceLabel: "A partir de R$ 900",
+    deliverables: [
+      "Galeria de trabalhos otimizada",
+      "Página sobre e depoimentos",
+      "Link direto para orçamento",
+    ],
+  },
+  {
+    id: "site-institucional",
+    index: "03",
+    title: "Sites Institucionais",
+    tag: "Para empresas",
+    shortDescription:
+      "Presença digital sob medida para empresas, escritórios e clínicas transmitirem autoridade desde o primeiro acesso.",
+    fullDescription:
+      "A casa oficial da sua empresa na internet. Apresenta quem vocês são, o que fazem e por que confiar — com estrutura para o Google entender e para o visitante entrar em contato sem esforço. Ideal para prestadores de serviço, clínicas, escritórios, indústrias e comércios que hoje dependem só de rede social.",
+    timeline: "2 a 3 semanas",
+    priceLabel: "A partir de R$ 1.500",
+    deliverables: [
+      "Páginas Home, Sobre, Serviços e Contato",
+      "Botão direto de WhatsApp e formulário de contato",
+      "Mapa e informações integrados",
+      "Configuração de domínio, SSL e publicação completa",
+    ],
+  },
+  ,
   {
     id: "loja-sob-medida",
-    index: "03",
+    index: "04",
     title: "Lojas & Projetos Sob Medida",
     tag: "Para vender online",
     shortDescription:
@@ -108,23 +128,7 @@ export const STUDIO_SERVICES: StudioService[] = [
       "Suporte dedicado nos primeiros 30 dias após o lançamento",
     ],
   },
-  {
-    id: "portfolio",
-    index: "04",
-    title: "Portfólio & Site Pessoal",
-    tag: "Para profissionais",
-    shortDescription:
-      "Galeria, trajetória e depoimentos organizados para o seu trabalho ser visto — e contratado.",
-    fullDescription:
-      "Para fotógrafos, arquitetos, designers, advogados, criadores e qualquer profissional cujo trabalho precisa ser visto para ser contratado. Galeria, trajetória e depoimentos organizados com o mesmo cuidado que você coloca no seu trabalho.",
-    timeline: "1 a 3 semanas",
-    priceLabel: "A partir de R$ 900",
-    deliverables: [
-      "Galeria de trabalhos otimizada",
-      "Página sobre e depoimentos",
-      "Link direto para orçamento",
-    ],
-  },
+  ,
   {
     id: "full-stack",
     index: "05",
@@ -142,6 +146,7 @@ export const STUDIO_SERVICES: StudioService[] = [
       "Banco de dados e integrações",
     ],
   },
+  ,
   {
     id: "manutencao",
     index: "06",
