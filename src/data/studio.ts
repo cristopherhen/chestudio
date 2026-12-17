@@ -145,9 +145,9 @@ export const STUDIO_SERVICES: StudioService[] = [
     shortDescription:
       "Atualizações, segurança, backups, ajustes e novas funcionalidades depois que o site está no ar.",
     fullDescription:
-      "Site no ar não é site pronto para sempre. Com a manutenção, cuidamos de atualizações, segurança, backups e ajustes de conteúdo — e, quando o negócio pede, adicionamos novas funcionalidades: uma página nova, um formulário, uma área de agendamento ou uma integração. Você pode contratar um plano mensal ou pedir melhorias avulsas, sempre com o valor combinado antes. Também reformulamos sites antigos que ficaram lentos ou difíceis de usar no celular.",
+      "Site no ar não é site pronto para sempre. Com a manutenção, cuidamos de atualizações, segurança, backups e ajustes de conteúdo — e, quando o negócio pede, adicionamos novas funcionalidades: uma página nova, um formulário, uma área de agendamento ou uma integração. O valor depende do tipo de site: landing page a partir de R$ 100/mês, site institucional ou portfólio a partir de R$ 150/mês, loja ou sistema a partir de R$ 250/mês. A mensalidade cobre o cuidado contínuo e ajustes pequenos de conteúdo; funcionalidade nova maior é orçada à parte, sempre com o valor combinado antes. Também dá para pedir melhorias avulsas, sem plano. Também reformulamos sites antigos que ficaram lentos ou difíceis de usar no celular.",
     timeline: "Mensal ou avulso",
-    priceLabel: "Planos mensais ou avulso",
+    priceLabel: "A partir de R$ 100/mês",
     deliverables: [
       "Atualizações e backups",
       "Ajustes de texto, foto e páginas novas",
@@ -212,7 +212,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "E depois que o site está no ar, posso adicionar coisas novas?",
     answer:
-      "Pode. A manutenção é opcional e serve para isso: atualizações, backups, ajustes de conteúdo e novas funcionalidades conforme o negócio cresce — uma página nova, um formulário, agendamento ou integração. Dá para contratar um plano mensal ou pedir melhorias avulsas, sempre com preço e prazo combinados antes.",
+      "Pode. A manutenção é opcional e serve para isso: atualizações, backups, ajustes de conteúdo e novas funcionalidades conforme o negócio cresce. O valor depende do tipo de site — landing page a partir de R$ 100/mês, site institucional ou portfólio a partir de R$ 150/mês, loja ou sistema a partir de R$ 250/mês. Funcionalidade nova maior é orçada à parte, sempre com preço e prazo combinados antes. Também dá para pedir melhorias avulsas, sem plano.",
   },
   {
     question: "Tem mensalidade?",
@@ -227,7 +227,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "O que entra nos 30 dias de ajustes?",
     answer:
-      "Refinos no que foi entregue: trocar textos e fotos, corrigir links e botões, ajustar espaçamentos e pequenos detalhes de layout. Página nova, funcionalidade nova ou mudança completa de visual são evolução do projeto — entram na manutenção ou num orçamento avulso, sempre combinado antes.",
+      "São coisas diferentes. Os 30 dias de ajustes são gratuitos, logo após o lançamento, e servem para refinar o que foi entregue: trocar textos e fotos, corrigir links e botões, ajustar espaçamentos e pequenos detalhes de layout. A manutenção é o cuidado contínuo depois disso — atualizações, backups e evolução do site, a partir de R$ 100/mês conforme o tipo de site. Página nova, funcionalidade nova ou mudança completa de visual entram na manutenção ou num orçamento avulso, sempre combinado antes.",
   },
   {
     question: "Já tenho Instagram. Preciso mesmo de site?",
