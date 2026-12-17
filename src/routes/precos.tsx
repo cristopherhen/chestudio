@@ -190,11 +190,12 @@ function PrecosPage() {
           <div className="mt-8 flex flex-col items-start justify-between gap-6 rounded-2xl border border-border bg-surface-elevated p-6 sm:p-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <p className="font-display text-2xl font-black tracking-tight text-primary">
-                A partir de R$ 3.000 <span className="text-base font-bold text-foreground">+ mensalidade a partir de R$ 250/mês</span>
+                Implantação a partir de R$ 1.500 <span className="text-base font-bold text-foreground">+ mensalidade a partir de R$ 300/mês</span>
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Implantação sob medida para o seu processo, com treinamento da equipe. A
-                mensalidade cobre hospedagem do sistema, backups, atualizações e suporte. Não
+                A entrada é menor porque o sistema é por assinatura: implantação sob medida para
+                o seu processo, com treinamento da equipe, e a mensalidade cobre hospedagem do
+                sistema, backups, atualizações e suporte. Não
                 achou o seu ramo aqui? Se a sua operação tem cadastro, agenda, estoque ou pedidos,
                 provavelmente dá para sistematizar — chama no WhatsApp e conta como funciona hoje.
               </p>
