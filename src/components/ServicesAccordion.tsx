@@ -56,6 +56,12 @@ export function ServicesAccordion() {
                 <div className="mt-5 flex items-center justify-between gap-4 pb-6 pl-0 sm:pl-14">
                   <span className="studio-mono text-muted-foreground">
                     Prazo médio: <span className="text-foreground">{service.timeline}</span>
+                    {service.priceLabel && (
+                      <>
+                        {"  ·  "}
+                        <span className="text-primary">{service.priceLabel}</span>
+                      </>
+                    )}
                   </span>
                   <span className="hidden text-sm text-muted-foreground sm:block">
                     {service.tag}
@@ -93,6 +99,12 @@ export function ServicesAccordion() {
                   </ul>
                   <p className="studio-mono mt-6 text-muted-foreground">
                     Prazo médio: <span className="text-foreground">{service.timeline}</span>
+                    {service.priceLabel && (
+                      <>
+                        {"  ·  "}
+                        <span className="text-primary">{service.priceLabel}</span>
+                      </>
+                    )}
                   </p>
                   <div className="mt-6">
                     <Button asChild variant="hero" size="lg">
