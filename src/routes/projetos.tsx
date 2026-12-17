@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Marquee } from "@/components/Marquee";
 import { SHOWCASE_PROJECTS } from "@/data/studio";
+import { ProjectImage } from "@/components/ProjectImage";
 
 export const Route = createFileRoute("/projetos")({
   head: () => ({
@@ -58,10 +59,11 @@ function ProjetosPage() {
                     : "overflow-hidden rounded-lg border border-border bg-card lg:col-span-7"
                 }
               >
-                <img
+                <ProjectImage
                   src={project.imageUrl}
+                  fullSrc={project.fullImageUrl}
                   alt={project.imageAlt}
-                  className="aspect-16/10 w-full object-cover"
+                  name={project.name}
                 />
               </div>
 
