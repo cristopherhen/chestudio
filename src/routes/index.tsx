@@ -284,25 +284,6 @@ function Index() {
 
         <Marquee />
 
-        {/* Faixa de estatísticas */}
-        <section className="border-b border-border bg-surface-band py-10">
-          <div className="studio-container grid gap-8 sm:grid-cols-3">
-            <Reveal>
-              <p className="font-display text-3xl font-semibold text-foreground">12+</p>
-              <p className="mt-1 text-sm text-muted-foreground">Projetos entregues</p>
-            </Reveal>
-            <Reveal delay={110}>
-              <p className="font-display text-3xl font-semibold text-foreground">2 semanas</p>
-              <p className="mt-1 text-sm text-muted-foreground">Prazo médio de entrega</p>
-            </Reveal>
-            <Reveal delay={220}>
-              <p className="font-display text-3xl font-semibold text-foreground">
-                Direto com o estúdio
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">Suporte</p>
-            </Reveal>
-          </div>
-        </section>
 
         {/* 01 — Manifesto */}
         <section id="estudio" className="scroll-mt-24 py-20 sm:py-28">
