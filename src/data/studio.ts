@@ -205,6 +205,18 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     deliverables: ["Vitrine de Veículos", "Cardápio Digital", "Painel Administrativo"],
     serviceId: "site-institucional",
   },
+  {
+    id: "patiovia",
+    name: "Patiovia",
+    category: "Sistema de Gestão (SaaS) para Revendas de Veículos",
+    imageUrl: "/projeto-patiovia.jpg",
+    imageAlt:
+      "Painel do Patiovia mostrando o estoque de veículos por status: disponível, reservado, vendido e em preparação",
+    summary:
+      "Sistema completo de gestão para revendas de veículos, criado pela CH Estudio: estoque com vitrine pública para cada loja, leads de interessados, registro de vendas e financeiro num painel só — com sincronização automática de anúncios e loja de demonstração aberta para conhecer.",
+    deliverables: ["Estoque & Vitrine da Loja", "Leads e Vendas", "Financeiro e Painel"],
+    serviceId: "full-stack",
+  },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
