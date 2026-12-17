@@ -215,6 +215,31 @@ export const FAQ_ITEMS: FaqItem[] = [
       "Pode. A manutenção é opcional e serve para isso: atualizações, backups, ajustes de conteúdo e novas funcionalidades conforme o negócio cresce — uma página nova, um formulário, agendamento ou integração. Dá para contratar um plano mensal ou pedir melhorias avulsas, sempre com preço e prazo combinados antes.",
   },
   {
+    question: "Tem mensalidade?",
+    answer:
+      "Não é obrigatória. Você paga pelo projeto e o site é seu, com domínio e acessos no seu nome. Domínio e hospedagem são pagos à parte, direto ao provedor. A manutenção mensal é opcional, para quem quer atualizações, backups, ajustes e novas funcionalidades sem se preocupar.",
+  },
+  {
+    question: "E se eu não gostar do resultado?",
+    answer:
+      "Você não descobre só no final: mostramos uma prévia da direção visual da página inicial antes do pagamento final, e o projeto anda com a sua aprovação em cada etapa. Depois do lançamento, você ainda tem 30 dias de ajustes no que foi entregue.",
+  },
+  {
+    question: "O que entra nos 30 dias de ajustes?",
+    answer:
+      "Refinos no que foi entregue: trocar textos e fotos, corrigir links e botões, ajustar espaçamentos e pequenos detalhes de layout. Página nova, funcionalidade nova ou mudança completa de visual são evolução do projeto — entram na manutenção ou num orçamento avulso, sempre combinado antes.",
+  },
+  {
+    question: "Já tenho Instagram. Preciso mesmo de site?",
+    answer:
+      "O Instagram é ótimo para aparecer, mas você não é dono dele: o alcance muda, a conta pode cair e quem procura no Google não te encontra. O site é a sua casa própria na internet — aparece na busca, passa confiança e joga o cliente direto pro seu WhatsApp. Os dois trabalham juntos.",
+  },
+  {
+    question: "Como funciona o pagamento?",
+    answer:
+      "O valor e o prazo entram no escopo, por escrito, antes de começar. Você vê a prévia da direção visual antes do pagamento final. Se o atraso for do estúdio, vale o que foi combinado: desconto ou um mês de manutenção.",
+  },
+  {
     question: "Preciso ter domínio e hospedagem antes de começar?",
     answer:
       "Não. Se você ainda não tem, a gente indica onde registrar e configurar tudo no seu nome. Se já tem, aproveitamos o que existe. O importante é que tudo fique registrado para você — nunca para o estúdio.",
