@@ -16,6 +16,7 @@ export interface StudioService {
   shortDescription: string;
   fullDescription: string;
   timeline: string;
+  priceLabel?: string;
   deliverables: string[];
 }
 
@@ -79,6 +80,7 @@ export const STUDIO_SERVICES: StudioService[] = [
     fullDescription:
       "Uma página só, com um objetivo só: converter. Feita para campanhas, lançamentos, captação de leads e validação de ideias. Texto, ordem das seções e chamadas para ação são desenhados para conduzir o visitante até o clique — e a página carrega rápido o bastante para não perder ninguém no caminho.",
     timeline: "7 a 10 dias",
+    priceLabel: "A partir de R$ 600",
     deliverables: [
       "Estrutura focada em conversão",
       "Integração com formulário, WhatsApp e e-mail",
@@ -141,13 +143,15 @@ export const STUDIO_SERVICES: StudioService[] = [
     title: "Manutenção & Evolução",
     tag: "Para quem já tem site",
     shortDescription:
-      "Atualizações, segurança, backups e melhorias contínuas — e reformulação de sites antigos.",
+      "Atualizações, segurança, backups, ajustes e novas funcionalidades depois que o site está no ar.",
     fullDescription:
-      "Site no ar não é site pronto para sempre. Cuidamos de atualizações, segurança, backups, ajustes de conteúdo e melhorias contínuas — com a IA, pedir uma página nova ou um ajuste vira questão de dias, não de semanas. Também reformulamos sites antigos que ficaram lentos ou difíceis de usar no celular.",
+      "Site no ar não é site pronto para sempre. Com a manutenção, cuidamos de atualizações, segurança, backups e ajustes de conteúdo — e, quando o negócio pede, adicionamos novas funcionalidades: uma página nova, um formulário, uma área de agendamento ou uma integração. Você pode contratar um plano mensal ou pedir melhorias avulsas, sempre com o valor combinado antes. Também reformulamos sites antigos que ficaram lentos ou difíceis de usar no celular.",
     timeline: "Mensal ou avulso",
+    priceLabel: "Planos mensais ou avulso",
     deliverables: [
       "Atualizações e backups",
       "Ajustes de texto, foto e páginas novas",
+      "Novas funcionalidades sob demanda",
       "Reformulação de site existente",
     ],
   },
@@ -200,6 +204,16 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: "Quanto custa uma landing page?",
+    answer:
+      "Uma landing page simples, sob medida e com botão direto para o WhatsApp, começa em R$ 600. O valor final depende do que a página precisa fazer — formulário, agendamento, catálogo ou integrações entram no orçamento antes de começarmos, sem surpresa depois. Domínio e hospedagem ficam no seu nome e são pagos à parte, direto ao provedor.",
+  },
+  {
+    question: "E depois que o site está no ar, posso adicionar coisas novas?",
+    answer:
+      "Pode. A manutenção é opcional e serve para isso: atualizações, backups, ajustes de conteúdo e novas funcionalidades conforme o negócio cresce — uma página nova, um formulário, agendamento ou integração. Dá para contratar um plano mensal ou pedir melhorias avulsas, sempre com preço e prazo combinados antes.",
+  },
   {
     question: "Preciso ter domínio e hospedagem antes de começar?",
     answer:
