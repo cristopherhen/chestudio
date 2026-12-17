@@ -79,9 +79,9 @@ const HERO_FACTS = [
     detail: "briefing, revisão e aprovação sua",
   },
   {
-    term: "Entrega",
-    value: "Rápida e completa",
-    detail: "responsivo, SEO e performance",
+    term: "Investimento",
+    value: "Landing page a partir de R$ 600",
+    detail: "manutenção e novas funcionalidades à parte",
   },
 ];
 
@@ -223,7 +223,7 @@ function Index() {
                 Aceitando novos projetos
               </span>
               <span className="studio-mono text-muted-foreground">
-                Site sob medida — sem cara de template
+                Landing pages a partir de R$ 600
               </span>
               <span className="studio-mono text-muted-foreground">{clock} — hora local</span>
             </div>
