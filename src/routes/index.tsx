@@ -11,6 +11,7 @@ import { SectionHead } from "@/components/SectionHead";
 import { ServicesAccordion } from "@/components/ServicesAccordion";
 import { ParallaxImage, Reveal } from "@/components/ScrollEffects";
 import { PROCESS_STEPS, SHOWCASE_PROJECTS, STUDIO_CONTACT } from "@/data/studio";
+import { ProjectImage } from "@/components/ProjectImage";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -454,10 +455,11 @@ function Index() {
                   key={project.id}
                   className="group overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-primary/50"
                 >
-                  <ParallaxImage
+                  <ProjectImage
                     src={project.imageUrl}
+                    fullSrc={project.fullImageUrl}
                     alt={project.imageAlt}
-                    className="aspect-16/10 w-full"
+                    name={project.name}
                   />
                   <div className="p-6">
                     <p className="text-xs font-medium tracking-[0.18em] text-primary uppercase">
