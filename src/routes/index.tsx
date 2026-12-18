@@ -29,9 +29,9 @@ export const Route = createFileRoute("/")({
           "Site sob medida e rápido, sem template pronto, para transformar visitas em pedidos de orçamento.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://chestudio.lovable.app/projeto-veicoli-completo.jpg" },
+      { property: "og:image", content: "https://chestudio.com.br/projeto-veicoli-completo.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://chestudio.lovable.app/projeto-veicoli-completo.jpg" },
+      { name: "twitter:image", content: "https://chestudio.com.br/projeto-veicoli-completo.jpg" },
     ],
   }),
   component: Index,
@@ -471,6 +471,23 @@ function Index() {
                     <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
                       {project.summary}
                     </p>
+                    {project.liveUrl ? (
+                      <p className="mt-4">
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary-glow"
+                        >
+                          Ver projeto ao vivo
+                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        </a>
+                        <span className="mt-1.5 block text-xs text-muted-foreground">
+                          Projeto em finalização — por enquanto no endereço temporário, até o
+                          domínio oficial entrar no ar.
+                        </span>
+                      </p>
+                    ) : null}
                   </div>
                 </article>
               ))}
