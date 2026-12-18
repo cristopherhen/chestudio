@@ -54,6 +54,7 @@ const SECURITY_HEADERS: Record<string, string> = {
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",
   "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
+  "strict-transport-security": "max-age=31536000; includeSubDomains",
 };
 
 function withSecurityHeaders(response: Response): Response {
@@ -70,6 +71,13 @@ function withSecurityHeaders(response: Response): Response {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // Force HTTPS at the worker so plain HTTP never serves the site, even if
+    // the Cloudflare "Always Use HTTPS" toggle is off.
+    const url = new URL(request.url);
+    if (url.protocol === "http:") {
+      url.protocol = "https:";
+      return withSecurityHeaders(Response.redirect(url.toString(), 301));
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
