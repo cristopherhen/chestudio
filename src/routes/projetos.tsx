@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Marquee } from "@/components/Marquee";
 import { SHOWCASE_PROJECTS } from "@/data/studio";
@@ -87,14 +87,31 @@ function ProjetosPage() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-8">
+                <div className="mt-8 flex flex-wrap items-center gap-4">
                   <Button asChild variant="heroOutline" size="lg">
                     <Link to="/contato">
                       Quero um projeto neste padrão
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </Button>
+                  {project.liveUrl ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary-glow"
+                    >
+                      Ver projeto ao vivo
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  ) : null}
                 </div>
+                {project.liveUrl ? (
+                  <p className="mt-3 text-xs text-muted-foreground">
+                    Projeto em finalização — por enquanto no endereço temporário, até o domínio
+                    oficial entrar no ar.
+                  </p>
+                ) : null}
               </div>
             </article>
           ))}
