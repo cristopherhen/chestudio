@@ -1,4 +1,3 @@
-import projetoVeicoliPub from "@/assets/projeto-veicoli-garage-pub.png.asset.json";
 
 export type ServiceId =
   | "site-institucional"
@@ -198,7 +197,7 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     id: "espaco-veicoli-pub",
     name: "Espaço Veicoli & Pub",
     category: "Site Institucional, Estoque & Cardápio Digital",
-    imageUrl: projetoVeicoliPub.url,
+    imageUrl: "/projeto-veicoli-completo.jpg",
     fullImageUrl: "/projeto-veicoli-completo.jpg",
     imageAlt:
       "Tela inicial do site Espaço Veicoli & Pub destacando carros seminovos, clássicos e o ambiente do pub em Porto Alegre",
