@@ -54,7 +54,6 @@ export const STUDIO_CONTACT = {
 };
 
 export const STUDIO_SERVICES: StudioService[] = [
-  ,
   {
     id: "landing-page",
     index: "01",
@@ -73,7 +72,6 @@ export const STUDIO_SERVICES: StudioService[] = [
       "Acompanhamento de métricas de acesso e cliques",
     ],
   },
-  ,
   {
     id: "portfolio",
     index: "02",
@@ -109,7 +107,6 @@ export const STUDIO_SERVICES: StudioService[] = [
       "Configuração de domínio, SSL e publicação completa",
     ],
   },
-  ,
   {
     id: "loja-sob-medida",
     index: "04",
@@ -128,7 +125,6 @@ export const STUDIO_SERVICES: StudioService[] = [
       "Suporte dedicado nos primeiros 30 dias após o lançamento",
     ],
   },
-  ,
   {
     id: "full-stack",
     index: "05",
@@ -146,7 +142,6 @@ export const STUDIO_SERVICES: StudioService[] = [
       "Banco de dados e integrações",
     ],
   },
-  ,
   {
     id: "manutencao",
     index: "06",
