@@ -45,20 +45,6 @@ const GUARANTEES = [
   },
 ];
 
-// Preços em ordem crescente; manutenção fica por último.
-const PRICE_ORDER = [
-  "landing-page",
-  "portfolio",
-  "site-institucional",
-  "loja-sob-medida",
-  "full-stack",
-  "manutencao",
-] as const;
-
-const ORDERED_SERVICES = PRICE_ORDER.map((id) =>
-  STUDIO_SERVICES.find((service) => service.id === id),
-).filter((service) => service !== undefined);
-
 function PrecosPage() {
   return (
     <div>
@@ -80,7 +66,7 @@ function PrecosPage() {
       <section className="py-16 sm:py-24">
         <div className="studio-container">
           <div className="overflow-hidden rounded-2xl border border-border">
-            {ORDERED_SERVICES.map((service, index) => (
+            {STUDIO_SERVICES.map((service, index) => (
               <Reveal
                 key={service.id}
                 delay={(index % 3) * 110}
