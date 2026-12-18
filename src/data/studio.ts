@@ -36,6 +36,7 @@ export interface ShowcaseProject {
   summary: string;
   deliverables: string[];
   serviceId: ServiceId;
+  liveUrl?: string;
 }
 
 export interface FaqItem {
@@ -205,6 +206,7 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
       "Plataforma completa para concessionária de seminovos e clássicos integrada a pub com coquetelaria autoral em Porto Alegre, unindo vitrine de estoque, cardápio digital e painel administrativo.",
     deliverables: ["Vitrine de Veículos", "Cardápio Digital", "Painel Administrativo"],
     serviceId: "site-institucional",
+    liveUrl: "https://veicoli-garage-pub.lovable.app",
   },
   {
     id: "patiovia",
@@ -218,6 +220,7 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
       "Sistema completo de gestão para revendas de veículos, criado pela CH Estudio: estoque com vitrine pública para cada loja, leads de interessados, registro de vendas e financeiro num painel só — com sincronização automática de anúncios e loja de demonstração aberta para conhecer.",
     deliverables: ["Estoque & Vitrine da Loja", "Leads e Vendas", "Financeiro e Painel"],
     serviceId: "full-stack",
+    liveUrl: "https://patiovia-production.up.railway.app",
   },
 ];
 
