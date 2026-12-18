@@ -73,6 +73,19 @@ function ContatoPage() {
       return;
     }
     setSubmitted(form);
+    const label =
+      STUDIO_SERVICES.find((s) => s.id === form.service)?.title ?? "Site Institucional";
+    const clean = (value: string) => value.replace(/\s*\n\s*/g, " ").trim();
+    const text =
+      `Olá! Quero um pedido de orçamento pelo site da CH Estúdio Web.\n` +
+      `Nome/Empresa: ${clean(form.name)}\nE-mail: ${clean(form.email)}\n` +
+      (form.phone.trim() ? `WhatsApp: ${clean(form.phone)}\n` : "") +
+      `Projeto: ${label}\nInvestimento: ${form.budget}\nDetalhes: ${form.message.trim()}`;
+    window.open(
+      `https://wa.me/${STUDIO_CONTACT.whatsappDigits}?text=${encodeURIComponent(text)}`,
+      "_blank",
+      "noreferrer",
+    );
   }
 
   const selectedServiceLabel =
@@ -81,7 +94,7 @@ function ContatoPage() {
 
   const submittedWhatsappHref = submitted
     ? `https://wa.me/${STUDIO_CONTACT.whatsappDigits}?text=${encodeURIComponent(
-        `Olá! Enviei um pedido de orçamento pelo site da CH Estúdio Web.\nNome/Empresa: ${submitted.name}\nProjeto: ${selectedServiceLabel}\nInvestimento: ${submitted.budget}\nDetalhes: ${submitted.message}`,
+        `Olá! Quero um pedido de orçamento pelo site da CH Estúdio Web.\nNome/Empresa: ${submitted.name}\nE-mail: ${submitted.email}${submitted.phone ? `\nWhatsApp: ${submitted.phone}` : ""}\nProjeto: ${selectedServiceLabel}\nInvestimento: ${submitted.budget}\nDetalhes: ${submitted.message}`,
       )}`
     : STUDIO_CONTACT.whatsappUrl;
 
@@ -153,17 +166,18 @@ function ContatoPage() {
             <div className="rounded-lg border border-border bg-card p-8 sm:p-10">
               <CheckCircle2 className="h-9 w-9 text-primary" aria-hidden="true" />
               <h2 className="mt-4 text-2xl font-semibold text-foreground">
-                Pedido de orçamento recebido
+                Quase lá: confirme no WhatsApp
               </h2>
               <p className="mt-3 text-base text-muted-foreground">
-                Obrigado, <span className="text-foreground">{submitted.name}</span>. Registramos sua
-                solicitação de <span className="text-foreground">{selectedServiceLabel}</span> e
-                retornaremos para <span className="text-foreground">{submitted.email}</span>.
+                Obrigado, <span className="text-foreground">{submitted.name}</span>. Abrimos o
+                WhatsApp com o resumo do seu pedido de{" "}
+                <span className="text-foreground">{selectedServiceLabel}</span> — é só tocar em
+                enviar por lá para a gente receber. Se a janela não abriu, use o botão abaixo.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild variant="hero" size="lg">
                   <a href={submittedWhatsappHref} target="_blank" rel="noreferrer">
-                    Enviar resumo no WhatsApp
+                    Enviar pedido no WhatsApp
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </Button>
@@ -220,6 +234,8 @@ function ContatoPage() {
                     value={form.name}
                     onChange={(e) => updateField("name", e.target.value)}
                     placeholder="Ex.: Clínica Aurora"
+                    maxLength={80}
+                    autoComplete="organization"
                     aria-invalid={Boolean(errors.name)}
                   />
                   {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
@@ -232,6 +248,8 @@ function ContatoPage() {
                     value={form.email}
                     onChange={(e) => updateField("email", e.target.value)}
                     placeholder="voce@suaempresa.com.br"
+                    maxLength={120}
+                    autoComplete="email"
                     aria-invalid={Boolean(errors.email)}
                   />
                   {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
@@ -247,6 +265,8 @@ function ContatoPage() {
                     value={form.phone}
                     onChange={(e) => updateField("phone", e.target.value)}
                     placeholder="(11) 99999-9999"
+                    maxLength={20}
+                    autoComplete="tel"
                     aria-invalid={Boolean(errors.phone)}
                   />
                   {errors.phone && <p className="text-xs text-destructive">{errors.phone}</p>}
@@ -275,6 +295,7 @@ function ContatoPage() {
                   rows={5}
                   value={form.message}
                   onChange={(e) => updateField("message", e.target.value)}
+                  maxLength={1000}
                   placeholder="Conte o que sua empresa faz, se já possui domínio ou site atual e qual prazo imagina."
                   aria-invalid={Boolean(errors.message)}
                 />
