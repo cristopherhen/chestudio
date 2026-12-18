@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Expand, X } from "lucide-react";
 
 /**
@@ -12,11 +12,13 @@ export function ProjectImage({
   name,
 }: {
   src: string;
-  fullSrc?: string;
+  fullSrc?: string | undefined;
   alt: string;
   name: string;
 }) {
   const [open, setOpen] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -25,15 +27,18 @@ export function ProjectImage({
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      triggerRef.current?.focus();
     };
   }, [open]);
 
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`Ver imagem inteira do projeto ${name}`}
@@ -59,6 +64,7 @@ export function ProjectImage({
               {name}
             </p>
             <button
+              ref={closeRef}
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Fechar imagem"
