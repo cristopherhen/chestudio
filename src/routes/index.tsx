@@ -83,8 +83,8 @@ const HERO_FACTS = [
   },
   {
     term: "Investimento",
-    value: "Landing page de R$ 600 por R$ 500",
-    detail: "condição de lançamento para os primeiros clientes",
+    value: "Landing page a partir de R$ 600",
+    detail: "valor de partida, sem letra miúda",
   },
 ];
 
@@ -226,7 +226,7 @@ function Index() {
                 Aceitando novos projetos
               </span>
               <span className="studio-mono text-muted-foreground">
-                Landing pages de R$ 600 por R$ 500 — lançamento
+                Landing pages a partir de R$ 600
               </span>
               <span className="studio-mono text-muted-foreground">{clock} — hora local</span>
             </div>
@@ -563,7 +563,7 @@ function Index() {
                 <span className="text-outline block">E o seu?</span>
               </h2>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Landing page sob medida de R$ 600 por R$ 500 na condição de lançamento, no ar em 7 a 10 dias — com prévia
+                Landing page sob medida a partir de R$ 600, no ar em 7 a 10 dias — com prévia
                 antes do pagamento final. A primeira conversa é só uma conversa: entender o que
                 você precisa e dizer, com franqueza, o que dá pra fazer, quanto custa e em quanto
                 tempo seu site pode estar no ar.
