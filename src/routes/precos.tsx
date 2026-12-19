@@ -11,7 +11,7 @@ export const Route = createFileRoute("/precos")({
       {
         name: "description",
         content:
-          "Landing page de R$ 600 por R$ 500 na condição de lançamento, site institucional a partir de R$ 1.500 e manutenção a partir de R$ 100/mês. Valores de partida, prazo e o que está incluído, sem letra miúda.",
+          "Landing page a partir de R$ 600, site institucional a partir de R$ 1.500 e manutenção a partir de R$ 100/mês. Valores de partida, prazo e o que está incluído, sem letra miúda.",
       },
       { property: "og:title", content: "Preços — CH Estúdio Web" },
       {
