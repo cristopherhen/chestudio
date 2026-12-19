@@ -62,9 +62,9 @@ export const STUDIO_SERVICES: StudioService[] = [
     shortDescription:
       "Páginas diretas ao ponto, pensadas para campanhas de anúncios, lançamentos e captação de pedidos de orçamento.",
     fullDescription:
-      "Uma página só, com um objetivo só: converter. Feita para campanhas, lançamentos, captação de leads e validação de ideias. Texto, ordem das seções e chamadas para ação são desenhados para conduzir o visitante até o clique — e a página carrega rápido o bastante para não perder ninguém no caminho. Na condição de lançamento, para os primeiros clientes, de R$ 600 por R$ 500.",
+      "Uma página só, com um objetivo só: converter. Feita para campanhas, lançamentos, captação de leads e validação de ideias. Texto, ordem das seções e chamadas para ação são desenhados para conduzir o visitante até o clique — e a página carrega rápido o bastante para não perder ninguém no caminho.",
     timeline: "7 a 10 dias",
-    priceLabel: "De R$ 600 por R$ 500",
+    priceLabel: "A partir de R$ 600",
     deliverables: [
       "Estrutura focada em conversão",
       "Integração com formulário, WhatsApp e e-mail",
@@ -228,7 +228,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Quanto custa uma landing page?",
     answer:
-      "Uma landing page simples, sob medida e com botão direto para o WhatsApp, começa em R$ 600 — e, na condição de lançamento para os primeiros clientes, sai a partir de R$ 500. O valor final depende do que a página precisa fazer — formulário, agendamento, catálogo ou integrações entram no orçamento antes de começarmos, sem surpresa depois. Domínio e hospedagem ficam no seu nome e são pagos à parte, direto ao provedor.",
+      "Uma landing page simples, sob medida e com botão direto para o WhatsApp, começa em R$ 600. O valor final depende do que a página precisa fazer — formulário, agendamento, catálogo ou integrações entram no orçamento antes de começarmos, sem surpresa depois. Domínio e hospedagem ficam no seu nome e são pagos à parte, direto ao provedor.",
   },
   {
     question: "E depois que o site está no ar, posso adicionar coisas novas?",
