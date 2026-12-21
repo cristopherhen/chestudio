@@ -215,8 +215,17 @@ function Index() {
 
       <div inert={!introDone} aria-hidden={!introDone}>
         {/* Hero */}
-        <section id="topo" className="pt-28 pb-16 sm:pt-36 sm:pb-20">
-          <div className="studio-container">
+        <section id="topo" className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-20">
+          {/* Brilho laranja suave atrás do título */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-48 right-[-10%] h-[420px] w-[640px] rounded-full opacity-60 blur-3xl"
+            style={{
+              background:
+                "radial-gradient(closest-side, rgba(255,77,28,0.28), rgba(255,77,28,0) 100%)",
+            }}
+          />
+          <div className="studio-container relative">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <span className="studio-mono flex items-center gap-2 text-foreground">
                 <span
