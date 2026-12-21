@@ -161,7 +161,7 @@ function RootComponent() {
         className="fixed inset-x-0 top-0 z-[60] h-0.5 bg-primary transition-[width] duration-100"
         style={{ width: `${scrollProgress}%` }}
       />
-      <div className="site-tracado flex min-h-screen flex-col bg-background text-foreground">
+      <div className="flex min-h-screen flex-col bg-background text-foreground">
         <SiteHeader />
         <main className="flex-1">
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
