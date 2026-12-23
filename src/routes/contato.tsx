@@ -15,7 +15,8 @@ import {
 
 const BUDGET_OPTIONS = [
   "Ainda não defini",
-  "Até R$ 2.500",
+  "Até R$ 1.000",
+  "R$ 1.000 a R$ 2.500",
   "R$ 2.500 a R$ 5.000",
   "Acima de R$ 5.000",
 ];
