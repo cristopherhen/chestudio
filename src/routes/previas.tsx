@@ -140,7 +140,7 @@ function PreviasPage() {
               seu site — com landing pages a partir de R$ 600.
             </p>
           </div>
-          <Button asChild variant="hero" size="xl">
+          <Button asChild variant="hero" size="xl" className="h-auto min-h-12 max-w-full py-3 text-center whitespace-normal">
             <a href={previewWhatsApp} target="_blank" rel="noopener noreferrer">
               Quero ver uma prévia do meu site
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
