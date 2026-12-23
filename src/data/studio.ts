@@ -39,6 +39,76 @@ export interface ShowcaseProject {
   liveUrl?: string;
 }
 
+export interface PreviewExample {
+  id: string;
+  title: string;
+  segment: string;
+  imageUrl: string;
+  imageAlt: string;
+  summary: string;
+  features: string[];
+  href: string;
+}
+
+export const PREVIEW_EXAMPLES: PreviewExample[] = [
+  {
+    id: "petshop-agendamento",
+    title: "Petshop com agendamento",
+    segment: "Pet shop · Banho e tosa",
+    imageUrl: "/previa-petshop.jpg",
+    imageAlt:
+      "Prévia demonstrativa de site de petshop: tosadora segurando um cachorro pequeno enrolado em toalha após o banho",
+    summary:
+      "Exemplo de site para petshop com serviços, preços de referência e agendamento interativo que monta a mensagem e confirma pelo WhatsApp.",
+    features: ["Agendamento online", "Preço por porte", "Confirmação no WhatsApp"],
+    href: "/previas/petshop",
+  },
+  {
+    id: "barbearia-agendamento",
+    title: "Barbearia com agendamento",
+    segment: "Barbearia · Corte e barba",
+    imageUrl: "/previa-barbearia.jpg",
+    imageAlt: "Prévia demonstrativa de site de barbearia: barbeiro aparando a barba de um cliente",
+    summary:
+      "Exemplo de site para barbearia com serviços, preços, escolha do barbeiro e agendamento de horário confirmado pelo WhatsApp.",
+    features: ["Escolha do barbeiro", "Horários livres/ocupados", "Confirmação no WhatsApp"],
+    href: "/previas/barbearia",
+  },
+  {
+    id: "estetica-agendamento",
+    title: "Estética com agendamento",
+    segment: "Estética · Beleza e bem-estar",
+    imageUrl: "/previa-estetica.jpg",
+    imageAlt: "Prévia demonstrativa de site de estética: tratamento facial em ambiente claro e elegante",
+    summary:
+      "Exemplo de site para clínica de estética com procedimentos, pacotes e agendamento de avaliação pelo WhatsApp.",
+    features: ["Procedimentos e pacotes", "Agendamento de avaliação", "Confirmação no WhatsApp"],
+    href: "/previas/estetica",
+  },
+  {
+    id: "oficina-orcamento",
+    title: "Oficina com orçamento online",
+    segment: "Oficina · Mecânica e estética automotiva",
+    imageUrl: "/previa-oficina.jpg",
+    imageAlt: "Prévia demonstrativa de site de oficina: mecânico inspecionando um carro no elevador",
+    summary:
+      "Exemplo de site para oficina com serviços, agendamento de revisão e pedido de orçamento detalhado pelo WhatsApp.",
+    features: ["Agendamento de revisão", "Orçamento pelo WhatsApp", "Serviços e prazos"],
+    href: "/previas/oficina",
+  },
+  {
+    id: "lancheria-cardapio",
+    title: "Lancheria com cardápio digital",
+    segment: "Lancheria · Cardápio e pedidos",
+    imageUrl: "/previa-lancheria.jpg",
+    imageAlt: "Prévia demonstrativa de site de lancheria: hambúrguer artesanal com fritas sobre mesa de madeira",
+    summary:
+      "Exemplo de cardápio digital para lancheria: o cliente monta o pedido com quantidades e envia tudo pronto pelo WhatsApp.",
+    features: ["Cardápio com preços", "Montar pedido", "Enviar pelo WhatsApp"],
+    href: "/previas/lancheria",
+  },
+];
+
 export interface FaqItem {
   question: string;
   answer: string;
