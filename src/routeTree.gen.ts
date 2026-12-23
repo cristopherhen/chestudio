@@ -12,8 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as PrecosRouteImport } from './routes/precos'
+import { Route as PreviasRouteImport } from './routes/previas'
 import { Route as ProjetosRouteImport } from './routes/projetos'
 import { Route as ServicosRouteImport } from './routes/servicos'
+import { Route as PreviasBarbeariaRouteImport } from './routes/previas_.barbearia'
+import { Route as PreviasEsteticaRouteImport } from './routes/previas_.estetica'
+import { Route as PreviasLancheriaRouteImport } from './routes/previas_.lancheria'
+import { Route as PreviasOficinaRouteImport } from './routes/previas_.oficina'
+import { Route as PreviasPetshopRouteImport } from './routes/previas_.petshop'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -30,6 +36,11 @@ const PrecosRoute = PrecosRouteImport.update({
   path: '/precos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PreviasRoute = PreviasRouteImport.update({
+  id: '/previas',
+  path: '/previas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjetosRoute = ProjetosRouteImport.update({
   id: '/projetos',
   path: '/projetos',
@@ -40,43 +51,126 @@ const ServicosRoute = ServicosRouteImport.update({
   path: '/servicos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PreviasBarbeariaRoute = PreviasBarbeariaRouteImport.update({
+  id: '/previas_/barbearia',
+  path: '/previas/barbearia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreviasEsteticaRoute = PreviasEsteticaRouteImport.update({
+  id: '/previas_/estetica',
+  path: '/previas/estetica',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreviasLancheriaRoute = PreviasLancheriaRouteImport.update({
+  id: '/previas_/lancheria',
+  path: '/previas/lancheria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreviasOficinaRoute = PreviasOficinaRouteImport.update({
+  id: '/previas_/oficina',
+  path: '/previas/oficina',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreviasPetshopRoute = PreviasPetshopRouteImport.update({
+  id: '/previas_/petshop',
+  path: '/previas/petshop',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
   '/precos': typeof PrecosRoute
+  '/previas': typeof PreviasRoute
   '/projetos': typeof ProjetosRoute
   '/servicos': typeof ServicosRoute
+  '/previas/barbearia': typeof PreviasBarbeariaRoute
+  '/previas/estetica': typeof PreviasEsteticaRoute
+  '/previas/lancheria': typeof PreviasLancheriaRoute
+  '/previas/oficina': typeof PreviasOficinaRoute
+  '/previas/petshop': typeof PreviasPetshopRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
   '/precos': typeof PrecosRoute
+  '/previas': typeof PreviasRoute
   '/projetos': typeof ProjetosRoute
   '/servicos': typeof ServicosRoute
+  '/previas/barbearia': typeof PreviasBarbeariaRoute
+  '/previas/estetica': typeof PreviasEsteticaRoute
+  '/previas/lancheria': typeof PreviasLancheriaRoute
+  '/previas/oficina': typeof PreviasOficinaRoute
+  '/previas/petshop': typeof PreviasPetshopRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
   '/precos': typeof PrecosRoute
+  '/previas': typeof PreviasRoute
   '/projetos': typeof ProjetosRoute
   '/servicos': typeof ServicosRoute
+  '/previas_/barbearia': typeof PreviasBarbeariaRoute
+  '/previas_/estetica': typeof PreviasEsteticaRoute
+  '/previas_/lancheria': typeof PreviasLancheriaRoute
+  '/previas_/oficina': typeof PreviasOficinaRoute
+  '/previas_/petshop': typeof PreviasPetshopRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contato' | '/precos' | '/projetos' | '/servicos'
+  fullPaths:
+    | '/'
+    | '/contato'
+    | '/precos'
+    | '/previas'
+    | '/projetos'
+    | '/servicos'
+    | '/previas/barbearia'
+    | '/previas/estetica'
+    | '/previas/lancheria'
+    | '/previas/oficina'
+    | '/previas/petshop'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contato' | '/precos' | '/projetos' | '/servicos'
-  id: '__root__' | '/' | '/contato' | '/precos' | '/projetos' | '/servicos'
+  to:
+    | '/'
+    | '/contato'
+    | '/precos'
+    | '/previas'
+    | '/projetos'
+    | '/servicos'
+    | '/previas/barbearia'
+    | '/previas/estetica'
+    | '/previas/lancheria'
+    | '/previas/oficina'
+    | '/previas/petshop'
+  id:
+    | '__root__'
+    | '/'
+    | '/contato'
+    | '/precos'
+    | '/previas'
+    | '/projetos'
+    | '/servicos'
+    | '/previas_/barbearia'
+    | '/previas_/estetica'
+    | '/previas_/lancheria'
+    | '/previas_/oficina'
+    | '/previas_/petshop'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContatoRoute: typeof ContatoRoute
   PrecosRoute: typeof PrecosRoute
+  PreviasRoute: typeof PreviasRoute
   ProjetosRoute: typeof ProjetosRoute
   ServicosRoute: typeof ServicosRoute
+  PreviasBarbeariaRoute: typeof PreviasBarbeariaRoute
+  PreviasEsteticaRoute: typeof PreviasEsteticaRoute
+  PreviasLancheriaRoute: typeof PreviasLancheriaRoute
+  PreviasOficinaRoute: typeof PreviasOficinaRoute
+  PreviasPetshopRoute: typeof PreviasPetshopRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -102,6 +196,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrecosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/previas': {
+      id: '/previas'
+      path: '/previas'
+      fullPath: '/previas'
+      preLoaderRoute: typeof PreviasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projetos': {
       id: '/projetos'
       path: '/projetos'
@@ -116,6 +217,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/previas_/barbearia': {
+      id: '/previas_/barbearia'
+      path: '/previas/barbearia'
+      fullPath: '/previas/barbearia'
+      preLoaderRoute: typeof PreviasBarbeariaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/previas_/estetica': {
+      id: '/previas_/estetica'
+      path: '/previas/estetica'
+      fullPath: '/previas/estetica'
+      preLoaderRoute: typeof PreviasEsteticaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/previas_/lancheria': {
+      id: '/previas_/lancheria'
+      path: '/previas/lancheria'
+      fullPath: '/previas/lancheria'
+      preLoaderRoute: typeof PreviasLancheriaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/previas_/oficina': {
+      id: '/previas_/oficina'
+      path: '/previas/oficina'
+      fullPath: '/previas/oficina'
+      preLoaderRoute: typeof PreviasOficinaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/previas_/petshop': {
+      id: '/previas_/petshop'
+      path: '/previas/petshop'
+      fullPath: '/previas/petshop'
+      preLoaderRoute: typeof PreviasPetshopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -123,8 +259,14 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContatoRoute: ContatoRoute,
   PrecosRoute: PrecosRoute,
+  PreviasRoute: PreviasRoute,
   ProjetosRoute: ProjetosRoute,
   ServicosRoute: ServicosRoute,
+  PreviasBarbeariaRoute: PreviasBarbeariaRoute,
+  PreviasEsteticaRoute: PreviasEsteticaRoute,
+  PreviasLancheriaRoute: PreviasLancheriaRoute,
+  PreviasOficinaRoute: PreviasOficinaRoute,
+  PreviasPetshopRoute: PreviasPetshopRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
