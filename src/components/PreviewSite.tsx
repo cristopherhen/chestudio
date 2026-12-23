@@ -199,8 +199,8 @@ export function PreviewSite({ config }: { config: PreviewConfig }) {
         </div>
       </div>
 
-      <section className="studio-container grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2">
-        <div>
+      <section className="studio-container grid grid-cols-[minmax(0,1fr)] items-center gap-10 py-12 sm:py-16 lg:grid-cols-2">
+        <div className="min-w-0">
           <p className="text-sm font-bold tracking-[0.18em] text-[var(--pv-accent-dark)] uppercase">
             {config.segmentLabel} · Porto Alegre
           </p>
@@ -231,7 +231,7 @@ export function PreviewSite({ config }: { config: PreviewConfig }) {
             <MapPin className="h-4 w-4" aria-hidden="true" /> {config.address}
           </p>
         </div>
-        <div className="relative">
+        <div className="relative min-w-0">
           <img
             src={config.imageUrl}
             alt={config.imageAlt}
@@ -259,7 +259,7 @@ export function PreviewSite({ config }: { config: PreviewConfig }) {
           </p>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {config.services.map((item, index) => (
-              <article key={item.name} className="flex flex-col rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5">
+              <article key={item.name} className="flex min-w-0 flex-col rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5">
                 <h3 className="text-xl font-extrabold">{item.name}</h3>
                 <p className="mt-2 flex-1 leading-relaxed opacity-70">{item.description}</p>
                 <div className="mt-5 flex items-end justify-between gap-3">
@@ -292,7 +292,7 @@ export function PreviewSite({ config }: { config: PreviewConfig }) {
         <h2 className="text-3xl font-black tracking-tight">Como funciona</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {config.steps.map((step, index) => (
-            <div key={step} className="rounded-3xl bg-[var(--pv-soft)] p-6">
+            <div key={step} className="min-w-0 rounded-3xl bg-[var(--pv-soft)] p-6">
               <p className="text-4xl font-black text-[var(--pv-accent)]">{index + 1}</p>
               <p className="mt-3 text-lg font-bold">{step}</p>
             </div>
@@ -301,8 +301,8 @@ export function PreviewSite({ config }: { config: PreviewConfig }) {
       </section>
 
       <section id="agendar" className="bg-[var(--pv-ink)] py-14 text-white sm:py-20">
-        <div className="studio-container grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
-          <div>
+        <div className="studio-container grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="min-w-0">
             <p className="text-sm font-bold tracking-[0.18em] text-[var(--pv-accent)] uppercase">
               {config.mode === "booking" ? "Agendamento online" : "Pedido online"}
             </p>
@@ -347,7 +347,7 @@ export function PreviewSite({ config }: { config: PreviewConfig }) {
             </div>
           </div>
 
-          <div className="rounded-[2rem] bg-white p-6 text-[var(--pv-ink)] shadow-2xl sm:p-8">
+          <div className="min-w-0 rounded-[2rem] bg-white p-6 text-[var(--pv-ink)] shadow-2xl sm:p-8">
             {config.mode === "booking" ? (
               <>
                 <label className="text-sm font-extrabold" htmlFor="preview-service">Serviço</label>
@@ -355,7 +355,7 @@ export function PreviewSite({ config }: { config: PreviewConfig }) {
                   id="preview-service"
                   value={serviceIndex}
                   onChange={(event) => setServiceIndex(Number(event.target.value))}
-                  className="mt-2 w-full rounded-2xl border border-black/10 bg-[var(--pv-bg)] px-4 py-3.5 font-medium"
+                  className="mt-2 w-full min-w-0 rounded-2xl border border-black/10 bg-[var(--pv-bg)] px-4 py-3.5 font-medium"
                 >
                   {config.services.map((item, index) => (
                     <option key={item.name} value={index}>{item.name} — {money(item.price)}</option>
@@ -381,7 +381,7 @@ export function PreviewSite({ config }: { config: PreviewConfig }) {
                 ) : null}
 
                 <p className="mt-6 text-sm font-extrabold">Dia</p>
-                <div className="mt-2 flex gap-2 overflow-x-auto pb-1">
+                <div className="mt-2 flex max-w-full min-w-0 gap-2 overflow-x-auto pb-1">
                   {days.map((day, index) => (
                     <button
                       key={day.toISOString()}
@@ -461,7 +461,7 @@ export function PreviewSite({ config }: { config: PreviewConfig }) {
               </>
             )}
 
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
               <div>
                 <label className="text-sm font-extrabold" htmlFor="preview-client">
                   {config.clientFieldLabel ?? "Seu nome"}
@@ -471,7 +471,7 @@ export function PreviewSite({ config }: { config: PreviewConfig }) {
                   value={clientName}
                   onChange={(event) => setClientName(event.target.value)}
                   placeholder="Ex.: Maria Silva"
-                  className="mt-2 w-full rounded-2xl border border-black/10 bg-[var(--pv-bg)] px-4 py-3.5"
+                  className="mt-2 w-full min-w-0 rounded-2xl border border-black/10 bg-[var(--pv-bg)] px-4 py-3.5"
                 />
               </div>
               {config.extraFieldLabel ? (
@@ -481,7 +481,7 @@ export function PreviewSite({ config }: { config: PreviewConfig }) {
                     id="preview-extra"
                     value={extra}
                     onChange={(event) => setExtra(event.target.value)}
-                    className="mt-2 w-full rounded-2xl border border-black/10 bg-[var(--pv-bg)] px-4 py-3.5"
+                    className="mt-2 w-full min-w-0 rounded-2xl border border-black/10 bg-[var(--pv-bg)] px-4 py-3.5"
                   />
                 </div>
               ) : null}
@@ -517,7 +517,7 @@ export function PreviewSite({ config }: { config: PreviewConfig }) {
         </div>
       </section>
 
-      <section className="studio-container grid gap-10 py-14 sm:py-20 lg:grid-cols-2">
+      <section className="studio-container grid grid-cols-[minmax(0,1fr)] gap-10 py-14 sm:py-20 lg:grid-cols-2">
         <div>
           <h2 className="text-3xl font-black tracking-tight">{config.aboutTitle}</h2>
           <p className="mt-4 text-lg leading-relaxed opacity-75">{config.about}</p>
