@@ -10,15 +10,9 @@
     "binding": "ASSETS",
     "directory": ".output/public"
   },
-  // Banco dos leads do chatbot (área /admin). Sem database_id: o Wrangler
-  // provisiona o D1 automaticamente no deploy (plano gratuito).
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "chestudio-leads",
-      "migrations_dir": "migrations"
-    }
-  ],
+  // Banco dos leads (área /admin): binding D1 "DB" é conectado pelo painel
+  // da Cloudflare (Workers > chestudio > Settings > Bindings). Não declarar
+  // aqui sem database_id: o deploy automático não provisiona e falha.
   "rules": [
     {
       "type": "ESModule",
