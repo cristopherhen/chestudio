@@ -1,0 +1,29 @@
+{
+  
+  
+  
+  "name": "chestudio",
+  "main": ".output/server/index.mjs",
+  "compatibility_date": "2026-12-12",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".output/public"
+  },
+  
+  
+  
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "chestudio-leads",
+      "database_id": "3be50218-4874-44cf-9a13-4858ede5985c"
+    }
+  ],
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": ["**/*.mjs", "**/*.js"]
+    }
+  ]
+}
