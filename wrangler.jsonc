@@ -10,6 +10,15 @@
     "binding": "ASSETS",
     "directory": ".output/public"
   },
+  // Banco dos leads do chatbot (área /admin). Sem database_id: o Wrangler
+  // provisiona o D1 automaticamente no deploy (plano gratuito).
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "chestudio-leads",
+      "migrations_dir": "migrations"
+    }
+  ],
   "rules": [
     {
       "type": "ESModule",
