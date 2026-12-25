@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { handleLeadsApi, type LeadsEnv } from "./lib/leads-api";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -79,6 +80,11 @@ export default {
       return withSecurityHeaders(Response.redirect(url.toString(), 301));
     }
     try {
+      // API de leads/admin roda no próprio Worker (D1 + secret), antes do SSR.
+      if (url.pathname.startsWith("/api/")) {
+        const apiResponse = await handleLeadsApi(request, (env ?? {}) as LeadsEnv);
+        if (apiResponse) return withSecurityHeaders(apiResponse);
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return withSecurityHeaders(await normalizeCatastrophicSsrResponse(response));
