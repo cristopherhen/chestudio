@@ -18,10 +18,24 @@ type D1Statement = {
   all: <T = Record<string, unknown>>() => Promise<D1Result<T>>;
   first: <T = Record<string, unknown>>() => Promise<T | null>;
 };
+type EmailMessageBuilder = {
+  to: string;
+  from: { email: string; name: string };
+  subject: string;
+  text: string;
+};
 export type LeadsEnv = {
   DB?: { prepare: (sql: string) => D1Statement };
   ADMIN_PASSWORD_HASH?: string;
+  /** Binding send_email do Cloudflare (aviso de lead novo). */
+  EMAIL?: { send: (message: EmailMessageBuilder) => Promise<unknown> };
 };
+
+// Aviso de lead novo: destino fixo do dono. No plano gratuito o Cloudflare
+// só envia para endereços de destino verificados na conta (Email Routing),
+// e o domínio remetente precisa estar ativado no Email Service/Routing.
+const AVISO_DESTINO = "crishlix@gmail.com";
+const AVISO_REMETENTE = { email: "avisos@chestudio.com.br", name: "CH Estudio" };
 
 export type LeadStatus = "novo" | "contatado" | "fechou" | "nao_deu";
 const STATUSES: LeadStatus[] = ["novo", "contatado", "fechou", "nao_deu"];
@@ -168,7 +182,47 @@ async function handleCreateLead(request: Request, env: LeadsEnv): Promise<Respon
   )
     .bind(nome, whatsapp, segmento, necessidade, investimento)
     .run();
+  // Aviso por e-mail depois de salvar: falha de envio nunca quebra o lead.
+  await avisarNovoLead(env, { nome, whatsapp, segmento, necessidade, investimento });
   return json({ ok: true }, 201);
+}
+
+type NovoLead = {
+  nome: string;
+  whatsapp: string;
+  segmento: string;
+  necessidade: string;
+  investimento: string;
+};
+
+async function avisarNovoLead(env: LeadsEnv, lead: NovoLead): Promise<void> {
+  if (!env.EMAIL) return;
+  const whatsappFormatado = lead.whatsapp.replace(/^55(\d{2})(\d{4,5})(\d{4})$/, "($1) $2-$3");
+  const texto = [
+    "Você recebeu um novo lead pelo chatbot do site da CH Estudio.",
+    "",
+    `Nome: ${lead.nome}`,
+    `WhatsApp: ${whatsappFormatado}`,
+    `Segmento: ${lead.segmento}`,
+    `Necessidade: ${lead.necessidade}`,
+    `Investimento previsto: ${lead.investimento}`,
+    "",
+    "Veja todos os leads no painel administrativo:",
+    "https://chestudio.com.br/admin",
+    "",
+    `Para chamar no WhatsApp: https://wa.me/${lead.whatsapp}`,
+  ].join("\n");
+  try {
+    await env.EMAIL.send({
+      to: AVISO_DESTINO,
+      from: AVISO_REMETENTE,
+      subject: `Novo lead no site: ${lead.nome} (${lead.segmento})`,
+      text: texto,
+    });
+  } catch (error) {
+    // Silencioso para o visitante; o lead já está salvo no banco.
+    console.error("aviso-lead-email", error);
+  }
 }
 
 async function handleLogin(request: Request, env: LeadsEnv): Promise<Response> {
@@ -248,6 +302,7 @@ export async function handleLeadsApi(request: Request, env: LeadsEnv): Promise<R
         autenticado: await isAuthenticated(request, env),
         configurado: Boolean(env.ADMIN_PASSWORD_HASH),
         bancoConfigurado: Boolean(env.DB),
+        avisoConfigurado: Boolean(env.EMAIL),
       });
     }
     if (path === "/api/admin/leads" || path.startsWith("/api/admin/leads/")) {
