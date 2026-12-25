@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -141,6 +142,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isAdmin = pathname.startsWith("/admin");
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
@@ -162,13 +165,13 @@ function RootComponent() {
         style={{ width: `${scrollProgress}%` }}
       />
       <div className="flex min-h-screen flex-col bg-background text-foreground">
-        <SiteHeader />
+        {!isAdmin && <SiteHeader />}
         <main className="flex-1">
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
         </main>
-        <SiteFooter />
-        <LeadChatbot />
+        {!isAdmin && <SiteFooter />}
+        {!isAdmin && <LeadChatbot />}
       </div>
     </QueryClientProvider>
   );
