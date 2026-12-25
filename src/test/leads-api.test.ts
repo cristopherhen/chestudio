@@ -38,6 +38,62 @@ describe("leads-api", () => {
     expect(res?.status).toBe(503);
   });
 
+  function fakeDb() {
+    const statement = {
+      bind: () => statement,
+      run: async () => ({ success: true }),
+      all: async () => ({ success: true, results: [] }),
+      first: async () => null,
+    };
+    return { prepare: () => statement };
+  }
+
+  it("salva o lead e envia aviso por e-mail ao dono", async () => {
+    const enviados: Array<Record<string, unknown>> = [];
+    const env = {
+      DB: fakeDb(),
+      EMAIL: {
+        send: async (message: Record<string, unknown>) => {
+          enviados.push(message);
+        },
+      },
+    };
+    const res = await handleLeadsApi(post("/api/leads", lead), env);
+    expect(res?.status).toBe(201);
+    expect(enviados).toHaveLength(1);
+    expect(enviados[0].to).toBe("crishlix@gmail.com");
+    expect(String(enviados[0].subject)).toContain("Maria Silva");
+    expect(String(enviados[0].text)).toContain("https://chestudio.com.br/admin");
+  });
+
+  it("falha no e-mail não quebra o salvamento do lead", async () => {
+    const env = {
+      DB: fakeDb(),
+      EMAIL: {
+        send: async () => {
+          throw new Error("destination not verified");
+        },
+      },
+    };
+    const res = await handleLeadsApi(post("/api/leads", lead), env);
+    expect(res?.status).toBe(201);
+  });
+
+  it("lead inválido não gera aviso por e-mail", async () => {
+    const enviados: unknown[] = [];
+    const env = {
+      DB: fakeDb(),
+      EMAIL: {
+        send: async (message: unknown) => {
+          enviados.push(message);
+        },
+      },
+    };
+    const res = await handleLeadsApi(post("/api/leads", { ...lead, whatsapp: "123" }), env);
+    expect(res?.status).toBe(400);
+    expect(enviados).toHaveLength(0);
+  });
+
   it("ignora rotas fora de /api", async () => {
     const res = await handleLeadsApi(new Request("https://chestudio.com.br/"), {});
     expect(res).toBeNull();
