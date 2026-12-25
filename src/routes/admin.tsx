@@ -63,6 +63,8 @@ function AdminPage() {
   const [state, setState] = useState<"loading" | "login" | "panel" | "setup">("loading");
   const [setupInfo, setSetupInfo] = useState({ senha: true, banco: true });
   const [senha, setSenha] = useState("");
+  const [novaSenha, setNovaSenha] = useState("");
+  const [codigoSenha, setCodigoSenha] = useState("");
   const [loginError, setLoginError] = useState("");
   const [leads, setLeads] = useState<Lead[]>([]);
   const [counters, setCounters] = useState<Counters>({ total: 0, novos: 0, ultimos7Dias: 0 });
@@ -178,12 +180,54 @@ function AdminPage() {
       {state === "setup" && (
         <div className="rounded-2xl border border-border bg-card p-5 text-sm leading-relaxed">
           <p className="mb-2 font-bold">Falta um passo para ativar o painel</p>
-          <p className="text-muted-foreground">
+          <p className="mb-4 text-muted-foreground">
             A senha do administrador ainda não foi definida no Cloudflare
-            {!setupInfo.banco && " e o banco de dados ainda não foi conectado"}. Assim que a senha
-            for cadastrada como secret <code className="text-foreground">ADMIN_PASSWORD_HASH</code>{" "}
-            no Worker, esta página passa a pedir login e mostrar os leads.
+            {!setupInfo.banco && " e o banco de dados ainda não foi conectado"}. Escolha a senha
+            abaixo para gerar o código dela — o cálculo acontece no seu navegador e a senha não é
+            enviada para lugar nenhum. Depois, cadastre o código como secret{" "}
+            <code className="text-foreground">ADMIN_PASSWORD_HASH</code> no Worker (Cloudflare →
+            Workers → chestudio → Settings → Variables and Secrets).
           </p>
+          <label className="mb-1 block text-xs font-semibold text-muted-foreground" htmlFor="nova-senha">
+            Senha que você quer usar
+          </label>
+          <input
+            id="nova-senha"
+            type="password"
+            autoComplete="new-password"
+            value={novaSenha}
+            onChange={(e) => setNovaSenha(e.target.value)}
+            className="mb-3 w-full rounded-xl bg-muted px-3.5 py-2.5 text-sm outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+          />
+          <button
+            type="button"
+            disabled={novaSenha.length < 8}
+            onClick={async () => {
+              const digest = await crypto.subtle.digest(
+                "SHA-256",
+                new TextEncoder().encode(novaSenha),
+              );
+              setCodigoSenha(
+                [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join(""),
+              );
+            }}
+            className="rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground transition hover:opacity-90 disabled:opacity-40"
+          >
+            Gerar código da senha
+          </button>
+          {novaSenha.length > 0 && novaSenha.length < 8 && (
+            <p className="mt-2 text-xs text-muted-foreground">Use pelo menos 8 caracteres.</p>
+          )}
+          {codigoSenha && (
+            <div className="mt-4">
+              <p className="mb-1 text-xs font-semibold text-muted-foreground">
+                Código para colar no secret ADMIN_PASSWORD_HASH:
+              </p>
+              <code className="block rounded-xl bg-muted p-3 text-xs break-all select-all">
+                {codigoSenha}
+              </code>
+            </div>
+          )}
         </div>
       )}
 
