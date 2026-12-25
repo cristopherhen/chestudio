@@ -13,6 +13,12 @@
   
   
   
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_destination_addresses": ["crishlix@gmail.com"]
+    }
+  ],
   "d1_databases": [
     {
       "binding": "DB",
