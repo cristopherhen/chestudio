@@ -5,8 +5,9 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 /**
  * Assistente virtual captador de leads (versão roteiro, sem API/custo).
- * Conversa guiada por botões e palavras-chave; o lead é entregue abrindo o
- * WhatsApp da empresa com o resumo preenchido. Nenhum dado vai para servidor.
+ * Conversa guiada por botões e palavras-chave. Ao concluir o preenchimento,
+ * o lead é salvo no servidor (área administrativa) e também pode ser enviado
+ * pelo WhatsApp da empresa com o resumo preenchido.
  */
 
 type Msg = { from: "bot" | "user"; text: string; link?: { href: string; label: string } };
@@ -129,6 +130,13 @@ export function LeadChatbot() {
     const final = { ...lead, investimento: label };
     setLead(final);
     setStep("fim");
+    // Salva o lead na área administrativa; se o servidor ainda não estiver
+    // configurado, o envio pelo WhatsApp continua funcionando normalmente.
+    fetch("/api/leads", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(final),
+    }).catch(() => {});
     setTimeout(
       () =>
         bot(
@@ -157,7 +165,13 @@ export function LeadChatbot() {
       if (answerFaq(text)) return;
       setLead((l) => ({ ...l, nome: text }));
       setStep("whatsapp");
-      setTimeout(() => bot(`Prazer, ${text.split(" ")[0]}. Qual é o seu WhatsApp com DDD? É por ele que enviaremos a prévia.`), 300);
+      setTimeout(
+        () =>
+          bot(
+            `Prazer, ${text.split(" ")[0]}. Qual é o seu WhatsApp com DDD? É por ele que enviaremos a prévia. Seus dados serão usados apenas para o retorno do contato pela CH Estudio, sem compartilhamento com terceiros.`,
+          ),
+        300,
+      );
       return;
     }
     if (step === "whatsapp") {
