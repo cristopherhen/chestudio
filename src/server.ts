@@ -82,7 +82,13 @@ export default {
     try {
       // API de leads/admin roda no próprio Worker (D1 + secret), antes do SSR.
       if (url.pathname.startsWith("/api/")) {
-        const apiResponse = await handleLeadsApi(request, (env ?? {}) as LeadsEnv);
+        // O Nitro chama o handler só com o request e guarda os bindings do
+        // Worker (D1, secrets) em globalThis.__env__.
+        const workerEnv =
+          env && typeof env === "object" && Object.keys(env).length > 0
+            ? env
+            : ((globalThis as { __env__?: unknown }).__env__ ?? {});
+        const apiResponse = await handleLeadsApi(request, workerEnv as LeadsEnv);
         if (apiResponse) return withSecurityHeaders(apiResponse);
       }
       const handler = await getServerEntry();
