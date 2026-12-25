@@ -10,9 +10,16 @@
     "binding": "ASSETS",
     "directory": ".output/public"
   },
-  // Banco dos leads (área /admin): binding D1 "DB" é conectado pelo painel
-  // da Cloudflare (Workers > chestudio > Settings > Bindings). Não declarar
-  // aqui sem database_id: o deploy automático não provisiona e falha.
+  // Banco dos leads (área /admin): D1 "chestudio-leads" criado na conta
+  // Cloudflare do dono; binding declarado aqui para o deploy automático
+  // manter a conexão (database_id não é segredo).
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "chestudio-leads",
+      "database_id": "3be50218-4874-44cf-9a13-4858ede5985c"
+    }
+  ],
   "rules": [
     {
       "type": "ESModule",
