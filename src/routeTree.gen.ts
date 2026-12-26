@@ -16,6 +16,7 @@ import { Route as PrecosRouteImport } from './routes/precos'
 import { Route as PreviasRouteImport } from './routes/previas'
 import { Route as ProjetosRouteImport } from './routes/projetos'
 import { Route as ServicosRouteImport } from './routes/servicos'
+import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as PreviasBarbeariaRouteImport } from './routes/previas_.barbearia'
 import { Route as PreviasEsteticaRouteImport } from './routes/previas_.estetica'
 import { Route as PreviasLancheriaRouteImport } from './routes/previas_.lancheria'
@@ -57,6 +58,11 @@ const ServicosRoute = ServicosRouteImport.update({
   path: '/servicos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PreviasBarbeariaRoute = PreviasBarbeariaRouteImport.update({
   id: '/previas_/barbearia',
   path: '/previas/barbearia',
@@ -91,6 +97,7 @@ export interface FileRoutesByFullPath {
   '/previas': typeof PreviasRoute
   '/projetos': typeof ProjetosRoute
   '/servicos': typeof ServicosRoute
+  '/sobre': typeof SobreRoute
   '/previas/barbearia': typeof PreviasBarbeariaRoute
   '/previas/estetica': typeof PreviasEsteticaRoute
   '/previas/lancheria': typeof PreviasLancheriaRoute
@@ -105,6 +112,7 @@ export interface FileRoutesByTo {
   '/previas': typeof PreviasRoute
   '/projetos': typeof ProjetosRoute
   '/servicos': typeof ServicosRoute
+  '/sobre': typeof SobreRoute
   '/previas/barbearia': typeof PreviasBarbeariaRoute
   '/previas/estetica': typeof PreviasEsteticaRoute
   '/previas/lancheria': typeof PreviasLancheriaRoute
@@ -120,6 +128,7 @@ export interface FileRoutesById {
   '/previas': typeof PreviasRoute
   '/projetos': typeof ProjetosRoute
   '/servicos': typeof ServicosRoute
+  '/sobre': typeof SobreRoute
   '/previas_/barbearia': typeof PreviasBarbeariaRoute
   '/previas_/estetica': typeof PreviasEsteticaRoute
   '/previas_/lancheria': typeof PreviasLancheriaRoute
@@ -136,6 +145,7 @@ export interface FileRouteTypes {
     | '/previas'
     | '/projetos'
     | '/servicos'
+    | '/sobre'
     | '/previas/barbearia'
     | '/previas/estetica'
     | '/previas/lancheria'
@@ -150,6 +160,7 @@ export interface FileRouteTypes {
     | '/previas'
     | '/projetos'
     | '/servicos'
+    | '/sobre'
     | '/previas/barbearia'
     | '/previas/estetica'
     | '/previas/lancheria'
@@ -164,6 +175,7 @@ export interface FileRouteTypes {
     | '/previas'
     | '/projetos'
     | '/servicos'
+    | '/sobre'
     | '/previas_/barbearia'
     | '/previas_/estetica'
     | '/previas_/lancheria'
@@ -179,6 +191,7 @@ export interface RootRouteChildren {
   PreviasRoute: typeof PreviasRoute
   ProjetosRoute: typeof ProjetosRoute
   ServicosRoute: typeof ServicosRoute
+  SobreRoute: typeof SobreRoute
   PreviasBarbeariaRoute: typeof PreviasBarbeariaRoute
   PreviasEsteticaRoute: typeof PreviasEsteticaRoute
   PreviasLancheriaRoute: typeof PreviasLancheriaRoute
@@ -237,6 +250,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/previas_/barbearia': {
       id: '/previas_/barbearia'
       path: '/previas/barbearia'
@@ -283,6 +303,7 @@ const rootRouteChildren: RootRouteChildren = {
   PreviasRoute: PreviasRoute,
   ProjetosRoute: ProjetosRoute,
   ServicosRoute: ServicosRoute,
+  SobreRoute: SobreRoute,
   PreviasBarbeariaRoute: PreviasBarbeariaRoute,
   PreviasEsteticaRoute: PreviasEsteticaRoute,
   PreviasLancheriaRoute: PreviasLancheriaRoute,
