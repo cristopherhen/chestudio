@@ -248,7 +248,7 @@ function Index() {
               </span>
             </h1>
 
-            <div className="mt-12 grid gap-12 lg:grid-cols-[1.35fr_1fr]">
+            <div className="mt-12 grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr]">
               <div>
                 <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                   A <strong className="text-foreground">CH Estudio</strong> cria sites{" "}
@@ -278,14 +278,34 @@ function Index() {
                 </div>
               </div>
 
-              <dl className="border-t border-border">
+              <figure className="relative mx-auto w-full max-w-md lg:sticky lg:top-28">
+                <div
+                  aria-hidden="true"
+                  className="absolute -inset-6 rounded-[2rem] opacity-70 blur-3xl"
+                  style={{
+                    background:
+                      "radial-gradient(closest-side, rgba(255,77,28,0.32), rgba(255,77,28,0) 100%)",
+                  }}
+                />
+                <img
+                  src="/hero-notebook-mesa.jpg"
+                  alt="Notebook em mesa de madeira à noite, com café e luminária laranja, mostrando um site escuro com o título Seu site no ar, sob medida, feito pra trazer cliente"
+                  width={896}
+                  height={1184}
+                  className="relative aspect-[4/5] w-full rounded-2xl border border-primary/30 object-cover shadow-brand"
+                  loading="eager"
+                />
+              </figure>
+            </div>
+
+            <dl className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
                 {HERO_FACTS.map((fact) => (
                   <div
                     key={fact.term}
-                    className="flex items-baseline justify-between gap-6 border-b border-border py-4"
+                    className="bg-card p-5"
                   >
                     <dt className="studio-mono shrink-0 text-muted-foreground">{fact.term}</dt>
-                    <dd className="text-right">
+                    <dd className="mt-2">
                       <span className="block text-sm font-bold text-foreground sm:text-base">
                         {fact.value}
                       </span>
@@ -295,8 +315,7 @@ function Index() {
                     </dd>
                   </div>
                 ))}
-              </dl>
-            </div>
+            </dl>
           </div>
         </section>
 
