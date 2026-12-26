@@ -75,7 +75,7 @@ function SobrePage() {
             </div>
           </Reveal>
 
-          <figure className="relative mx-auto w-full max-w-md">
+          <figure className="relative mx-auto w-full">
             <div
               aria-hidden="true"
               className="absolute -inset-6 rounded-[2rem] opacity-70 blur-3xl"
@@ -85,11 +85,11 @@ function SobrePage() {
               }}
             />
             <img
-              src="/hero-notebook-mesa.jpg"
-              alt="Notebook em mesa de madeira à noite, com café e luminária laranja, mostrando um site escuro com o título Seu site no ar, sob medida, feito pra trazer cliente"
-              width={896}
-              height={1184}
-              className="relative aspect-[4/5] w-full rounded-2xl border border-primary/30 object-cover shadow-brand"
+              src="/sobre-estudio.jpg"
+              alt="Canto do estúdio à noite, com poltrona, estante, plantas e monitor com site escuro sob luz laranja"
+              width={1440}
+              height={810}
+              className="relative aspect-video w-full rounded-2xl border border-primary/30 object-cover shadow-brand"
               loading="lazy"
             />
           </figure>
