@@ -435,6 +435,24 @@ function Index() {
                 title="Do primeiro papo ao site no ar"
                 description="Quatro etapas claras, sem etapa escondida. Você sabe o que está acontecendo em cada fase e aprova antes de avançarmos para a próxima."
               />
+              <figure className="relative mt-10">
+                <div
+                  aria-hidden="true"
+                  className="absolute -inset-6 rounded-[2rem] opacity-70 blur-3xl"
+                  style={{
+                    background:
+                      "radial-gradient(closest-side, rgba(255,77,28,0.28), rgba(255,77,28,0) 100%)",
+                  }}
+                />
+                <img
+                  src="/processo-planejamento.jpg"
+                  alt="Quadro de planejamento do estúdio à noite, com esboços e notas em tons de laranja"
+                  width={1440}
+                  height={810}
+                  className="relative aspect-video w-full rounded-2xl border border-primary/30 object-cover shadow-brand"
+                  loading="lazy"
+                />
+              </figure>
             </div>
             <ProcessSteps />
           </div>
