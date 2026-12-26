@@ -160,6 +160,25 @@ function ContatoPage() {
               </div>
             </div>
           </dl>
+
+          <figure className="relative mt-10">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-6 rounded-[2rem] opacity-70 blur-3xl"
+              style={{
+                background:
+                  "radial-gradient(closest-side, rgba(255,77,28,0.28), rgba(255,77,28,0) 100%)",
+              }}
+            />
+            <img
+              src="/contato-conversa.jpg"
+              alt="Celular e notebook sobre mesa de madeira à noite, com conversa aberta e luz laranja"
+              width={1440}
+              height={810}
+              className="relative aspect-video w-full rounded-2xl border border-primary/30 object-cover shadow-brand"
+              loading="lazy"
+            />
+          </figure>
         </div>
 
         <div className="min-w-0 lg:col-span-7">
