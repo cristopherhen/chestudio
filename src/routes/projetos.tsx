@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Marquee } from "@/components/Marquee";
@@ -6,24 +7,13 @@ import { SHOWCASE_PROJECTS } from "@/data/studio";
 import { ProjectImage } from "@/components/ProjectImage";
 
 export const Route = createFileRoute("/projetos")({
-  head: () => ({
-    meta: [
-      { title: "Projetos — CH Estúdio Web" },
-      {
-        name: "description",
-        content:
-          "Conheça projetos reais desenvolvidos pela CH Estúdio Web, como o Espaço Veicoli & Pub.",
-      },
-      { property: "og:title", content: "Projetos — CH Estúdio Web" },
-      {
-        property: "og:description",
-        content:
-          "Projetos reais desenvolvidos pela CH Estúdio Web com foco em identidade própria, organização e conversão.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/projetos",
+      title: "Projetos de Sites — CH Estudio | Porto Alegre",
+      description:
+        "Projetos reais desenvolvidos pela CH Estudio, estúdio de criação de sites em Porto Alegre, como o Espaço Veicoli & Pub e o sistema Patiovia.",
+    }),
   component: ProjetosPage,
 });
 
