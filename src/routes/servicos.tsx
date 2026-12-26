@@ -1,28 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Marquee } from "@/components/Marquee";
 import { ServicesAccordion } from "@/components/ServicesAccordion";
 
 export const Route = createFileRoute("/servicos")({
-  head: () => ({
-    meta: [
-      { title: "Serviços — CH Estúdio Web" },
-      {
-        name: "description",
-        content:
-          "Sites institucionais, landing pages de conversão e lojas sob medida para pequenos negócios e marcas em crescimento.",
-      },
-      { property: "og:title", content: "Serviços — CH Estúdio Web" },
-      {
-        property: "og:description",
-        content:
-          "Sites institucionais, landing pages de conversão e lojas sob medida desenvolvidos pela CH Estúdio Web.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/servicos",
+      title: "Serviços de Criação de Sites em Porto Alegre — CH Estudio",
+      description:
+        "Landing pages, sites institucionais, portfólios e lojas sob medida para pequenos negócios de Porto Alegre e de todo o Brasil, com atendimento remoto.",
+    }),
   component: ServicosPage,
 });
 
