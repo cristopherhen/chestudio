@@ -47,6 +47,7 @@ const NECESSIDADES = [
   "Quero aparecer no Google",
   "Loja ou sistema sob medida",
 ];
+const LOGO_DOMINIO = ["Tenho os dois", "Só a logo", "Só o domínio", "Ainda não tenho"];
 const INVESTIMENTOS = [
   "Até R$ 1.000",
   "R$ 1.000 a R$ 2.500",
@@ -62,6 +63,7 @@ const CREATE_TABLE = `CREATE TABLE IF NOT EXISTS leads (
   segmento TEXT NOT NULL,
   necessidade TEXT NOT NULL,
   investimento TEXT NOT NULL,
+  logo_dominio TEXT NOT NULL DEFAULT '',
   status TEXT NOT NULL DEFAULT 'novo',
   origem TEXT NOT NULL DEFAULT 'chatbot',
   criado_em TEXT NOT NULL DEFAULT (datetime('now'))
@@ -144,6 +146,12 @@ function validWhatsApp(raw: string): string | null {
 async function ensureTable(env: LeadsEnv): Promise<boolean> {
   if (!env.DB) return false;
   await env.DB.prepare(CREATE_TABLE).run();
+  // Migração leve: bancos criados antes da coluna logo_dominio.
+  try {
+    await env.DB.prepare("ALTER TABLE leads ADD COLUMN logo_dominio TEXT NOT NULL DEFAULT ''").run();
+  } catch {
+    // Coluna já existe.
+  }
   return true;
 }
 
@@ -167,23 +175,26 @@ async function handleCreateLead(request: Request, env: LeadsEnv): Promise<Respon
   const segmento = typeof body.segmento === "string" ? body.segmento : "";
   const necessidade = typeof body.necessidade === "string" ? body.necessidade : "";
   const investimento = typeof body.investimento === "string" ? body.investimento : "";
+  // Campo opcional: leads de versões antigas do chatbot não o enviam.
+  const logoDominio = typeof body.logoDominio === "string" ? body.logoDominio : "";
   if (
     nome.length < 2 ||
     !whatsapp ||
     !SEGMENTOS.includes(segmento) ||
     !NECESSIDADES.includes(necessidade) ||
-    !INVESTIMENTOS.includes(investimento)
+    !INVESTIMENTOS.includes(investimento) ||
+    (logoDominio !== "" && !LOGO_DOMINIO.includes(logoDominio))
   ) {
     return json({ error: "invalid" }, 400);
   }
   if (!(await ensureTable(env))) return json({ error: "not_configured" }, 503);
   await env.DB!.prepare(
-    "INSERT INTO leads (nome, whatsapp, segmento, necessidade, investimento) VALUES (?, ?, ?, ?, ?)",
+    "INSERT INTO leads (nome, whatsapp, segmento, necessidade, investimento, logo_dominio) VALUES (?, ?, ?, ?, ?, ?)",
   )
-    .bind(nome, whatsapp, segmento, necessidade, investimento)
+    .bind(nome, whatsapp, segmento, necessidade, investimento, logoDominio)
     .run();
   // Aviso por e-mail depois de salvar: falha de envio nunca quebra o lead.
-  await avisarNovoLead(env, { nome, whatsapp, segmento, necessidade, investimento });
+  await avisarNovoLead(env, { nome, whatsapp, segmento, necessidade, investimento, logoDominio });
   return json({ ok: true }, 201);
 }
 
@@ -193,6 +204,7 @@ type NovoLead = {
   segmento: string;
   necessidade: string;
   investimento: string;
+  logoDominio: string;
 };
 
 async function avisarNovoLead(env: LeadsEnv, lead: NovoLead): Promise<void> {
@@ -206,6 +218,7 @@ async function avisarNovoLead(env: LeadsEnv, lead: NovoLead): Promise<void> {
     `Segmento: ${lead.segmento}`,
     `Necessidade: ${lead.necessidade}`,
     `Investimento previsto: ${lead.investimento}`,
+    ...(lead.logoDominio ? [`Logo e domínio: ${lead.logoDominio}`] : []),
     "",
     "Veja todos os leads no painel administrativo:",
     "https://chestudio.com.br/admin",
@@ -248,7 +261,7 @@ async function handleLogin(request: Request, env: LeadsEnv): Promise<Response> {
 async function handleListLeads(env: LeadsEnv): Promise<Response> {
   if (!(await ensureTable(env))) return json({ error: "not_configured" }, 503);
   const { results } = await env.DB!.prepare(
-    "SELECT id, nome, whatsapp, segmento, necessidade, investimento, status, origem, criado_em FROM leads ORDER BY id DESC LIMIT 500",
+    "SELECT id, nome, whatsapp, segmento, necessidade, investimento, logo_dominio, status, origem, criado_em FROM leads ORDER BY id DESC LIMIT 500",
   ).all();
   const leads = results ?? [];
   const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
