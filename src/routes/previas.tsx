@@ -1,28 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { ArrowRight, Eye, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Marquee } from "@/components/Marquee";
 import { PREVIEW_EXAMPLES, STUDIO_CONTACT } from "@/data/studio";
 
 export const Route = createFileRoute("/previas")({
-  head: () => ({
-    meta: [
-      { title: "Prévias demonstrativas — CH Estúdio Web" },
-      {
-        name: "description",
-        content:
-          "Veja exemplos demonstrativos de sites criados pela CH Estudio: petshop, barbearia, estética, oficina e lancheria com agendamento e pedido pelo WhatsApp.",
-      },
-      { property: "og:title", content: "Prévias demonstrativas — CH Estúdio Web" },
-      {
-        property: "og:description",
-        content:
-          "Exemplos de como o site do seu negócio pode ficar, com agendamento e pedido pelo WhatsApp funcionando.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/previas",
+      title: "Prévias de Sites por Segmento — CH Estudio | Porto Alegre",
+      description:
+        "Veja exemplos demonstrativos de sites criados pela CH Estudio em Porto Alegre: petshop, barbearia, estética, oficina e lancheria com agendamento e pedido pelo WhatsApp.",
+    }),
   component: PreviasPage,
 });
 
