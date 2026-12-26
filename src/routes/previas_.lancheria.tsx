@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { PreviewSite, type PreviewConfig } from "@/components/PreviewSite";
 
 const config: PreviewConfig = {
@@ -38,15 +39,11 @@ const config: PreviewConfig = {
 };
 
 export const Route = createFileRoute("/previas_/lancheria")({
-  head: () => ({
-    meta: [
-      { title: "Lancheria com cardápio digital — Prévia demonstrativa CH Estudio" },
-      { name: "description", content: "Prévia demonstrativa de cardápio digital de lancheria com pedido pelo WhatsApp." },
-      { property: "og:title", content: "Lancheria com cardápio digital — Prévia demonstrativa" },
-      { property: "og:description", content: "Prévia demonstrativa de cardápio digital de lancheria com pedido pelo WhatsApp." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/previas/lancheria",
+      title: "Site para Lancheria com Cardápio Digital — Prévia Demonstrativa | CH Estudio Porto Alegre",
+      description: "Prévia demonstrativa de cardápio digital de lancheria com pedido pelo WhatsApp, criada pela CH Estudio em Porto Alegre.",
+    }),
   component: () => <PreviewSite config={config} />,
 });
