@@ -1,27 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ScrollEffects";
 import { STUDIO_CONTACT } from "@/data/studio";
 
 export const Route = createFileRoute("/sobre")({
-  head: () => ({
-    meta: [
-      { title: "Sobre — CH Estúdio Web" },
-      {
-        name: "description",
-        content:
-          "A CH Estudio é um estúdio independente de tecnologia criativa. Design autoral, código criativo e inteligência artificial para transformar ideias em experiências digitais de alto impacto.",
-      },
-      { property: "og:title", content: "Sobre — CH Estúdio Web" },
-      {
-        property: "og:description",
-        content:
-          "Estúdio independente de tecnologia criativa: cada marca tem uma história própria, e o nosso trabalho é transformar essa identidade em presença digital.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/sobre",
+      title: "Sobre a CH Estudio — Estúdio de Sites em Porto Alegre",
+      description:
+        "A CH Estudio é um estúdio independente de tecnologia criativa em Porto Alegre. Design autoral, código criativo e inteligência artificial para transformar ideias em experiências digitais de alto impacto.",
+    }),
   component: SobrePage,
 });
 
