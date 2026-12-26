@@ -55,6 +55,14 @@ export function SiteFooter() {
                 </li>
                 <li>
                   <Link
+                    to="/sobre"
+                    className="text-foreground/85 transition-colors hover:text-primary"
+                  >
+                    Sobre
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     to="/contato"
                     className="text-foreground/85 transition-colors hover:text-primary"
                   >
