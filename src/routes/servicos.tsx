@@ -41,6 +41,24 @@ function ServicosPage() {
             Sem pacotes engessados nem modelos prontos. Desenhamos e construímos cada site sob
             medida, com foco em clareza, velocidade e geração real de contatos para sua empresa.
           </p>
+          <figure className="relative mt-12">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-6 rounded-[2rem] opacity-70 blur-3xl"
+              style={{
+                background:
+                  "radial-gradient(closest-side, rgba(255,77,28,0.28), rgba(255,77,28,0) 100%)",
+              }}
+            />
+            <img
+              src="/servicos-mesa-trabalho.jpg"
+              alt="Mesa de trabalho do estúdio à noite, com notebook, esboços de site e luz laranja"
+              width={1440}
+              height={810}
+              className="relative aspect-video w-full rounded-2xl border border-primary/30 object-cover shadow-brand"
+              loading="lazy"
+            />
+          </figure>
         </div>
       </section>
 
