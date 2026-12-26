@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { CheckCircle2, MapPin, Clock, Phone, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -31,23 +32,13 @@ const INITIAL_FORM: QuoteFormData = {
 };
 
 export const Route = createFileRoute("/contato")({
-  head: () => ({
-    meta: [
-      { title: "Pedir Orçamento — CH Estúdio Web" },
-      {
-        name: "description",
-        content:
-          "Solicite um orçamento sob medida para o site da sua empresa com a CH Estúdio Web.",
-      },
-      { property: "og:title", content: "Pedir Orçamento — CH Estúdio Web" },
-      {
-        property: "og:description",
-        content: "Conte sobre o seu negócio e receba uma proposta clara para o seu novo site.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/contato",
+      title: "Pedir Orçamento de Site em Porto Alegre — CH Estudio",
+      description:
+        "Solicite um orçamento sob medida para o site da sua empresa com a CH Estudio, estúdio de criação de sites em Porto Alegre com atendimento remoto para todo o Brasil.",
+    }),
   component: ContatoPage,
 });
 
