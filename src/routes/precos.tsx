@@ -1,28 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ScrollEffects";
 import { STUDIO_CONTACT, STUDIO_SERVICES } from "@/data/studio";
 
 export const Route = createFileRoute("/precos")({
-  head: () => ({
-    meta: [
-      { title: "Preços — CH Estúdio Web" },
-      {
-        name: "description",
-        content:
-          "Landing page a partir de R$ 600, site institucional a partir de R$ 1.500 e manutenção a partir de R$ 100/mês. Valores de partida, prazo e o que está incluído, sem letra miúda.",
-      },
-      { property: "og:title", content: "Preços — CH Estúdio Web" },
-      {
-        property: "og:description",
-        content:
-          "Quanto custa um site sob medida: valores a partir de, prazos e garantias da CH Estudio.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/precos",
+      title: "Preços de Criação de Sites em Porto Alegre — CH Estudio",
+      description:
+        "Quanto custa um site em Porto Alegre: landing page a partir de R$ 600, site institucional a partir de R$ 1.500 e manutenção a partir de R$ 100/mês. Sem letra miúda.",
+    }),
   component: PrecosPage,
 });
 
