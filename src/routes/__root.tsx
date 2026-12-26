@@ -16,6 +16,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { LeadChatbot } from "@/components/LeadChatbot";
+import { GOOGLE_SITE_VERIFICATION, LOCAL_BUSINESS_JSON_LD } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -79,25 +80,23 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
+    // Cada página pública define seu próprio head() via pageHead() em @/lib/seo
+    // (título, descrição, canonical e Open Graph). Aqui ficam só os padrões.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CH Estúdio — Sites criados por IA, dirigidos por humanos" },
+      ...(GOOGLE_SITE_VERIFICATION
+        ? [{ name: "google-site-verification", content: GOOGLE_SITE_VERIFICATION }]
+        : []),
+      { title: "CH Estudio — Criação de Sites em Porto Alegre" },
       {
         name: "description",
         content:
-          "Sites criados por IA, dirigidos por humanos: sites institucionais, landing pages e lojas online sob medida para empresas, clínicas e escritórios.",
+          "Criação de sites em Porto Alegre: sites sob medida, sem cara de template, feitos para trazer cliente. Você vê a prévia antes de fechar.",
       },
-      { name: "author", content: "CH Estúdio Web" },
-      { property: "og:title", content: "CH Estúdio — Sites criados por IA, dirigidos por humanos" },
-      {
-        property: "og:description",
-        content:
-          "Sites criados por IA, dirigidos por humanos — rápidos, autorais e preparados para gerar pedidos de orçamento para o seu negócio.",
-      },
+      { name: "author", content: "CH Estudio" },
+      { property: "og:site_name", content: "CH Estudio" },
+      { property: "og:locale", content: "pt_BR" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -134,6 +133,10 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(LOCAL_BUSINESS_JSON_LD) }}
+        />
         <Scripts />
       </body>
     </html>
