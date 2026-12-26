@@ -16,6 +16,7 @@ type Lead = {
   segmento: string;
   necessidade: string;
   investimento: string;
+  logo_dominio?: string;
   status: "novo" | "contatado" | "fechou" | "nao_deu";
   origem: string;
   criado_em: string;
@@ -312,6 +313,12 @@ function AdminPage() {
                         <dt className="inline font-semibold text-foreground">Investimento: </dt>
                         <dd className="inline">{lead.investimento}</dd>
                       </div>
+                      {lead.logo_dominio ? (
+                        <div>
+                          <dt className="inline font-semibold text-foreground">Logo e domínio: </dt>
+                          <dd className="inline">{lead.logo_dominio}</dd>
+                        </div>
+                      ) : null}
                     </dl>
                     <div className="flex flex-wrap items-center gap-2">
                       <a
