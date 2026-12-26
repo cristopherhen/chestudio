@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BeforeAfter } from "@/components/BeforeAfter";
@@ -14,26 +15,13 @@ import { PROCESS_STEPS, SHOWCASE_PROJECTS, STUDIO_CONTACT } from "@/data/studio"
 import { ProjectImage } from "@/components/ProjectImage";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "CH Estúdio — Sites sob medida que trazem cliente" },
-      {
-        name: "description",
-        content:
-          "Site sob medida, sem cara de template, no ar em dias — feito para transformar visita em contato no WhatsApp. Criado com IA, dirigido por humanos.",
-      },
-      { property: "og:title", content: "CH Estúdio — Sites sob medida que trazem cliente" },
-      {
-        property: "og:description",
-        content:
-          "Site sob medida e rápido, sem template pronto, para transformar visitas em pedidos de orçamento.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://chestudio.com.br/og-ch-estudio-v2.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://chestudio.com.br/og-ch-estudio-v2.jpg" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/",
+      title: "CH Estudio — Criação de Sites em Porto Alegre | Sites sob medida que trazem cliente",
+      description:
+        "Criação de sites em Porto Alegre: site sob medida, sem cara de template, no ar em dias e feito para transformar visita em contato no WhatsApp. Você vê a prévia antes de fechar.",
+    }),
   component: Index,
 });
 
