@@ -11,7 +11,7 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
  */
 
 type Msg = { from: "bot" | "user"; text: string; link?: { href: string; label: string } };
-type Step = "segmento" | "necessidade" | "nome" | "whatsapp" | "investimento" | "fim";
+type Step = "segmento" | "necessidade" | "logoDominio" | "nome" | "whatsapp" | "investimento" | "fim";
 
 const SEGMENTOS: { label: string; previa: string }[] = [
   { label: "Barbearia", previa: "/previas/barbearia" },
@@ -29,6 +29,8 @@ const NECESSIDADES = [
   "Loja ou sistema sob medida",
 ];
 
+const LOGO_DOMINIO = ["Tenho os dois", "Só a logo", "Só o domínio", "Ainda não tenho"];
+
 const INVESTIMENTOS = [
   "Até R$ 1.000",
   "R$ 1.000 a R$ 2.500",
@@ -39,6 +41,11 @@ const INVESTIMENTOS = [
 
 const FAQ: { keys: string[]; answer: string }[] = [
   {
+    keys: ["pagamento", "pagar", "pix", "cartão", "cartao", "parcela", "parcelar", "boleto"],
+    answer:
+      "O pagamento é via Pix ou cartão, e as condições são combinadas na proposta, por escrito, antes de fechar — sem surpresa. Você vê a prévia da direção visual da página inicial antes do pagamento final.",
+  },
+  {
     keys: ["preço", "preco", "valor", "custa", "quanto"],
     answer:
       "Nossos valores: Landing Page a partir de R$ 600, Portfólio a partir de R$ 900, Site Institucional a partir de R$ 1.500, Loja ou projeto sob medida a partir de R$ 2.500 e sistema full stack a partir de R$ 3.000. O valor exato depende do que sua empresa precisa — por isso faço algumas perguntas rápidas aqui.",
@@ -46,7 +53,7 @@ const FAQ: { keys: string[]; answer: string }[] = [
   {
     keys: ["prazo", "demora", "tempo", "dias"],
     answer:
-      "Uma landing page fica pronta em 7 a 10 dias. Projetos maiores têm prazo combinado em contrato, e atraso nosso vira desconto ou mês de manutenção grátis.",
+      "Depende do tipo de site: landing page de 7 a 10 dias, portfólio ou site pessoal de 1 a 3 semanas, site institucional de 2 a 3 semanas, loja ou projeto sob medida de 3 a 5 semanas, e sistema full stack sob consulta. O prazo exato entra no escopo, por escrito, antes de começarmos — e atraso nosso vira desconto ou mês de manutenção grátis.",
   },
   {
     keys: ["mensalidade", "manutenção", "manutencao", "mensal"],
@@ -65,6 +72,20 @@ const FAQ: { keys: string[]; answer: string }[] = [
   },
 ];
 
+/** Horário de atendimento: segunda a sexta, das 9h às 18h (America/Sao_Paulo). */
+function foraDoHorarioComercial(now = new Date()): boolean {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Sao_Paulo",
+    weekday: "short",
+    hour: "numeric",
+    hourCycle: "h23",
+  }).formatToParts(now);
+  const weekday = parts.find((p) => p.type === "weekday")?.value ?? "";
+  const hour = Number(parts.find((p) => p.type === "hour")?.value ?? "12");
+  if (weekday === "Sat" || weekday === "Sun") return true;
+  return hour < 9 || hour >= 18;
+}
+
 function validWhatsApp(raw: string) {
   const digits = raw.replace(/\D/g, "");
   const local = digits.startsWith("55") && digits.length > 11 ? digits.slice(2) : digits;
@@ -75,13 +96,14 @@ export function LeadChatbot() {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<Step>("segmento");
   const [input, setInput] = useState("");
-  const [lead, setLead] = useState({ segmento: "", necessidade: "", nome: "", whatsapp: "", investimento: "" });
+  const [lead, setLead] = useState({ segmento: "", necessidade: "", logoDominio: "", nome: "", whatsapp: "", investimento: "" });
   const [msgs, setMsgs] = useState<Msg[]>([
     {
       from: "bot",
       text: "Olá! Sou o assistente virtual da CH Estudio. Posso mostrar uma prévia do segmento da sua empresa e montar o seu pedido de orçamento em menos de 1 minuto. Qual é o seu ramo de atuação?",
     },
   ]);
+  const avisouForaDoHorario = useRef(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -90,6 +112,18 @@ export function LeadChatbot() {
   }, [msgs, open]);
 
   useEffect(() => {
+    if (open && !avisouForaDoHorario.current) {
+      avisouForaDoHorario.current = true;
+      if (foraDoHorarioComercial()) {
+        setMsgs((m) => [
+          ...m,
+          {
+            from: "bot" as const,
+            text: "Nosso horário de atendimento é de segunda a sexta, das 9h às 18h. Como agora estamos fora desse horário, a equipe responde no próximo dia útil — mas você pode deixar o seu pedido aqui que ele fica registrado.",
+          },
+        ]);
+      }
+    }
     if (open) inputRef.current?.focus();
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") setOpen(false);
@@ -121,8 +155,23 @@ export function LeadChatbot() {
   function chooseNecessidade(label: string) {
     user(label);
     setLead((l) => ({ ...l, necessidade: label }));
+    setStep("logoDominio");
+    setTimeout(() => bot("Você já tem logo e domínio da empresa?"), 300);
+  }
+
+  function chooseLogoDominio(label: string) {
+    user(label);
+    setLead((l) => ({ ...l, logoDominio: label }));
     setStep("nome");
-    setTimeout(() => bot("Perfeito. Para montar o seu pedido, qual é o seu nome?"), 300);
+    setTimeout(
+      () =>
+        bot(
+          label === "Ainda não tenho"
+            ? "Sem problema, orientamos você nessa parte também. Para montar o seu pedido, qual é o seu nome?"
+            : "Ótimo, isso agiliza o começo. Para montar o seu pedido, qual é o seu nome?",
+        ),
+      300,
+    );
   }
 
   function chooseInvestimento(label: string) {
@@ -195,7 +244,7 @@ export function LeadChatbot() {
   }
 
   const summary = encodeURIComponent(
-    `Olá! Sou ${lead.nome}. Vim pelo site da CH Estudio.\nSegmento: ${lead.segmento}\nPreciso: ${lead.necessidade}\nInvestimento previsto: ${lead.investimento}\nMeu WhatsApp: ${lead.whatsapp}\nQuero ver uma prévia do meu site.`,
+    `Olá! Sou ${lead.nome}. Vim pelo site da CH Estudio.\nSegmento: ${lead.segmento}\nPreciso: ${lead.necessidade}\nLogo e domínio: ${lead.logoDominio}\nInvestimento previsto: ${lead.investimento}\nMeu WhatsApp: ${lead.whatsapp}\nQuero ver uma prévia do meu site.`,
   );
   const waUrl = `https://wa.me/${STUDIO_CONTACT.whatsappDigits}?text=${summary}`;
 
@@ -207,6 +256,8 @@ export function LeadChatbot() {
         ]
       : step === "necessidade"
         ? NECESSIDADES.map((n) => ({ label: n, onClick: () => chooseNecessidade(n) }))
+        : step === "logoDominio"
+          ? LOGO_DOMINIO.map((n) => ({ label: n, onClick: () => chooseLogoDominio(n) }))
         : step === "investimento"
           ? INVESTIMENTOS.map((i) => ({ label: i, onClick: () => chooseInvestimento(i) }))
           : [];
