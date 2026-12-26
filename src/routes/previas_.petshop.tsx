@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { PreviewSite, type PreviewConfig } from "@/components/PreviewSite";
 
 const config: PreviewConfig = {
@@ -39,15 +40,11 @@ const config: PreviewConfig = {
 };
 
 export const Route = createFileRoute("/previas_/petshop")({
-  head: () => ({
-    meta: [
-      { title: "Petshop com agendamento — Prévia demonstrativa CH Estudio" },
-      { name: "description", content: "Prévia demonstrativa de site de petshop com banho, tosa e agendamento pelo WhatsApp." },
-      { property: "og:title", content: "Petshop com agendamento — Prévia demonstrativa" },
-      { property: "og:description", content: "Prévia demonstrativa de site de petshop com banho, tosa e agendamento pelo WhatsApp." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/previas/petshop",
+      title: "Site para Petshop com Agendamento — Prévia Demonstrativa | CH Estudio Porto Alegre",
+      description: "Prévia demonstrativa de site de petshop com banho, tosa e agendamento pelo WhatsApp, criada pela CH Estudio em Porto Alegre.",
+    }),
   component: () => <PreviewSite config={config} />,
 });
