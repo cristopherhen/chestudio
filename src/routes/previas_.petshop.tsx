@@ -7,7 +7,7 @@ const config: PreviewConfig = {
   segmentLabel: "Pet shop · Banho e tosa",
   headline: "Seu pet limpo, cheiroso e feliz — sem fila e sem espera.",
   subheadline: "Banho, tosa e creche com agendamento online em poucos toques. Você escolhe o horário, a gente cuida do resto e avisa quando ele estiver pronto.",
-  imageUrl: "/previa-petshop.jpg",
+  imageUrl: "/previa-petshop.webp",
   imageAlt: "Tosadora segurando cachorro pequeno enrolado em toalha após o banho",
   accent: "#f0643c", accentDark: "#c74a26", soft: "#ffe9df", background: "#fff8f1", ink: "#263238",
   servicesTitle: "Serviços e preços",

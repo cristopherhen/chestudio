@@ -7,7 +7,7 @@ const config: PreviewConfig = {
   segmentLabel: "Lancheria · Cardápio e pedidos",
   headline: "Bateu a fome? Monta o pedido e chama no WhatsApp.",
   subheadline: "Cardápio completo com preços, pedido montado em poucos toques e confirmação rápida. Entrega no bairro ou retirada no balcão.",
-  imageUrl: "/previa-lancheria.jpg",
+  imageUrl: "/previa-lancheria.webp",
   imageAlt: "Hambúrguer artesanal com fritas sobre mesa de madeira",
   accent: "#d9480f", accentDark: "#b23a0c", soft: "#ffe4d1", background: "#fff7ed", ink: "#331f14",
   servicesTitle: "Cardápio",

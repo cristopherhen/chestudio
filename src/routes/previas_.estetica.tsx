@@ -7,7 +7,7 @@ const config: PreviewConfig = {
   segmentLabel: "Estética · Beleza e bem-estar",
   headline: "Sua pele renovada, com avaliação gratuita e sem pressa.",
   subheadline: "Procedimentos faciais e corporais com protocolos personalizados. Agende sua avaliação online e descubra o tratamento ideal para você.",
-  imageUrl: "/previa-estetica.jpg",
+  imageUrl: "/previa-estetica.webp",
   imageAlt: "Tratamento facial relaxante em clínica de estética clara e elegante",
   accent: "#c96f8a", accentDark: "#a34d68", soft: "#fbe7ee", background: "#fdf7f5", ink: "#33262b",
   servicesTitle: "Procedimentos e pacotes",

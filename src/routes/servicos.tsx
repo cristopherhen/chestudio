@@ -41,7 +41,7 @@ function ServicosPage() {
               }}
             />
             <img
-              src="/servicos-mesa-trabalho.jpg"
+              src="/servicos-mesa-trabalho.webp"
               alt="Mesa de trabalho do estúdio à noite, com notebook, esboços de site e luz laranja"
               width={1440}
               height={810}

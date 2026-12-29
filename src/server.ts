@@ -3,6 +3,12 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { handleLeadsApi, type LeadsEnv } from "./lib/leads-api";
+import {
+  PUBLIC_HTML_CACHE_CONTROL,
+  isCacheablePublicPageRequest,
+  isCacheablePublicPageResponse,
+  publicPageCacheKey,
+} from "./lib/html-cache";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -70,6 +76,31 @@ function withSecurityHeaders(response: Response): Response {
   });
 }
 
+// Cache de HTML das páginas públicas na borda (Cache API do Worker).
+// As regras de o que pode/não pode entrar estão em src/lib/html-cache.ts:
+// nunca /admin, /api/*, não-GET, requisição com cookie ou resposta com
+// Set-Cookie. Fora do Worker (dev/testes) a Cache API não existe e o
+// comportamento volta a ser renderizar sempre.
+type EdgeCache = {
+  match: (request: Request) => Promise<Response | undefined>;
+  put: (request: Request, response: Response) => Promise<void>;
+};
+
+function getEdgeCache(): EdgeCache | undefined {
+  const caches = (globalThis as { caches?: { default?: EdgeCache } }).caches;
+  return caches?.default;
+}
+
+function withHtmlCacheStatus(response: Response, status: "HIT" | "MISS"): Response {
+  const headers = new Headers(response.headers);
+  headers.set("x-html-cache", status);
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     // Force HTTPS at the worker so plain HTTP never serves the site, even if
@@ -91,9 +122,40 @@ export default {
         const apiResponse = await handleLeadsApi(request, workerEnv as LeadsEnv);
         if (apiResponse) return withSecurityHeaders(apiResponse);
       }
+      // Página pública repetida não precisa renderizar de novo: serve a
+      // cópia da borda enquanto ela estiver dentro do TTL (5 min).
+      const cacheableRequest = isCacheablePublicPageRequest(request);
+      const edgeCache = cacheableRequest ? getEdgeCache() : undefined;
+      const cacheKey = edgeCache ? publicPageCacheKey(request) : undefined;
+      if (edgeCache && cacheKey) {
+        const hit = await edgeCache.match(cacheKey).catch(() => undefined);
+        if (hit) return withHtmlCacheStatus(hit, "HIT");
+      }
       const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
-      return withSecurityHeaders(await normalizeCatastrophicSsrResponse(response));
+      const rendered = await normalizeCatastrophicSsrResponse(
+        await handler.fetch(request, env, ctx),
+      );
+      if (cacheableRequest && isCacheablePublicPageResponse(rendered)) {
+        const headers = new Headers(rendered.headers);
+        headers.set("cache-control", PUBLIC_HTML_CACHE_CONTROL);
+        const response = withSecurityHeaders(
+          new Response(rendered.body, {
+            status: rendered.status,
+            statusText: rendered.statusText,
+            headers,
+          }),
+        );
+        if (edgeCache && cacheKey) {
+          const store = edgeCache.put(cacheKey, response.clone()).catch(() => {});
+          const waitUntil = (ctx as { waitUntil?: (p: Promise<unknown>) => void } | null)
+            ?.waitUntil;
+          if (typeof waitUntil === "function") waitUntil.call(ctx, store);
+          else await store;
+          return withHtmlCacheStatus(response, "MISS");
+        }
+        return response;
+      }
+      return withSecurityHeaders(rendered);
     } catch (error) {
       console.error(error);
       return withSecurityHeaders(

@@ -55,7 +55,7 @@ export const PREVIEW_EXAMPLES: PreviewExample[] = [
     id: "petshop-agendamento",
     title: "Petshop com agendamento",
     segment: "Pet shop · Banho e tosa",
-    imageUrl: "/previa-petshop.jpg",
+    imageUrl: "/previa-petshop.webp",
     imageAlt:
       "Prévia demonstrativa de site de petshop: tosadora segurando um cachorro pequeno enrolado em toalha após o banho",
     summary:
@@ -67,7 +67,7 @@ export const PREVIEW_EXAMPLES: PreviewExample[] = [
     id: "barbearia-agendamento",
     title: "Barbearia com agendamento",
     segment: "Barbearia · Corte e barba",
-    imageUrl: "/previa-barbearia.jpg",
+    imageUrl: "/previa-barbearia.webp",
     imageAlt: "Prévia demonstrativa de site de barbearia: barbeiro aparando a barba de um cliente",
     summary:
       "Exemplo de site para barbearia com serviços, preços, escolha do barbeiro e agendamento de horário confirmado pelo WhatsApp.",
@@ -78,7 +78,7 @@ export const PREVIEW_EXAMPLES: PreviewExample[] = [
     id: "estetica-agendamento",
     title: "Estética com agendamento",
     segment: "Estética · Beleza e bem-estar",
-    imageUrl: "/previa-estetica.jpg",
+    imageUrl: "/previa-estetica.webp",
     imageAlt: "Prévia demonstrativa de site de estética: tratamento facial em ambiente claro e elegante",
     summary:
       "Exemplo de site para clínica de estética com procedimentos, pacotes e agendamento de avaliação pelo WhatsApp.",
@@ -89,7 +89,7 @@ export const PREVIEW_EXAMPLES: PreviewExample[] = [
     id: "oficina-orcamento",
     title: "Oficina com orçamento online",
     segment: "Oficina · Mecânica e estética automotiva",
-    imageUrl: "/previa-oficina.jpg",
+    imageUrl: "/previa-oficina.webp",
     imageAlt: "Prévia demonstrativa de site de oficina: mecânico inspecionando um carro no elevador",
     summary:
       "Exemplo de site para oficina com serviços, agendamento de revisão e pedido de orçamento detalhado pelo WhatsApp.",
@@ -100,7 +100,7 @@ export const PREVIEW_EXAMPLES: PreviewExample[] = [
     id: "lancheria-cardapio",
     title: "Lancheria com cardápio digital",
     segment: "Lancheria · Cardápio e pedidos",
-    imageUrl: "/previa-lancheria.jpg",
+    imageUrl: "/previa-lancheria.webp",
     imageAlt: "Prévia demonstrativa de site de lancheria: hambúrguer artesanal com fritas sobre mesa de madeira",
     summary:
       "Exemplo de cardápio digital para lancheria: o cliente monta o pedido com quantidades e envia tudo pronto pelo WhatsApp.",
@@ -268,8 +268,8 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     id: "espaco-veicoli-pub",
     name: "Espaço Veicoli & Pub",
     category: "Site Institucional, Estoque & Cardápio Digital",
-    imageUrl: "/projeto-veicoli-completo.jpg",
-    fullImageUrl: "/projeto-veicoli-completo.jpg",
+    imageUrl: "/projeto-veicoli-completo.webp",
+    fullImageUrl: "/projeto-veicoli-completo.webp",
     imageAlt:
       "Tela inicial do site Espaço Veicoli & Pub destacando carros seminovos, clássicos e o ambiente do pub em Porto Alegre",
     summary:
@@ -282,8 +282,8 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     id: "patiovia",
     name: "Patiovia",
     category: "Sistema de Gestão (SaaS) para Revendas de Veículos",
-    imageUrl: "/projeto-patiovia.jpg",
-    fullImageUrl: "/projeto-patiovia-completo.jpg",
+    imageUrl: "/projeto-patiovia.webp",
+    fullImageUrl: "/projeto-patiovia-completo.webp",
     imageAlt:
       "Painel do Patiovia mostrando o estoque de veículos por status: disponível, reservado, vendido e em preparação",
     summary:

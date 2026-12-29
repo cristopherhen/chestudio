@@ -3,3 +3,11 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Arquivos JS/CSS têm hash no nome: podem ficar em cache para sempre.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Imagens públicas (nome fixo): cache de 1 dia, revalida em segundo plano.
+/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

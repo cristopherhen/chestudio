@@ -276,7 +276,7 @@ function Index() {
                   }}
                 />
                 <img
-                  src="/hero-notebook-mesa.jpg"
+                  src="/hero-notebook-mesa.webp"
                   alt="Notebook em mesa de madeira à noite, com café e luminária laranja, mostrando um site escuro com o título Seu site no ar, sob medida, feito pra trazer cliente"
                   width={896}
                   height={1184}
@@ -433,7 +433,7 @@ function Index() {
                   }}
                 />
                 <img
-                  src="/processo-planejamento.jpg"
+                  src="/processo-planejamento.webp"
                   alt="Quadro de planejamento do estúdio à noite, com esboços e notas em tons de laranja"
                   width={1440}
                   height={810}

@@ -162,7 +162,7 @@ function ContatoPage() {
               }}
             />
             <img
-              src="/contato-conversa.jpg"
+              src="/contato-conversa.webp"
               alt="Celular e notebook sobre mesa de madeira à noite, com conversa aberta e luz laranja"
               width={1440}
               height={810}

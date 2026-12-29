@@ -75,7 +75,7 @@ function SobrePage() {
               }}
             />
             <img
-              src="/sobre-estudio.jpg"
+              src="/sobre-estudio.webp"
               alt="Canto do estúdio à noite, com poltrona, estante, plantas e monitor com site escuro sob luz laranja"
               width={1440}
               height={810}

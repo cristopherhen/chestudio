@@ -92,8 +92,8 @@ function validWhatsApp(raw: string) {
   return local.length === 10 || local.length === 11;
 }
 
-export function LeadChatbot() {
-  const [open, setOpen] = useState(false);
+export function LeadChatbot({ initialOpen = false }: { initialOpen?: boolean } = {}) {
+  const [open, setOpen] = useState(initialOpen);
   const [step, setStep] = useState<Step>("segmento");
   const [input, setInput] = useState("");
   const [lead, setLead] = useState({ segmento: "", necessidade: "", logoDominio: "", nome: "", whatsapp: "", investimento: "" });

@@ -7,7 +7,7 @@ const config: PreviewConfig = {
   segmentLabel: "Oficina · Mecânica e estética automotiva",
   headline: "Seu carro revisado com preço fechado antes de começar.",
   subheadline: "Agende a revisão online, receba o orçamento detalhado pelo WhatsApp e aprove só o que fizer sentido. Sem surpresa na hora de pagar.",
-  imageUrl: "/previa-oficina.jpg",
+  imageUrl: "/previa-oficina.webp",
   imageAlt: "Mecânico inspecionando carro no elevador em oficina moderna",
   accent: "#2563eb", accentDark: "#1d4ed8", soft: "#dbeafe", background: "#f4f7fb", ink: "#17233b",
   servicesTitle: "Serviços e valores de referência",

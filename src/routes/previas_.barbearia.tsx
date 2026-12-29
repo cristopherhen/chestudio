@@ -7,7 +7,7 @@ const config: PreviewConfig = {
   segmentLabel: "Barbearia · Corte e barba",
   headline: "Corte alinhado, barba desenhada e horário garantido.",
   subheadline: "Nada de ficar esperando na cadeira do lado. Escolha o barbeiro, o serviço e o horário — e chegue só para sentar e relaxar.",
-  imageUrl: "/previa-barbearia.jpg",
+  imageUrl: "/previa-barbearia.webp",
   imageAlt: "Barbeiro aparando a barba de um cliente em barbearia estilosa",
   accent: "#c98a2d", accentDark: "#9a6515", soft: "#f3e7cf", background: "#faf6ee", ink: "#1e2420",
   servicesTitle: "Serviços e preços",

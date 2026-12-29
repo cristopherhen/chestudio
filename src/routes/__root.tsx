@@ -15,7 +15,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { LeadChatbot } from "@/components/LeadChatbot";
+import { LeadChatbotLazy } from "@/components/LeadChatbotLazy";
 import { GOOGLE_SITE_VERIFICATION, LOCAL_BUSINESS_JSON_LD } from "@/lib/seo";
 
 function NotFoundComponent() {
@@ -174,7 +174,7 @@ function RootComponent() {
           <Outlet />
         </main>
         {!isAdmin && <SiteFooter />}
-        {!isAdmin && <LeadChatbot />}
+        {!isAdmin && <LeadChatbotLazy />}
       </div>
     </QueryClientProvider>
   );
