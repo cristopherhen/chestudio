@@ -16,6 +16,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { LeadChatbotLazy } from "@/components/LeadChatbotLazy";
+import { MetaPixel } from "@/components/MetaPixel";
 import { GOOGLE_SITE_VERIFICATION, LOCAL_BUSINESS_JSON_LD } from "@/lib/seo";
 
 function NotFoundComponent() {
@@ -175,6 +176,7 @@ function RootComponent() {
         </main>
         {!isAdmin && <SiteFooter />}
         {!isAdmin && <LeadChatbotLazy />}
+        {!isAdmin && <MetaPixel pathname={pathname} />}
       </div>
     </QueryClientProvider>
   );
