@@ -127,7 +127,7 @@ function PreviasPage() {
             </h2>
             <p className="mt-3 text-base text-muted-foreground">
               Chame no WhatsApp, conte o que você vende e receba uma prévia da direção visual do
-              seu site — com landing pages a partir de R$ 600.
+              seu site — com landing pages a partir de R$ 399.
             </p>
           </div>
           <Button asChild variant="hero" size="xl" className="h-auto min-h-12 max-w-full py-3 text-center whitespace-normal">
