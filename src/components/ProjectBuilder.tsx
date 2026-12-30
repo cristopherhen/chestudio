@@ -150,9 +150,51 @@ export function ProjectBuilder() {
           </div>
         </div>
 
-        <pre className="mt-6 flex-1 overflow-x-auto rounded-md border border-border bg-background p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-muted-foreground">
-          {estimate.brief}
-        </pre>
+        <div className="mt-6 flex-1 rounded-md border border-border bg-background p-4 sm:p-5">
+          <p className="studio-mono text-primary">Projeto — CH Estudio</p>
+          <dl className="mt-4 space-y-3.5 text-sm">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+              <dt className="text-muted-foreground">Tipo de site</dt>
+              <dd className="font-semibold break-words text-foreground">{estimate.typeLabel}</dd>
+            </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+              <dt className="text-muted-foreground">Páginas</dt>
+              <dd className="font-semibold text-foreground">{estimate.pages}</dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground">Recursos</dt>
+              <dd className="mt-1.5">
+                {estimate.extraLabels.length > 0 ? (
+                  <ul className="flex flex-wrap gap-1.5">
+                    {estimate.extraLabels.map((label) => (
+                      <li
+                        key={label}
+                        className="rounded-full border border-border bg-card px-2.5 py-1 text-xs break-words text-foreground/85"
+                      >
+                        {label}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <span className="text-foreground/85">Nenhum recurso extra por enquanto</span>
+                )}
+              </dd>
+            </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+              <dt className="text-muted-foreground">Urgência</dt>
+              <dd className="font-semibold break-words text-foreground">
+                {estimate.urgencyLabel}
+              </dd>
+            </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+              <dt className="text-muted-foreground">Prazo estimado</dt>
+              <dd className="font-semibold text-foreground">{estimate.etaLabel}</dd>
+            </div>
+          </dl>
+          <p className="mt-4 border-t border-border pt-3.5 text-xs leading-relaxed text-muted-foreground">
+            Modelo de trabalho: criado por IA, com direção e revisão humana da CH Estudio.
+          </p>
+        </div>
 
         <a
           href={estimate.whatsappUrl}
