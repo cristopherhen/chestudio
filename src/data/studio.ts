@@ -221,7 +221,7 @@ export const STUDIO_SERVICES: StudioService[] = [
     shortDescription:
       "Painel com login para organizar a operação — estoque, agenda, clientes, pedidos e financeiro — por assinatura, sem planilha e sem caderno.",
     fullDescription:
-      "Quando a planilha e o caderno não dão mais conta, a gente constrói o sistema da sua operação: painel com login, dados organizados e acesso de qualquer lugar. Para revendas de veículos, já temos um sistema de gestão em operação, com estoque, vitrine pública da loja, leads, vendas e financeiro. Para oficinas e estética automotiva, clínicas e prestadores e lojas e comércios, o sistema é desenvolvido sob medida a partir do seu processo — ordens de serviço e agenda, cadastro de clientes, catálogo e pedidos — e não um programa genérico que você precisa se adaptar para usar. A implantação inclui treinamento da equipe, e a mensalidade cobre hospedagem do sistema, backups, atualizações e suporte.",
+      "Painel com login para organizar a operação sem planilha e sem caderno. Para revendas de veículos, já temos um sistema em operação — estoque, vitrine da loja, leads, vendas e financeiro. Para oficinas, clínicas e lojas, o sistema é desenvolvido sob medida a partir do seu processo. Implantação com treinamento; a mensalidade cobre hospedagem, backups, atualizações e suporte.",
     timeline: "Sob consulta",
     priceLabel: "Implantação a partir de R$ 1.500 + R$ 300/mês",
     deliverables: [
@@ -239,7 +239,7 @@ export const STUDIO_SERVICES: StudioService[] = [
     shortDescription:
       "Atualizações, segurança, backups, ajustes e novas funcionalidades depois que o site está no ar.",
     fullDescription:
-      "Site no ar não é site pronto para sempre. Com a manutenção, cuidamos de atualizações, segurança, backups e ajustes de conteúdo — e, quando o negócio pede, adicionamos novas funcionalidades: uma página nova, um formulário, uma área de agendamento ou uma integração. O valor depende do tipo de site: landing page a partir de R$ 100/mês, site institucional ou portfólio a partir de R$ 150/mês, loja ou sistema a partir de R$ 250/mês. A mensalidade cobre o cuidado contínuo e ajustes pequenos de conteúdo; funcionalidade nova maior é orçada à parte, sempre com o valor combinado antes. Também dá para pedir melhorias avulsas, sem plano. Também reformulamos sites antigos que ficaram lentos ou difíceis de usar no celular.",
+      "Site no ar não é site pronto para sempre: cuidamos de atualizações, segurança, backups e ajustes, e adicionamos funcionalidades quando o negócio pede. Valores por tipo de site: landing page a partir de R$ 100/mês, institucional ou portfólio a partir de R$ 150/mês, loja ou sistema a partir de R$ 250/mês. Funcionalidade maior é orçada à parte, combinada antes. Também reformulamos sites antigos.",
     timeline: "Mensal ou avulso",
     priceLabel: "A partir de R$ 100/mês",
     deliverables: [
@@ -248,6 +248,25 @@ export const STUDIO_SERVICES: StudioService[] = [
       "Novas funcionalidades sob demanda",
       "Reformulação de site existente",
     ],
+  },
+];
+
+export const STUDIO_GUARANTEES = [
+  {
+    title: "Você vê antes de fechar",
+    text: "Prévia da direção visual da página inicial antes do pagamento final.",
+  },
+  {
+    title: "O site é seu",
+    text: "Domínio e acessos registrados no seu nome, sem ficar refém de plataforma.",
+  },
+  {
+    title: "30 dias de ajustes",
+    text: "Depois do lançamento, refinamos junto o que foi entregue: textos, fotos, links e botões.",
+  },
+  {
+    title: "Atraso tem consequência",
+    text: "Atraso do estúdio gera desconto ou um mês de manutenção, combinado por escrito.",
   },
 ];
 
