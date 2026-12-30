@@ -48,7 +48,7 @@ const FAQ: { keys: string[]; answer: string }[] = [
   {
     keys: ["preço", "preco", "valor", "custa", "quanto"],
     answer:
-      "Nossos valores: Landing Page a partir de R$ 399, Portfólio a partir de R$ 900, Site Institucional a partir de R$ 1.500, Loja ou projeto sob medida a partir de R$ 2.500, sistema full stack a partir de R$ 3.000 e sistema de gestão sob medida (SaaS) com implantação a partir de R$ 1.500 + R$ 300/mês. O valor exato depende do que sua empresa precisa — por isso faço algumas perguntas rápidas aqui.",
+      "Nossos valores: Landing Page a partir de R$ 399, Portfólio a partir de R$ 799, Site Institucional a partir de R$ 999, Loja ou projeto sob medida a partir de R$ 1.499, sistema full stack a partir de R$ 1.999 e sistema de gestão sob medida (SaaS) com implantação a partir de R$ 1.500 + R$ 300/mês. O valor exato depende do que sua empresa precisa — por isso faço algumas perguntas rápidas aqui.",
   },
   {
     keys: ["prazo", "demora", "tempo", "dias"],
