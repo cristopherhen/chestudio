@@ -90,10 +90,7 @@ export function BrandLogo({ layout = "horizontal", size = "md", className }: Bra
         {mark}
         <div className="flex flex-col items-center leading-none">
           <span className="font-display text-lg font-light tracking-[0.26em] text-foreground">
-            ESTÚDIO
-          </span>
-          <span className="mt-1 font-display text-[0.68rem] font-normal tracking-[0.34em] text-muted-foreground">
-            WEB
+            ESTUDIO
           </span>
         </div>
       </div>
@@ -105,10 +102,7 @@ export function BrandLogo({ layout = "horizontal", size = "md", className }: Bra
       {mark}
       <div className="flex flex-col leading-none">
         <span className="font-display text-sm font-normal tracking-[0.24em] text-foreground sm:text-base">
-          ESTÚDIO
-        </span>
-        <span className="mt-1 font-display text-[0.62rem] font-normal tracking-[0.34em] text-muted-foreground">
-          WEB
+          ESTUDIO
         </span>
       </div>
     </div>
