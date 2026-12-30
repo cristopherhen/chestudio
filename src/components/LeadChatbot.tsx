@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { MessageCircle, Send, X } from "lucide-react";
 import { STUDIO_CONTACT } from "@/data/studio";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { trackMetaCustomEvent, trackMetaEvent } from "@/lib/meta-pixel";
 
 /**
  * Assistente virtual captador de leads (versão roteiro, sem API/custo).
@@ -112,6 +113,7 @@ export function LeadChatbot({ initialOpen = false }: { initialOpen?: boolean } =
   }, [msgs, open]);
 
   useEffect(() => {
+    if (open) trackMetaCustomEvent("ChatbotOpen");
     if (open && !avisouForaDoHorario.current) {
       avisouForaDoHorario.current = true;
       if (foraDoHorarioComercial()) {
@@ -186,6 +188,7 @@ export function LeadChatbot({ initialOpen = false }: { initialOpen?: boolean } =
       headers: { "content-type": "application/json" },
       body: JSON.stringify(final),
     }).catch(() => {});
+    trackMetaEvent("Lead", { content_name: "chatbot" });
     setTimeout(
       () =>
         bot(
