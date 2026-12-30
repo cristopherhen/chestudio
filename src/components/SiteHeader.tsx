@@ -7,10 +7,9 @@ import { Button } from "@/components/ui/button";
 const NAV_ITEMS = [
   { to: "/" as const, label: "Início", index: "01" },
   { to: "/servicos" as const, label: "Serviços", index: "02" },
-  { to: "/projetos" as const, label: "Projetos", index: "03" },
-  { to: "/previas" as const, label: "Prévias", index: "04" },
-  { to: "/precos" as const, label: "Preços", index: "05" },
-  { to: "/sobre" as const, label: "Sobre", index: "06" },
+  { to: "/previas" as const, label: "Prévias", index: "03" },
+  { to: "/precos" as const, label: "Preços", index: "04" },
+  { to: "/sobre" as const, label: "Sobre", index: "05" },
 ];
 
 export function SiteHeader() {
@@ -21,7 +20,7 @@ export function SiteHeader() {
       <div className="studio-container flex h-18 items-center justify-between gap-4">
         <Link
           to="/"
-          aria-label="CH Estúdio Web — Página inicial"
+          aria-label="CH Estudio — Página inicial"
           className="focus-visible:ring-ring rounded-sm focus-visible:ring-1 focus-visible:outline-hidden"
           onClick={() => setOpen(false)}
         >
