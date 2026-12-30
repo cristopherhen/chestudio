@@ -11,7 +11,7 @@ export const Route = createFileRoute("/precos")({
       path: "/precos",
       title: "Preços de Criação de Sites em Porto Alegre — CH Estudio",
       description:
-        "Quanto custa um site em Porto Alegre: landing page a partir de R$ 399, site institucional a partir de R$ 999 e manutenção a partir de R$ 100/mês. Sem letra miúda.",
+        "Quanto custa um site em Porto Alegre: landing page a partir de R$ 399, site institucional a partir de R$ 999 e manutenção a partir de R$ 100/mês. Domínio e hospedagem à parte, sem taxa escondida.",
     }),
   component: PrecosPage,
 });
