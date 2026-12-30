@@ -16,29 +16,28 @@ afterEach(() => {
 });
 
 describe("Meta Pixel desativado (sem ID)", () => {
-  it("o ID de produção está vazio e o pixel, desativado", () => {
-    expect(META_PIXEL_ID).toBe("");
-    expect(isMetaPixelEnabled()).toBe(false);
+  it("o ID de produção está preenchido e o pixel, ativado", () => {
+    expect(META_PIXEL_ID).toBe("1169985189277972");
+    expect(isMetaPixelEnabled()).toBe(true);
     expect(isMetaPixelEnabled("")).toBe(false);
     expect(isMetaPixelEnabled("abc")).toBe(false);
     expect(isMetaPixelEnabled("123456789012345")).toBe(true);
   });
 
   it("init sem ID não carrega script nenhum da Meta", () => {
-    expect(initMetaPixel()).toBe(false);
     expect(initMetaPixel("")).toBe(false);
     expect(document.querySelector('script[src*="facebook"]')).toBeNull();
     expect(window.fbq).toBeUndefined();
   });
 
   it("eventos sem ID são operações vazias", () => {
-    trackMetaEvent("Lead", { content_name: "chatbot" });
-    trackMetaCustomEvent("ChatbotOpen");
+    trackMetaEvent("Lead", { content_name: "chatbot" }, "");
+    trackMetaCustomEvent("ChatbotOpen", undefined, "");
     expect(window.fbq).toBeUndefined();
   });
 
   it("clique em WhatsApp sem ID não dispara nada", () => {
-    const remove = installWhatsAppClickTracking();
+    const remove = installWhatsAppClickTracking("");
     document.body.innerHTML = '<a href="https://wa.me/5551982533328">WhatsApp</a>';
     document.querySelector("a")?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     expect(window.fbq).toBeUndefined();
