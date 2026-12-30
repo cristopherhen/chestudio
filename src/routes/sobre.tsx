@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ScrollEffects";
-import { STUDIO_CONTACT } from "@/data/studio";
+import { PROCESS_STEPS, STUDIO_CONTACT, STUDIO_GUARANTEES } from "@/data/studio";
 
 export const Route = createFileRoute("/sobre")({
   head: () =>
@@ -28,7 +28,7 @@ function SobrePage() {
           }}
         />
         <div className="studio-container relative">
-          <p className="studio-mono text-primary">06 — Sobre a empresa</p>
+          <p className="studio-mono text-primary">05 — Sobre a empresa</p>
           <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.4rem,6.5vw,4.5rem)] leading-[1.02] font-black tracking-tight text-foreground">
             <span className="block">Sobre a</span>
             <span className="text-outline block">CH Estudio</span>
@@ -83,6 +83,48 @@ function SobrePage() {
               loading="lazy"
             />
           </figure>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-surface-band py-16 sm:py-24">
+        <div className="studio-container">
+          <p className="studio-mono text-primary">Como trabalhamos</p>
+          <h2 className="mt-4 max-w-3xl font-display text-3xl font-black tracking-tight text-foreground sm:text-4xl">
+            Do primeiro papo ao site no ar
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+            Quatro etapas claras, sem etapa escondida. Você sabe o que está acontecendo em cada
+            fase e aprova antes de avançarmos para a próxima.
+          </p>
+          <ol className="mt-10 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS_STEPS.map((step, i) => (
+              <Reveal key={step.number} delay={i * 110} className="bg-card p-6">
+                <p className="studio-mono text-primary">
+                  {step.number} · {step.time}
+                </p>
+                <h3 className="mt-3 font-display text-lg font-bold text-foreground">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {step.description}
+                </p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="border-t border-border py-16 sm:py-24">
+        <div className="studio-container">
+          <p className="studio-mono text-primary">Sem risco pra começar</p>
+          <div className="mt-6 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+            {STUDIO_GUARANTEES.map((item, i) => (
+              <Reveal key={item.title} delay={i * 110} className="bg-card p-6">
+                <h3 className="font-display text-lg font-bold text-foreground">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
     </div>
