@@ -58,7 +58,7 @@ export const LOCAL_BUSINESS_JSON_LD = {
   description:
     "Estúdio de criação de sites sob medida em Porto Alegre: landing pages, sites institucionais, portfólios e lojas online feitos para trazer cliente, com prévia antes de fechar.",
   telephone: "+55-51-98253-3328",
-  priceRange: "R$ 600–R$ 3.000",
+  priceRange: "R$ 249–R$ 3.000",
   areaServed: [
     { "@type": "City", name: "Porto Alegre" },
     { "@type": "Country", name: "Brasil" },
