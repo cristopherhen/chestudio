@@ -11,10 +11,10 @@ describe("computeEstimate", () => {
       urgencyId: "sem-pressa",
     });
 
-    // base 14 + 1 dia de extra = 15; 12 a 18 dias úteis
-    expect(result.minDays).toBe(12);
-    expect(result.maxDays).toBe(18);
-    expect(result.etaLabel).toBe("12 a 18 dias úteis");
+    // base 8 + 1 dia de extra = 9; 7 a 11 dias úteis
+    expect(result.minDays).toBe(7);
+    expect(result.maxDays).toBe(11);
+    expect(result.etaLabel).toBe("7 a 11 dias úteis");
     expect(result.complexity).toBe("Essencial");
   });
 
