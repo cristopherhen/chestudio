@@ -3,7 +3,7 @@ import { pageHead } from "@/lib/seo";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ScrollEffects";
-import { STUDIO_CONTACT, STUDIO_SERVICES } from "@/data/studio";
+import { STUDIO_CONTACT, STUDIO_GUARANTEES, STUDIO_SERVICES } from "@/data/studio";
 
 export const Route = createFileRoute("/precos")({
   head: () =>
@@ -15,25 +15,6 @@ export const Route = createFileRoute("/precos")({
     }),
   component: PrecosPage,
 });
-
-const GUARANTEES = [
-  {
-    title: "Você vê antes de fechar",
-    text: "Prévia da direção visual da página inicial antes do pagamento final.",
-  },
-  {
-    title: "O site é seu",
-    text: "Domínio e acessos registrados no seu nome, sem ficar refém de plataforma.",
-  },
-  {
-    title: "30 dias de ajustes",
-    text: "Depois do lançamento, refinamos junto o que foi entregue: textos, fotos, links e botões.",
-  },
-  {
-    title: "Atraso tem consequência",
-    text: "Atraso do estúdio gera desconto ou um mês de manutenção, combinado por escrito.",
-  },
-];
 
 function PrecosPage() {
   return (
@@ -61,12 +42,23 @@ function PrecosPage() {
                 key={service.id}
                 delay={(index % 3) * 110}
                 className={`grid gap-4 p-6 sm:p-8 lg:grid-cols-[1.2fr_1fr_auto] lg:items-center ${
-                  index % 2 === 0 ? "bg-card" : "bg-surface-elevated"
+                  service.id === "landing-page"
+                    ? "bg-primary/[0.06] shadow-[inset_0_0_0_1px_rgba(255,77,28,0.45)]"
+                    : index % 2 === 0
+                      ? "bg-card"
+                      : "bg-surface-elevated"
                 } ${index > 0 ? "border-t border-border" : ""}`}
               >
                 <div>
-                  <p className="studio-mono text-primary">
-                    S.{service.index} · {service.tag}
+                  <p className="studio-mono flex flex-wrap items-center gap-2 text-primary">
+                    <span>
+                      S.{service.index} · {service.tag}
+                    </span>
+                    {service.id === "landing-page" && (
+                      <span className="rounded-full border border-primary/50 bg-primary/10 px-2 py-0.5 text-[0.65rem] tracking-wide text-primary">
+                        Para começar
+                      </span>
+                    )}
                   </p>
                   <h2 className="mt-2 font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                     {service.title}
@@ -93,17 +85,26 @@ function PrecosPage() {
                   <p className="studio-mono mt-1 text-muted-foreground">
                     Prazo: <span className="text-foreground">{service.timeline}</span>
                   </p>
+                  <Button
+                    asChild
+                    variant={service.id === "landing-page" ? "hero" : "heroOutline"}
+                    size="lg"
+                    className="mt-4 w-full sm:w-auto"
+                  >
+                    <a
+                      href={`https://wa.me/${STUDIO_CONTACT.whatsappDigits}?text=${encodeURIComponent(`Olá! Tenho interesse em: ${service.title} — ${service.priceLabel}. Pode me passar os próximos passos?`)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Pedir ${service.title} pelo WhatsApp`}
+                    >
+                      Quero esse
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </Button>
                 </div>
               </Reveal>
             ))}
           </div>
-
-          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            A manutenção varia conforme o tipo de site: landing page a partir de R$ 100/mês, site
-            institucional ou portfólio a partir de R$ 150/mês, loja ou sistema a partir de R$
-            250/mês. A mensalidade cobre o cuidado contínuo e ajustes pequenos de conteúdo;
-            funcionalidade nova maior é orçada à parte, sempre combinada antes.
-          </p>
         </div>
       </section>
 
@@ -111,7 +112,7 @@ function PrecosPage() {
         <div className="studio-container">
           <p className="studio-mono text-primary">Sem risco pra começar</p>
           <div className="mt-6 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-            {GUARANTEES.map((item, i) => (
+            {STUDIO_GUARANTEES.map((item, i) => (
               <Reveal key={item.title} delay={i * 110} className="bg-card p-6">
                 <h3 className="font-display text-lg font-bold text-foreground">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
