@@ -19,11 +19,11 @@ export interface BuilderUrgency {
 }
 
 export const BUILDER_TYPES: BuilderType[] = [
-  { id: "institucional", label: "Site institucional", baseDays: 14 },
-  { id: "landing", label: "Landing page", baseDays: 7 },
-  { id: "loja", label: "Loja virtual", baseDays: 28 },
+  { id: "institucional", label: "Site institucional", baseDays: 8 },
+  { id: "landing", label: "Landing page", baseDays: 4 },
+  { id: "loja", label: "Loja virtual", baseDays: 13 },
   { id: "full-stack", label: "Site / sistema full stack", baseDays: 35 },
-  { id: "portfolio", label: "Portfólio / site pessoal", baseDays: 10 },
+  { id: "portfolio", label: "Portfólio / site pessoal", baseDays: 7 },
   { id: "reformulacao", label: "Reformulação de site existente", baseDays: 12 },
 ];
 
