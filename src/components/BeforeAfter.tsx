@@ -29,7 +29,15 @@ const COMPARE_ROWS = [
 export function BeforeAfter() {
   const [position, setPosition] = useState(50);
   const boxRef = useRef<HTMLDivElement>(null);
-  const draggingRef = useRef(false);
+  // No toque, o arrastar só "pega" o divisor depois de um movimento
+  // horizontal dominante; movimento vertical fica para a rolagem da página
+  // (touch-pan-y abaixo + pointercancel do navegador). Mouse pega na hora.
+  const dragRef = useRef<{
+    pointerId: number;
+    startX: number;
+    startY: number;
+    active: boolean;
+  } | null>(null);
 
   function setFromClientX(clientX: number) {
     const box = boxRef.current;
@@ -45,20 +53,42 @@ export function BeforeAfter() {
         ref={boxRef}
         role="img"
         aria-label="Comparação deslizante entre um site de template genérico e um site criado do zero pela CH Estudio para a mesma barbearia fictícia"
-        className="relative touch-none overflow-hidden rounded-lg border border-border select-none"
+        className="relative touch-pan-y overflow-hidden rounded-lg border border-border select-none"
         onPointerDown={(event) => {
-          draggingRef.current = true;
-          event.currentTarget.setPointerCapture(event.pointerId);
-          setFromClientX(event.clientX);
+          const active = event.pointerType === "mouse";
+          dragRef.current = {
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startY: event.clientY,
+            active,
+          };
+          if (active) {
+            event.currentTarget.setPointerCapture(event.pointerId);
+            setFromClientX(event.clientX);
+          }
         }}
         onPointerMove={(event) => {
-          if (draggingRef.current) setFromClientX(event.clientX);
+          const drag = dragRef.current;
+          if (!drag || drag.pointerId !== event.pointerId) return;
+          if (!drag.active) {
+            const dx = event.clientX - drag.startX;
+            const dy = event.clientY - drag.startY;
+            if (Math.abs(dy) > 8 && Math.abs(dy) >= Math.abs(dx)) {
+              // Gesto vertical: é rolagem da página, solta o comparador.
+              dragRef.current = null;
+              return;
+            }
+            if (Math.abs(dx) <= 8 || Math.abs(dx) <= Math.abs(dy)) return;
+            drag.active = true;
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }
+          setFromClientX(event.clientX);
         }}
         onPointerUp={() => {
-          draggingRef.current = false;
+          dragRef.current = null;
         }}
         onPointerCancel={() => {
-          draggingRef.current = false;
+          dragRef.current = null;
         }}
       >
         {/* Depois — CH Estudio (camada de baixo) */}
