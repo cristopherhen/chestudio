@@ -69,7 +69,7 @@ function ContatoPage() {
       STUDIO_SERVICES.find((s) => s.id === form.service)?.title ?? "Site Institucional";
     const clean = (value: string) => value.replace(/\s*\n\s*/g, " ").trim();
     const text =
-      `Olá! Quero um pedido de orçamento pelo site da CH Estúdio Web.\n` +
+      `Olá! Quero um pedido de orçamento pelo site da CH Estudio.\n` +
       `Nome/Empresa: ${clean(form.name)}\nE-mail: ${clean(form.email)}\n` +
       (form.phone.trim() ? `WhatsApp: ${clean(form.phone)}\n` : "") +
       `Projeto: ${label}\nInvestimento: ${form.budget}\nDetalhes: ${form.message.trim()}`;
@@ -86,7 +86,7 @@ function ContatoPage() {
 
   const submittedWhatsappHref = submitted
     ? `https://wa.me/${STUDIO_CONTACT.whatsappDigits}?text=${encodeURIComponent(
-        `Olá! Quero um pedido de orçamento pelo site da CH Estúdio Web.\nNome/Empresa: ${submitted.name}\nE-mail: ${submitted.email}${submitted.phone ? `\nWhatsApp: ${submitted.phone}` : ""}\nProjeto: ${selectedServiceLabel}\nInvestimento: ${submitted.budget}\nDetalhes: ${submitted.message}`,
+        `Olá! Quero um pedido de orçamento pelo site da CH Estudio.\nNome/Empresa: ${submitted.name}\nE-mail: ${submitted.email}${submitted.phone ? `\nWhatsApp: ${submitted.phone}` : ""}\nProjeto: ${selectedServiceLabel}\nInvestimento: ${submitted.budget}\nDetalhes: ${submitted.message}`,
       )}`
     : STUDIO_CONTACT.whatsappUrl;
 
