@@ -50,6 +50,10 @@ export interface BuilderInput {
 }
 
 export interface BuilderEstimate {
+  typeLabel: string;
+  pages: number;
+  extraLabels: string[];
+  urgencyLabel: string;
   minDays: number;
   maxDays: number;
   etaLabel: string;
@@ -95,5 +99,16 @@ export function computeEstimate(input: BuilderInput): BuilderEstimate {
 
   const whatsappUrl = `https://wa.me/${STUDIO_CONTACT.whatsappDigits}?text=${encodeURIComponent(brief)}`;
 
-  return { minDays, maxDays, etaLabel, complexity, brief, whatsappUrl };
+  return {
+    typeLabel: type.label,
+    pages: input.pages,
+    extraLabels: extras.map((extra) => extra.label),
+    urgencyLabel: urgency.label,
+    minDays,
+    maxDays,
+    etaLabel,
+    complexity,
+    brief,
+    whatsappUrl,
+  };
 }
