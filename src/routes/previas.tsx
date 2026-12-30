@@ -29,7 +29,7 @@ function PreviasPage() {
           className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-primary/20 blur-3xl"
         />
         <div className="studio-container relative">
-          <p className="studio-mono text-primary">04 — Prévias demonstrativas</p>
+          <p className="studio-mono text-primary">03 — Prévias demonstrativas</p>
           <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.4rem,6.5vw,4.5rem)] leading-[1.02] font-black tracking-tight text-foreground">
             <span className="block">Veja como o site</span>
             <span className="text-outline block">do seu negócio</span>
