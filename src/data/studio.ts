@@ -133,7 +133,7 @@ export const STUDIO_SERVICES: StudioService[] = [
       "Páginas diretas ao ponto, pensadas para campanhas de anúncios, lançamentos e captação de pedidos de orçamento.",
     fullDescription:
       "Uma página só, com um objetivo só: converter. Feita para campanhas, lançamentos, captação de leads e validação de ideias. Texto, ordem das seções e chamadas para ação são desenhados para conduzir o visitante até o clique — e a página carrega rápido o bastante para não perder ninguém no caminho.",
-    timeline: "7 a 10 dias",
+    timeline: "3 a 5 dias úteis",
     priceLabel: "A partir de R$ 399",
     deliverables: [
       "Estrutura focada em conversão",
@@ -151,7 +151,7 @@ export const STUDIO_SERVICES: StudioService[] = [
       "Galeria, trajetória e depoimentos organizados para o seu trabalho ser visto — e contratado.",
     fullDescription:
       "Para fotógrafos, arquitetos, designers, advogados, criadores e qualquer profissional cujo trabalho precisa ser visto para ser contratado. Galeria, trajetória e depoimentos organizados com o mesmo cuidado que você coloca no seu trabalho.",
-    timeline: "1 a 3 semanas",
+    timeline: "5 a 10 dias úteis",
     priceLabel: "A partir de R$ 900",
     deliverables: [
       "Galeria de trabalhos otimizada",
@@ -168,7 +168,7 @@ export const STUDIO_SERVICES: StudioService[] = [
       "Presença digital sob medida para empresas, escritórios e clínicas transmitirem autoridade desde o primeiro acesso.",
     fullDescription:
       "A casa oficial da sua empresa na internet. Apresenta quem vocês são, o que fazem e por que confiar — com estrutura para o Google entender e para o visitante entrar em contato sem esforço. Ideal para prestadores de serviço, clínicas, escritórios, indústrias e comércios que hoje dependem só de rede social.",
-    timeline: "2 a 3 semanas",
+    timeline: "1 a 2 semanas",
     priceLabel: "A partir de R$ 1.500",
     deliverables: [
       "Páginas Home, Sobre, Serviços e Contato",
@@ -186,7 +186,7 @@ export const STUDIO_SERVICES: StudioService[] = [
       "Catálogos digitais, e-commerces enxutos e interfaces personalizadas para negócios prontos para vender online.",
     fullDescription:
       "Para marcas que precisam ir além do básico: vitrines online organizadas, sistemas de agendamento ou áreas personalizadas construídas do zero com IA sob direção humana, com estrutura limpa e escalável.",
-    timeline: "3 a 5 semanas",
+    timeline: "2 a 3 semanas",
     priceLabel: "A partir de R$ 2.500",
     deliverables: [
       "Vitrine de produtos ou catálogo interativo sob medida",
@@ -343,7 +343,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Quanto tempo leva para o site ficar pronto?",
     answer:
-      "Depende do tipo: uma landing page leva de 7 a 10 dias, um site institucional de 2 a 3 semanas, e uma loja de 3 a 5 semanas. O prazo exato entra no escopo antes de começarmos — e use o montador de projeto acima para ter uma primeira estimativa agora.",
+      "Depende do tipo: uma landing page leva de 3 a 5 dias úteis, um site institucional de 1 a 2 semanas, e uma loja de 2 a 3 semanas. O prazo exato entra no escopo antes de começarmos — e use o montador de projeto acima para ter uma primeira estimativa agora.",
   },
   {
     question: "Vou conseguir atualizar o site sozinho depois?",
