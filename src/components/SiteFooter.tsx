@@ -47,14 +47,6 @@ export function SiteFooter() {
                 </li>
                 <li>
                   <Link
-                    to="/projetos"
-                    className="text-foreground/85 transition-colors hover:text-primary"
-                  >
-                    Projetos
-                  </Link>
-                </li>
-                <li>
-                  <Link
                     to="/sobre"
                     className="text-foreground/85 transition-colors hover:text-primary"
                   >
@@ -94,7 +86,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 border-t border-border pt-6 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} CH Estúdio Web. Todos os direitos reservados.
+          © {new Date().getFullYear()} CH Estudio. Todos os direitos reservados.
         </div>
       </div>
     </footer>
