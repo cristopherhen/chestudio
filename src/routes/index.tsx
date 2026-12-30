@@ -11,8 +11,7 @@ import { ProjectBuilder } from "@/components/ProjectBuilder";
 import { SectionHead } from "@/components/SectionHead";
 import { ServicesAccordion } from "@/components/ServicesAccordion";
 import { ParallaxImage, Reveal } from "@/components/ScrollEffects";
-import { PROCESS_STEPS, SHOWCASE_PROJECTS, STUDIO_CONTACT } from "@/data/studio";
-import { ProjectImage } from "@/components/ProjectImage";
+import { PROCESS_STEPS, STUDIO_CONTACT } from "@/data/studio";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -72,7 +71,7 @@ const HERO_FACTS = [
   {
     term: "Investimento",
     value: "Landing page a partir de R$ 399",
-    detail: "valor de partida, sem letra miúda",
+    detail: "sem letra miúda: domínio e hospedagem à parte",
   },
 ];
 
@@ -241,9 +240,8 @@ function Index() {
                 <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                   A <strong className="text-foreground">CH Estudio</strong> cria sites{" "}
                   <strong className="text-foreground">do zero, sem template pronto</strong> — com a
-                  cara do seu negócio e botão direto pro seu WhatsApp. Usamos{" "}
-                  <strong className="text-foreground">inteligência artificial</strong> para
-                  construir rápido, e direção humana onde importa:{" "}
+                  cara do seu negócio e botão direto pro seu WhatsApp. Construção
+                  acelerada, com direção humana onde importa:{" "}
                   <strong className="text-foreground">
                     entender o seu negócio, revisar cada entrega e garantir que o resultado
                     funcione de verdade
@@ -347,7 +345,7 @@ function Index() {
             <SectionHead
               index="01"
               title="Um estúdio enxuto, feito pra entregar rápido."
-              description="Sem estrutura inchada de agência e sem fila de meses: a CH Estudio usa inteligência artificial para construir e direção humana para decidir. Você ganha velocidade sem abrir mão de critério, revisão e alguém de verdade respondendo pelo projeto."
+              description="Sem estrutura inchada de agência e sem fila de meses: construção acelerada e direção humana para decidir. Você ganha velocidade sem abrir mão de critério, revisão e alguém de verdade respondendo pelo projeto."
             />
 
             <Reveal>
@@ -397,7 +395,7 @@ function Index() {
             <SectionHead
               index="02"
               title="O que a gente constrói para você"
-              description="Todos os projetos abaixo são criados do zero, sob medida para o seu negócio. Toque em cada serviço para ver o que está incluído, o que você recebe no final e o prazo médio. Sem pacote misterioso e sem letra miúda."
+              description="Todos os projetos abaixo são criados do zero, sob medida para o seu negócio. Toque em cada serviço para ver o que está incluído, o que você recebe no final e o prazo médio. Sem pacote misterioso."
             />
             <div className="mt-12">
               <ServicesAccordion />
@@ -477,75 +475,14 @@ function Index() {
           </div>
         </section>
 
-        {/* 05 — Projetos */}
-        <section id="projetos" className="scroll-mt-24 border-t border-border py-20 sm:py-28">
-          <div className="studio-container">
-            <SectionHead
-              index="05"
-              title="Projetos realizados"
-              description="Sites reais desenvolvidos pela CH Estúdio Web com foco em identidade própria, leitura clara e geração de vendas e contatos."
-            />
-            <div className="mt-12 grid gap-8 lg:grid-cols-2">
-              {SHOWCASE_PROJECTS.map((project) => (
-                <article
-                  key={project.id}
-                  className="group overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-primary/50"
-                >
-                  <ProjectImage
-                    src={project.imageUrl}
-                    fullSrc={project.fullImageUrl}
-                    alt={project.imageAlt}
-                    name={project.name}
-                  />
-                  <div className="p-6">
-                    <p className="text-xs font-medium tracking-[0.18em] text-primary uppercase">
-                      {project.category}
-                    </p>
-                    <h3 className="mt-2 text-xl font-semibold text-foreground">{project.name}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                      {project.summary}
-                    </p>
-                    {project.liveUrl ? (
-                      <p className="mt-4">
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary-glow"
-                        >
-                          Ver projeto ao vivo
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                        <span className="mt-1.5 block text-xs text-muted-foreground">
-                          Projeto em finalização — por enquanto no endereço temporário, até o
-                          domínio oficial entrar no ar.
-                        </span>
-                      </p>
-                    ) : null}
-                  </div>
-                </article>
-              ))}
-            </div>
-            <p className="mt-8">
-              <Link
-                to="/projetos"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary-glow"
-              >
-                Ver detalhes dos projetos
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </p>
-          </div>
-        </section>
-
-        {/* 06 — Antes & depois */}
+        {/* 05 — Antes & depois */}
         <section
           id="antes-depois"
           className="scroll-mt-24 border-t border-border bg-surface-band py-20 sm:py-28"
         >
           <div className="studio-container">
             <SectionHead
-              index="06"
+              index="05"
               title="Antes e depois: template pronto × criado do zero"
               description="Arraste o controle e compare o mesmo negócio dos dois jeitos: à esquerda, um site montado a partir de um template genérico, igual ao de milhares de empresas; à direita, o site criado do zero pela CH Estudio, com a cara e os textos daquele negócio."
             />
@@ -555,11 +492,11 @@ function Index() {
           </div>
         </section>
 
-        {/* 07 — Montar projeto */}
+        {/* 06 — Montar projeto */}
         <section id="montar" className="scroll-mt-24 border-t border-border py-20 sm:py-28">
           <div className="studio-container">
             <SectionHead
-              index="07"
+              index="06"
               title="Monte seu projeto em 30 segundos"
               description="Escolha o tipo de site, o tamanho e o que ele precisa ter. A gente gera um resumo pronto para você enviar — e já estima o prazo do projeto."
             />
@@ -569,14 +506,14 @@ function Index() {
           </div>
         </section>
 
-        {/* 08 — FAQ */}
+        {/* 07 — FAQ */}
         <section
           id="faq"
           className="scroll-mt-24 border-t border-border bg-surface-band py-20 sm:py-28"
         >
           <div className="studio-container">
             <SectionHead
-              index="08"
+              index="07"
               title="Perguntas de quem está começando"
               description="As dúvidas que ouvimos de todo cliente de primeiro site — respondidas sem rodeio."
             />
@@ -590,7 +527,7 @@ function Index() {
         <section className="border-t border-border py-20 sm:py-28">
           <div className="studio-container">
             <Reveal>
-              <p className="studio-mono text-primary">Próximo passo — 09</p>
+              <p className="studio-mono text-primary">Próximo passo — 08</p>
               <h2 className="mt-5 max-w-4xl font-display text-[clamp(2.4rem,6.5vw,4.5rem)] leading-[1.02] font-black tracking-tight text-foreground">
                 <span className="block">Seu concorrente</span>
                 <span className="block">já tem um site.</span>
@@ -598,7 +535,8 @@ function Index() {
               </h2>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                 Landing page sob medida a partir de R$ 399, no ar em 3 a 5 dias úteis — com prévia
-                antes do pagamento final. A primeira conversa é só uma conversa: entender o que
+                antes do pagamento final. Domínio e hospedagem ficam no seu nome, pagos à parte
+                direto ao provedor, sem taxa escondida da CH Estudio. A primeira conversa é só uma conversa: entender o que
                 você precisa e dizer, com franqueza, o que dá pra fazer, quanto custa e em quanto
                 tempo seu site pode estar no ar.
               </p>
