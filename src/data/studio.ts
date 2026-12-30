@@ -119,7 +119,7 @@ export const STUDIO_CONTACT = {
   whatsappDigits: "5551982533328",
   whatsappDisplay: "(51) 98253-3328",
   whatsappUrl:
-    "https://wa.me/5551982533328?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20um%20site%20com%20a%20CH%20Est%C3%BAdio%20Web.",
+    "https://wa.me/5551982533328?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20um%20site%20com%20a%20CH%20Estudio.",
   location: "Atendimento remoto para todo o Brasil",
   responseTime: "Resposta em até 1 dia útil",
 };
@@ -186,7 +186,7 @@ export const STUDIO_SERVICES: StudioService[] = [
     shortDescription:
       "Catálogos digitais, e-commerces enxutos e interfaces personalizadas para negócios prontos para vender online.",
     fullDescription:
-      "Para marcas que precisam ir além do básico: vitrines online organizadas, sistemas de agendamento ou áreas personalizadas construídas do zero com IA sob direção humana, com estrutura limpa e escalável.",
+      "Para marcas que precisam ir além do básico: vitrines online organizadas, sistemas de agendamento ou áreas personalizadas construídas do zero, sob medida para a sua operação, com estrutura limpa e escalável.",
     timeline: "2 a 3 semanas",
     priceLabel: "A partir de R$ 1.499",
     deliverables: [
@@ -204,7 +204,7 @@ export const STUDIO_SERVICES: StudioService[] = [
     shortDescription:
       "Quando o site precisa fazer mais do que mostrar: área de membros, painel administrativo e banco de dados.",
     fullDescription:
-      "Quando o site precisa fazer mais do que mostrar: área de membros com login, painel administrativo, cadastros, agendamentos, integrações e banco de dados. A IA constrói a parte que o visitante vê e também o que roda por trás dela — o sistema completo, funcionando de ponta a ponta.",
+      "Quando o site precisa fazer mais do que mostrar: área de membros com login, painel administrativo, cadastros, agendamentos, integrações e banco de dados. A gente constrói a parte que o visitante vê e também o que roda por trás dela — o sistema completo, funcionando de ponta a ponta.",
     timeline: "Sob consulta",
     priceLabel: "A partir de R$ 1.999",
     deliverables: [
