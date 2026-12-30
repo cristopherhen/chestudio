@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
+import { trackMetaEvent } from "@/lib/meta-pixel";
 import { CheckCircle2, MapPin, Clock, Phone, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -65,6 +66,7 @@ function ContatoPage() {
       return;
     }
     setSubmitted(form);
+    trackMetaEvent("Lead", { content_name: "formulario-contato" });
     const label =
       STUDIO_SERVICES.find((s) => s.id === form.service)?.title ?? "Site Institucional";
     const clean = (value: string) => value.replace(/\s*\n\s*/g, " ").trim();
