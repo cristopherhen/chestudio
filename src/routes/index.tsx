@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { FaqList } from "@/components/FaqList";
+import { HeroMockup } from "@/components/HeroMockup";
 import { IntroScreen } from "@/components/IntroScreen";
 import { Marquee } from "@/components/Marquee";
 import { ProjectBuilder } from "@/components/ProjectBuilder";
@@ -264,24 +265,7 @@ function Index() {
                 </div>
               </div>
 
-              <figure className="relative mx-auto w-full max-w-md lg:sticky lg:top-28">
-                <div
-                  aria-hidden="true"
-                  className="absolute -inset-6 rounded-[2rem] opacity-70 blur-3xl"
-                  style={{
-                    background:
-                      "radial-gradient(closest-side, rgba(255,77,28,0.32), rgba(255,77,28,0) 100%)",
-                  }}
-                />
-                <img
-                  src="/hero-notebook-mesa.webp"
-                  alt="Notebook em mesa de madeira à noite, com café e luminária laranja, mostrando um site escuro com o título Seu site no ar, sob medida, feito pra trazer cliente"
-                  width={896}
-                  height={1184}
-                  className="relative aspect-[4/5] w-full rounded-2xl border border-primary/30 object-cover shadow-brand"
-                  loading="eager"
-                />
-              </figure>
+              <HeroMockup />
             </div>
 
             <dl className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
