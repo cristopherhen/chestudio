@@ -1,5 +1,6 @@
 
 export type ServiceId =
+  | "pagina-essencial"
   | "site-institucional"
   | "landing-page"
   | "loja-sob-medida"
@@ -125,8 +126,26 @@ export const STUDIO_CONTACT = {
 
 export const STUDIO_SERVICES: StudioService[] = [
   {
-    id: "landing-page",
+    id: "pagina-essencial",
     index: "01",
+    title: "Página Essencial",
+    tag: "Para começar",
+    shortDescription:
+      "Sua empresa no ar, no seu domínio, sem depender só do Instagram: uma página única com o essencial para o cliente te encontrar e chamar no WhatsApp.",
+    fullDescription:
+      "Sua empresa no ar, no seu domínio, sem depender só do Instagram. Uma página única com nome, logo, serviços, endereço, mapa e botão de WhatsApp, em modelo profissional da CH Estudio com as cores e os dados da sua empresa — sem design sob medida, sem seções extras, galeria, depoimentos ou formulário, e com os textos fornecidos por você. E se em até 90 dias você quiser a landing page completa, os R$ 249 são abatidos do valor dela.",
+    timeline: "Até 3 dias úteis",
+    priceLabel: "R$ 249",
+    deliverables: [
+      "Página única com serviços, endereço e mapa",
+      "Botão direto de WhatsApp",
+      "Modelo profissional com as cores da empresa",
+      "1 rodada de ajustes",
+    ],
+  },
+  {
+    id: "landing-page",
+    index: "02",
     title: "Landing Pages de Conversão",
     tag: "Para campanhas",
     shortDescription:
@@ -144,7 +163,7 @@ export const STUDIO_SERVICES: StudioService[] = [
   },
   {
     id: "portfolio",
-    index: "02",
+    index: "03",
     title: "Portfólio & Site Pessoal",
     tag: "Para profissionais",
     shortDescription:
@@ -161,7 +180,7 @@ export const STUDIO_SERVICES: StudioService[] = [
   },
   {
     id: "site-institucional",
-    index: "03",
+    index: "04",
     title: "Sites Institucionais",
     tag: "Para empresas",
     shortDescription:
@@ -179,7 +198,7 @@ export const STUDIO_SERVICES: StudioService[] = [
   },
   {
     id: "loja-sob-medida",
-    index: "04",
+    index: "05",
     title: "Lojas & Projetos Sob Medida",
     tag: "Para vender online",
     shortDescription:
@@ -197,7 +216,7 @@ export const STUDIO_SERVICES: StudioService[] = [
   },
   {
     id: "full-stack",
-    index: "05",
+    index: "06",
     title: "Site & Sistema Full Stack",
     tag: "Além da vitrine",
     shortDescription:
@@ -214,7 +233,7 @@ export const STUDIO_SERVICES: StudioService[] = [
   },
   {
     id: "manutencao",
-    index: "06",
+    index: "07",
     title: "Manutenção & Evolução",
     tag: "Para quem já tem site",
     shortDescription:
