@@ -1,6 +1,5 @@
 
 export type ServiceId =
-  | "pagina-essencial"
   | "site-institucional"
   | "landing-page"
   | "loja-sob-medida"
@@ -126,26 +125,8 @@ export const STUDIO_CONTACT = {
 
 export const STUDIO_SERVICES: StudioService[] = [
   {
-    id: "pagina-essencial",
-    index: "01",
-    title: "Página Essencial",
-    tag: "Para começar",
-    shortDescription:
-      "Sua empresa no ar, no seu domínio, sem depender só do Instagram: uma página única com o essencial para o cliente te encontrar e chamar no WhatsApp.",
-    fullDescription:
-      "Sua empresa no ar, no seu domínio, sem depender só do Instagram. Uma página única com nome, logo, serviços, endereço, mapa e botão de WhatsApp, em modelo profissional da CH Estudio com as cores e os dados da sua empresa — sem design sob medida, sem seções extras, galeria, depoimentos ou formulário, e com os textos fornecidos por você. E se em até 90 dias você quiser a landing page completa, os R$ 249 são abatidos do valor dela.",
-    timeline: "Até 3 dias úteis",
-    priceLabel: "R$ 249",
-    deliverables: [
-      "Página única com serviços, endereço e mapa",
-      "Botão direto de WhatsApp",
-      "Modelo profissional com as cores da empresa",
-      "1 rodada de ajustes",
-    ],
-  },
-  {
     id: "landing-page",
-    index: "02",
+    index: "01",
     title: "Landing Pages de Conversão",
     tag: "Para campanhas",
     shortDescription:
@@ -153,7 +134,7 @@ export const STUDIO_SERVICES: StudioService[] = [
     fullDescription:
       "Uma página só, com um objetivo só: converter. Feita para campanhas, lançamentos, captação de leads e validação de ideias. Texto, ordem das seções e chamadas para ação são desenhados para conduzir o visitante até o clique — e a página carrega rápido o bastante para não perder ninguém no caminho.",
     timeline: "7 a 10 dias",
-    priceLabel: "A partir de R$ 600",
+    priceLabel: "A partir de R$ 399",
     deliverables: [
       "Estrutura focada em conversão",
       "Integração com formulário, WhatsApp e e-mail",
@@ -163,7 +144,7 @@ export const STUDIO_SERVICES: StudioService[] = [
   },
   {
     id: "portfolio",
-    index: "03",
+    index: "02",
     title: "Portfólio & Site Pessoal",
     tag: "Para profissionais",
     shortDescription:
@@ -180,7 +161,7 @@ export const STUDIO_SERVICES: StudioService[] = [
   },
   {
     id: "site-institucional",
-    index: "04",
+    index: "03",
     title: "Sites Institucionais",
     tag: "Para empresas",
     shortDescription:
@@ -198,7 +179,7 @@ export const STUDIO_SERVICES: StudioService[] = [
   },
   {
     id: "loja-sob-medida",
-    index: "05",
+    index: "04",
     title: "Lojas & Projetos Sob Medida",
     tag: "Para vender online",
     shortDescription:
@@ -216,7 +197,7 @@ export const STUDIO_SERVICES: StudioService[] = [
   },
   {
     id: "full-stack",
-    index: "06",
+    index: "05",
     title: "Site & Sistema Full Stack",
     tag: "Além da vitrine",
     shortDescription:
@@ -233,7 +214,7 @@ export const STUDIO_SERVICES: StudioService[] = [
   },
   {
     id: "manutencao",
-    index: "07",
+    index: "06",
     title: "Manutenção & Evolução",
     tag: "Para quem já tem site",
     shortDescription:
@@ -317,7 +298,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Quanto custa uma landing page?",
     answer:
-      "Uma landing page simples, sob medida e com botão direto para o WhatsApp, começa em R$ 600. O valor final depende do que a página precisa fazer — formulário, agendamento, catálogo ou integrações entram no orçamento antes de começarmos, sem surpresa depois. Domínio e hospedagem ficam no seu nome e são pagos à parte, direto ao provedor.",
+      "Uma landing page simples, sob medida e com botão direto para o WhatsApp, começa em R$ 399. O valor final depende do que a página precisa fazer — formulário, agendamento, catálogo ou integrações entram no orçamento antes de começarmos, sem surpresa depois. Domínio e hospedagem ficam no seu nome e são pagos à parte, direto ao provedor.",
   },
   {
     question: "E depois que o site está no ar, posso adicionar coisas novas?",
