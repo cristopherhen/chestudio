@@ -53,7 +53,7 @@ const FAQ: { keys: string[]; answer: string }[] = [
   {
     keys: ["prazo", "demora", "tempo", "dias"],
     answer:
-      "Depende do tipo de site: landing page de 7 a 10 dias, portfólio ou site pessoal de 1 a 3 semanas, site institucional de 2 a 3 semanas, loja ou projeto sob medida de 3 a 5 semanas, e sistema full stack sob consulta. O prazo exato entra no escopo, por escrito, antes de começarmos — e atraso nosso vira desconto ou mês de manutenção grátis.",
+      "Depende do tipo de site: landing page de 3 a 5 dias úteis, portfólio ou site pessoal de 5 a 10 dias úteis, site institucional de 1 a 2 semanas, loja ou projeto sob medida de 2 a 3 semanas, e sistema full stack sob consulta. O prazo exato entra no escopo, por escrito, antes de começarmos — e atraso nosso vira desconto ou mês de manutenção grátis.",
   },
   {
     keys: ["mensalidade", "manutenção", "manutencao", "mensal"],
