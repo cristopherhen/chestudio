@@ -5,6 +5,7 @@ export type ServiceId =
   | "loja-sob-medida"
   | "portfolio"
   | "full-stack"
+  | "saas-gestao"
   | "manutencao";
 
 export interface StudioService {
@@ -213,8 +214,26 @@ export const STUDIO_SERVICES: StudioService[] = [
     ],
   },
   {
-    id: "manutencao",
+    id: "saas-gestao",
     index: "06",
+    title: "Sistemas de Gestão sob Medida (SaaS)",
+    tag: "Para operar melhor",
+    shortDescription:
+      "Painel com login para organizar a operação — estoque, agenda, clientes, pedidos e financeiro — por assinatura, sem planilha e sem caderno.",
+    fullDescription:
+      "Quando a planilha e o caderno não dão mais conta, a gente constrói o sistema da sua operação: painel com login, dados organizados e acesso de qualquer lugar. Para revendas de veículos, já temos um sistema de gestão em operação, com estoque, vitrine pública da loja, leads, vendas e financeiro. Para oficinas e estética automotiva, clínicas e prestadores e lojas e comércios, o sistema é desenvolvido sob medida a partir do seu processo — ordens de serviço e agenda, cadastro de clientes, catálogo e pedidos — e não um programa genérico que você precisa se adaptar para usar. A implantação inclui treinamento da equipe, e a mensalidade cobre hospedagem do sistema, backups, atualizações e suporte.",
+    timeline: "Sob consulta",
+    priceLabel: "Implantação a partir de R$ 1.500 + R$ 300/mês",
+    deliverables: [
+      "Sistema para revendas de veículos já em operação",
+      "Sob medida para oficinas, clínicas e lojas",
+      "Implantação com treinamento da equipe",
+      "Mensalidade com hospedagem, backups, atualizações e suporte",
+    ],
+  },
+  {
+    id: "manutencao",
+    index: "07",
     title: "Manutenção & Evolução",
     tag: "Para quem já tem site",
     shortDescription:
