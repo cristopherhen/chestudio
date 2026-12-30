@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
 
+const INTRO_SEEN_KEY = "ch-estudio-intro-vista";
+
 /**
  * Tela de abertura curta da CH Estudio: logo CH em laranja queimado sobre
  * fundo escuro, com barra de progresso. Some sozinha em ~1,65s e pode ser
- * pulada com toque, clique, Enter, Espaço ou Esc.
+ * pulada com toque, clique, Enter, Espaço ou Esc. Aparece só na primeira
+ * visita da sessão — voltar à home não mostra de novo.
  */
 export function IntroScreen({ onDone }: { onDone?: () => void }) {
   const [visible, setVisible] = useState(true);
@@ -13,6 +16,20 @@ export function IntroScreen({ onDone }: { onDone?: () => void }) {
   const dismissedRef = useRef(false);
 
   useEffect(() => {
+    let alreadySeen = false;
+    try {
+      alreadySeen = window.sessionStorage.getItem(INTRO_SEEN_KEY) === "1";
+      if (!alreadySeen) window.sessionStorage.setItem(INTRO_SEEN_KEY, "1");
+    } catch {
+      // Sem acesso ao sessionStorage, mostra a abertura normalmente.
+    }
+    if (alreadySeen) {
+      dismissedRef.current = true;
+      setVisible(false);
+      onDone?.();
+      return;
+    }
+
     document.body.style.overflow = "hidden";
     rootRef.current?.focus({ preventScroll: true });
 
