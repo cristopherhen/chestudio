@@ -597,7 +597,7 @@ function Index() {
                 <span className="text-outline block">E o seu?</span>
               </h2>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Landing page sob medida a partir de R$ 399, no ar em 7 a 10 dias — com prévia
+                Landing page sob medida a partir de R$ 399, no ar em 3 a 5 dias úteis — com prévia
                 antes do pagamento final. A primeira conversa é só uma conversa: entender o que
                 você precisa e dizer, com franqueza, o que dá pra fazer, quanto custa e em quanto
                 tempo seu site pode estar no ar.
