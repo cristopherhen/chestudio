@@ -1,9 +1,8 @@
 /**
- * Meta Pixel (Facebook/Instagram) da CH Estudio — pronto, mas DESATIVADO.
+ * Meta Pixel (Facebook/Instagram) da CH Estudio — ATIVO.
  *
- * Para ativar: cole abaixo o ID do pixel criado no Gerenciador de
- * Eventos da Meta (só os números, ex.: "123456789012345") e publique.
- * Enquanto estiver vazio, NENHUM script da Meta é carregado e nenhum
+ * ID do pixel "CH Estudio" criado no Gerenciador de Eventos da Meta.
+ * Se o ID for esvaziado, NENHUM script da Meta é carregado e nenhum
  * dado é enviado — os eventos abaixo viram operações vazias.
  *
  * Eventos preparados (sem nenhum dado pessoal):
@@ -12,7 +11,7 @@
  * - ChatbotOpen (personalizado): abertura do assistente virtual.
  * - Lead: lead concluído no chatbot ou no formulário de contato.
  */
-export const META_PIXEL_ID = "";
+export const META_PIXEL_ID = "1169985189277972";
 
 type Fbq = {
   (...args: unknown[]): void;
