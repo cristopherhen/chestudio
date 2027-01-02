@@ -79,6 +79,14 @@ export function SiteFooter() {
                     WhatsApp {STUDIO_CONTACT.whatsappDisplay}
                   </a>
                 </li>
+                <li>
+                  <a
+                    href={STUDIO_CONTACT.emailUrl}
+                    className="break-all text-foreground/85 transition-colors hover:text-primary"
+                  >
+                    {STUDIO_CONTACT.email}
+                  </a>
+                </li>
                 <li>{STUDIO_CONTACT.location}</li>
               </ul>
             </div>
