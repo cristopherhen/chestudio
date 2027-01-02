@@ -120,6 +120,8 @@ export const STUDIO_CONTACT = {
   whatsappDisplay: "(51) 98253-3328",
   whatsappUrl:
     "https://wa.me/5551982533328?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20um%20site%20com%20a%20CH%20Estudio.",
+  email: "estudiochweb@gmail.com",
+  emailUrl: "mailto:estudiochweb@gmail.com",
   location: "Atendimento remoto para todo o Brasil",
   responseTime: "Resposta em até 1 dia útil",
 };
