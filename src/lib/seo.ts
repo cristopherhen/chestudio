@@ -3,6 +3,8 @@
  * Open Graph e dados estruturados de todas as páginas públicas.
  */
 
+import { STUDIO_CONTACT } from "@/data/studio";
+
 export const SITE_URL = "https://chestudio.com.br";
 export const OG_IMAGE = `${SITE_URL}/og-ch-estudio-v2.jpg`;
 
@@ -58,6 +60,7 @@ export const LOCAL_BUSINESS_JSON_LD = {
   description:
     "Estúdio de criação de sites sob medida em Porto Alegre: landing pages, sites institucionais, portfólios e lojas online feitos para trazer cliente, com prévia antes de fechar.",
   telephone: "+55-51-98253-3328",
+  email: STUDIO_CONTACT.email,
   priceRange: "R$ 399–R$ 1.999",
   areaServed: [
     { "@type": "City", name: "Porto Alegre" },
@@ -72,6 +75,7 @@ export const LOCAL_BUSINESS_JSON_LD = {
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+55-51-98253-3328",
+    email: STUDIO_CONTACT.email,
     contactType: "sales",
     availableLanguage: "Portuguese",
   },
