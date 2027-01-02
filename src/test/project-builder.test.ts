@@ -11,11 +11,30 @@ describe("computeEstimate", () => {
       urgencyId: "sem-pressa",
     });
 
-    // base 8 + 1 dia de extra = 9; 7 a 11 dias úteis
+    // base 8 + 1 dia de extra = 9; teto anunciado de 1 a 2 semanas = 10 dias úteis
     expect(result.minDays).toBe(7);
-    expect(result.maxDays).toBe(11);
-    expect(result.etaLabel).toBe("7 a 11 dias úteis");
+    expect(result.maxDays).toBe(10);
+    expect(result.etaLabel).toBe("7 a 10 dias úteis");
     expect(result.complexity).toBe("Essencial");
+  });
+
+  it("nunca ultrapassa o teto anunciado de cada tipo", () => {
+    const tetos: Record<string, number> = {
+      landing: 5,
+      portfolio: 10,
+      institucional: 10,
+      loja: 15,
+    };
+    for (const [typeId, teto] of Object.entries(tetos)) {
+      const result = computeEstimate({
+        typeId,
+        pages: 20,
+        extraIds: ["formulario", "blog", "membros", "idiomas", "agendamento"],
+        urgencyId: "sem-pressa",
+      });
+      expect(result.maxDays).toBeLessThanOrEqual(teto);
+      expect(result.minDays).toBeLessThan(result.maxDays);
+    }
   });
 
   it("encurta o prazo quando é urgente", () => {
