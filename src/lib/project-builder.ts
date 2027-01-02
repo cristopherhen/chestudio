@@ -4,6 +4,8 @@ export interface BuilderType {
   id: string;
   label: string;
   baseDays: number;
+  /** Teto anunciado no site, em dias úteis. Sem teto = prazo sob consulta. */
+  maxDays?: number;
 }
 
 export interface BuilderExtra {
@@ -18,12 +20,16 @@ export interface BuilderUrgency {
   factor: number;
 }
 
+// Tetos alinhados aos prazos anunciados nos cards: landing 3–5 dias úteis,
+// portfólio 5–10 dias úteis, institucional 1–2 semanas (até 10 dias úteis),
+// loja 2–3 semanas (até 15 dias úteis). Full stack e reformulação são
+// sob consulta, sem teto anunciado.
 export const BUILDER_TYPES: BuilderType[] = [
-  { id: "institucional", label: "Site institucional", baseDays: 8 },
-  { id: "landing", label: "Landing page", baseDays: 4 },
-  { id: "loja", label: "Loja virtual", baseDays: 13 },
+  { id: "institucional", label: "Site institucional", baseDays: 8, maxDays: 10 },
+  { id: "landing", label: "Landing page", baseDays: 4, maxDays: 5 },
+  { id: "loja", label: "Loja virtual", baseDays: 13, maxDays: 15 },
   { id: "full-stack", label: "Site / sistema full stack", baseDays: 35 },
-  { id: "portfolio", label: "Portfólio / site pessoal", baseDays: 7 },
+  { id: "portfolio", label: "Portfólio / site pessoal", baseDays: 7, maxDays: 10 },
   { id: "reformulacao", label: "Reformulação de site existente", baseDays: 12 },
 ];
 
@@ -70,8 +76,10 @@ export function computeEstimate(input: BuilderInput): BuilderEstimate {
   const extraDays = extras.reduce((sum, extra) => sum + extra.days, 0);
   const pageDays = Math.max(0, input.pages - 5) * 1.2;
   const total = Math.round((type.baseDays + extraDays + pageDays) * urgency.factor);
-  const minDays = Math.max(3, Math.round(total * 0.8));
-  const maxDays = Math.round(total * 1.2);
+  // A estimativa nunca ultrapassa o teto anunciado para o tipo de site.
+  const cap = type.maxDays ?? Number.POSITIVE_INFINITY;
+  const maxDays = Math.min(cap, Math.round(total * 1.2));
+  const minDays = Math.min(Math.max(3, Math.round(total * 0.8)), Math.max(3, maxDays - 1));
   const etaLabel = `${minDays} a ${maxDays} dias úteis`;
 
   const score = type.baseDays + extraDays + input.pages;
