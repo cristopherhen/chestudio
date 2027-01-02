@@ -197,7 +197,7 @@ export function LeadChatbot({ initialOpen = false }: { initialOpen?: boolean } =
     setTimeout(
       () =>
         bot(
-          `Pronto, ${final.nome.split(" ")[0]}. Toque no botão abaixo para enviar o seu pedido ao nosso WhatsApp — ele já vai preenchido, e continuamos por lá com a prévia do seu site.`,
+          `Pronto, ${final.nome.split(" ")[0]}! Seu pedido já foi registrado aqui na CH Estudio. Toque no botão abaixo para enviar pelo WhatsApp e a gente continua por lá com a prévia do seu site — respondemos no próximo horário comercial.`,
         ),
       300,
     );
