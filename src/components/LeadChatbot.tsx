@@ -67,6 +67,11 @@ const FAQ: { keys: string[]; answer: string }[] = [
       "Você vê a prévia da página inicial antes do pagamento final, o domínio e os acessos ficam no seu nome, e são 30 dias de ajustes do que foi entregue depois da publicação.",
   },
   {
+    keys: ["e-mail", "email", "correio"],
+    answer:
+      "Você também pode falar com a gente pelo e-mail estudiochweb@gmail.com. Se preferir, continue por aqui que deixo seu pedido de prévia pronto para enviar pelo WhatsApp.",
+  },
+  {
     keys: ["prévia", "previa", "exemplo", "modelo"],
     answer:
       "Temos prévias demonstrativas por segmento em chestudio.com.br/previas — e a prévia do seu site, com a identidade da sua empresa, você vê antes de fechar.",
