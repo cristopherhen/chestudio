@@ -274,23 +274,23 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: "01",
     title: "Briefing & direção",
-    time: "Dias 1–3",
+    time: "Dia 1",
     description:
       "Conversamos sobre o negócio, os clientes e o objetivo do site. É dessa conversa — humana, sem formulário robótico — que sai a direção do projeto: escopo, páginas, referências e prazo, por escrito.",
   },
   {
     number: "02",
     title: "Construção acelerada",
-    time: "Semana 1",
+    time: "Construção",
     description:
-      "Com a direção definida, construímos o site do zero — estrutura, visual, textos e código — com apoio de inteligência artificial. É aqui que a velocidade aparece: o que levaria semanas surge em dias, pronto para você ver e comentar.",
+      "Com a direção definida, construímos o site do zero — estrutura, visual, textos e código — com apoio de inteligência artificial. Numa landing page, esta etapa ocupa os dias 2–3; em projetos maiores, ela se estica na mesma ordem, dentro do prazo anunciado para cada tipo de site.",
   },
   {
     number: "03",
     title: "Revisão humana",
-    time: "Semanas 1–3",
+    time: "Revisão",
     description:
-      "Nada vai ao ar sem revisão. Conferimos conteúdo, visual e funcionamento, testamos em celular e computador e ajustamos até ficar do seu jeito. Você acompanha por um link de prévia e aprova a versão final.",
+      "Nada vai ao ar sem revisão. Conferimos conteúdo, visual e funcionamento, testamos em celular e computador e ajustamos até ficar do seu jeito. Numa landing page, a revisão fecha nos dias 4–5; você acompanha por um link de prévia e aprova a versão final.",
   },
   {
     number: "04",
@@ -381,7 +381,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Quanto tempo leva para o site ficar pronto?",
     answer:
-      "Depende do tipo: uma landing page leva de 3 a 5 dias úteis, um site institucional de 1 a 2 semanas, e uma loja de 2 a 3 semanas. O prazo exato entra no escopo antes de começarmos — e use o montador de projeto acima para ter uma primeira estimativa agora.",
+      "Depende do tipo: landing page de 3 a 5 dias úteis, portfólio ou site pessoal de 5 a 10 dias úteis, site institucional de 1 a 2 semanas, loja ou projeto sob medida de 2 a 3 semanas, e sistema full stack ou de gestão (SaaS) sob consulta. O prazo exato entra no escopo antes de começarmos — e use o montador de projeto acima para ter uma primeira estimativa agora.",
   },
   {
     question: "Vou conseguir atualizar o site sozinho depois?",
