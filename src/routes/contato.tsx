@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import { trackMetaEvent } from "@/lib/meta-pixel";
-import { CheckCircle2, MapPin, Clock, Phone, ExternalLink } from "lucide-react";
+import { CheckCircle2, MapPin, Clock, Phone, Mail, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -130,6 +130,22 @@ function ContatoPage() {
                     className="text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
                   >
                     {STUDIO_CONTACT.whatsappDisplay}
+                  </a>
+                </dd>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+              <div>
+                <dt className="text-xs tracking-[0.14em] text-muted-foreground uppercase">
+                  E-mail
+                </dt>
+                <dd className="mt-0.5">
+                  <a
+                    href={STUDIO_CONTACT.emailUrl}
+                    className="break-all text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
+                  >
+                    {STUDIO_CONTACT.email}
                   </a>
                 </dd>
               </div>
